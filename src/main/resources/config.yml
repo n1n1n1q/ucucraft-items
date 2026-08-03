@@ -1,0 +1,203 @@
+# =====================================================================
+#  UcucraftItems configuration
+#  Everything here is live-reloadable with /ucitems reload
+# =====================================================================
+
+# Message prefix for all plugin chat output (MiniMessage format).
+prefix: "<gradient:#f7c1b0:#e0a899>[Ucucraft]</gradient> "
+
+# Language file to load from the lang/ folder (without .yml).
+language: en
+
+resource-pack:
+  # Namespace used for the generated resource pack and item models.
+  namespace: ucucraft
+
+# ---------------------------------------------------------------------
+# Custom items. The base "material" is only a vehicle - its look is
+# replaced by "item-model" once the resource pack is applied, so the
+# material just needs to avoid clashing with vanilla recipes.
+# ---------------------------------------------------------------------
+items:
+  rose_gold_alloy:
+    material: BRICK
+    item-model: ucucraft:rose_gold_alloy
+    name: "<#d9a5b5>Raw Rose Gold Alloy"
+  rose_gold_ingot:
+    material: BRICK
+    item-model: ucucraft:rose_gold_ingot
+    name: "<gradient:#f7c1b0:#e0a899>Rose Gold Ingot</gradient>"
+  lockpick:
+    material: TRIPWIRE_HOOK
+    item-model: ucucraft:lockpick
+    name: "<gray>Lockpick"
+    max-stack-size: 16
+  rose_gold_helmet:
+    material: GOLDEN_HELMET
+    item-model: ucucraft:rose_gold_helmet
+    equippable-model: ucucraft:rose_gold
+    name: "<gradient:#f7c1b0:#e0a899>Rose Gold Helmet</gradient>"
+  rose_gold_chestplate:
+    material: GOLDEN_CHESTPLATE
+    item-model: ucucraft:rose_gold_chestplate
+    equippable-model: ucucraft:rose_gold
+    name: "<gradient:#f7c1b0:#e0a899>Rose Gold Chestplate</gradient>"
+  rose_gold_leggings:
+    material: GOLDEN_LEGGINGS
+    item-model: ucucraft:rose_gold_leggings
+    equippable-model: ucucraft:rose_gold
+    name: "<gradient:#f7c1b0:#e0a899>Rose Gold Leggings</gradient>"
+  rose_gold_boots:
+    material: GOLDEN_BOOTS
+    item-model: ucucraft:rose_gold_boots
+    equippable-model: ucucraft:rose_gold
+    name: "<gradient:#f7c1b0:#e0a899>Rose Gold Boots</gradient>"
+
+# ---------------------------------------------------------------------
+# Recipes. Set enabled: false on any you don't want.
+#   ingredient/result references:  {item: <custom id>}  or  {material: STONE}
+# ---------------------------------------------------------------------
+recipes:
+  # Combine the three raw metals into a raw alloy...
+  rose_gold_alloy:
+    enabled: true
+    type: shapeless
+    ingredients: [RAW_IRON, RAW_GOLD, RAW_COPPER]
+    result: { item: rose_gold_alloy, amount: 1 }
+  # ...then smelt the alloy into a rose gold ingot.
+  rose_gold_ingot:
+    enabled: true
+    type: furnace
+    input: { item: rose_gold_alloy }
+    experience: 0.7
+    cooking-time: 200
+    result: { item: rose_gold_ingot, amount: 1 }
+
+  rose_gold_helmet:
+    enabled: true
+    type: shaped
+    shape: ["III", "I I", "   "]
+    ingredients: { I: { item: rose_gold_ingot } }
+    result: { item: rose_gold_helmet }
+  rose_gold_chestplate:
+    enabled: true
+    type: shaped
+    shape: ["I I", "III", "III"]
+    ingredients: { I: { item: rose_gold_ingot } }
+    result: { item: rose_gold_chestplate }
+  rose_gold_leggings:
+    enabled: true
+    type: shaped
+    shape: ["III", "I I", "I I"]
+    ingredients: { I: { item: rose_gold_ingot } }
+    result: { item: rose_gold_leggings }
+  rose_gold_boots:
+    enabled: true
+    type: shaped
+    shape: ["   ", "I I", "I I"]
+    ingredients: { I: { item: rose_gold_ingot } }
+    result: { item: rose_gold_boots }
+
+  # Chainmail is now craftable from iron ingots + nuggets.
+  chainmail_helmet:
+    enabled: true
+    type: shaped
+    shape: ["NNN", "I I", "   "]
+    ingredients: { N: { material: IRON_NUGGET }, I: { material: IRON_INGOT } }
+    result: { material: CHAINMAIL_HELMET }
+  chainmail_chestplate:
+    enabled: true
+    type: shaped
+    shape: ["I I", "NIN", "NNN"]
+    ingredients: { N: { material: IRON_NUGGET }, I: { material: IRON_INGOT } }
+    result: { material: CHAINMAIL_CHESTPLATE }
+  chainmail_leggings:
+    enabled: true
+    type: shaped
+    shape: ["III", "N N", "N N"]
+    ingredients: { N: { material: IRON_NUGGET }, I: { material: IRON_INGOT } }
+    result: { material: CHAINMAIL_LEGGINGS }
+  chainmail_boots:
+    enabled: true
+    type: shaped
+    shape: ["   ", "I I", "N N"]
+    ingredients: { N: { material: IRON_NUGGET }, I: { material: IRON_INGOT } }
+    result: { material: CHAINMAIL_BOOTS }
+
+  lockpick:
+    enabled: true
+    type: shaped
+    shape: ["  N", " I ", "I  "]
+    ingredients: { N: { material: IRON_NUGGET }, I: { material: IRON_INGOT } }
+    result: { item: lockpick, amount: 1 }
+
+# ---------------------------------------------------------------------
+# Armor revamp.
+#   armor is measured in armor points (2 points = 1 chestplate icon).
+#   Progression: leather < copper < chainmail < iron < rose_gold.
+#   Diamond and netherite are intentionally left as vanilla (no tier).
+#   Vanilla armor values are overwritten the moment a piece is worn.
+# ---------------------------------------------------------------------
+armor:
+  # Bump this number after editing armor values to force already-worn
+  # gear to be re-stamped with the new numbers.
+  stamp-version: 1
+
+  set-bonus:
+    # How often (ticks) full-set effects are refreshed while worn.
+    apply-interval-ticks: 40
+    # Effect duration applied each refresh (kept just above the interval
+    # so it fades out shortly after the set is removed).
+    duration-ticks: 120
+    ambient: true
+    particles: false
+    icon: true
+
+  tiers:
+    leather:
+      match-prefix: LEATHER_
+      pieces:
+        helmet: { armor: 1 }
+        chestplate: { armor: 2 }
+        leggings: { armor: 1 }
+        boots: { armor: 1 }
+      set-effects:
+        - { type: speed, amplifier: 0 }
+    copper:
+      match-prefix: COPPER_
+      pieces:
+        helmet: { armor: 2 }
+        chestplate: { armor: 3 }
+        leggings: { armor: 2 }
+        boots: { armor: 1 }
+      set-effects: []
+    chainmail:
+      match-prefix: CHAINMAIL_
+      pieces:
+        helmet: { armor: 2 }
+        chestplate: { armor: 4 }
+        leggings: { armor: 3 }
+        boots: { armor: 2 }
+      set-effects: []
+    iron:
+      match-prefix: IRON_
+      pieces:
+        helmet: { armor: 2 }
+        chestplate: { armor: 6 }
+        leggings: { armor: 5 }
+        boots: { armor: 2 }
+      set-effects: []
+    rose_gold:
+      match-items: [rose_gold_helmet, rose_gold_chestplate, rose_gold_leggings, rose_gold_boots]
+      pieces:
+        helmet: { armor: 3, toughness: 1 }
+        chestplate: { armor: 6, toughness: 1 }
+        leggings: { armor: 5, toughness: 1 }
+        boots: { armor: 3, toughness: 1 }
+      set-effects: []
+    # Vanilla gold: values left untouched (no "pieces"), only a full-set bonus.
+    gold:
+      match-prefix: GOLDEN_
+      set-effects:
+        - { type: haste, amplifier: 0 }
+        - { type: speed, amplifier: 0 }

@@ -1,0 +1,15 @@
+name: UcucraftItems
+version: '${version}'
+main: net.ucucraft.items.UcucraftItemsPlugin
+api-version: '26.2'
+author: Ucucraft
+description: Custom items - rose gold, lockpick, and a full armor revamp.
+commands:
+  ucitems:
+    description: UcucraftItems admin command.
+    usage: /ucitems <give|pack|reload>
+    aliases: [uci]
+permissions:
+  ucucraft.admin:
+    description: Access to UcucraftItems admin commands.
+    default: op

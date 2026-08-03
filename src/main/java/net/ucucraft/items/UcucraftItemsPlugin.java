@@ -1,0 +1,106 @@
+package net.ucucraft.items;
+
+import net.ucucraft.items.armor.ArmorListener;
+import net.ucucraft.items.armor.ArmorService;
+import net.ucucraft.items.armor.ArmorTiers;
+import net.ucucraft.items.command.ItemsCommand;
+import net.ucucraft.items.config.Lang;
+import net.ucucraft.items.item.ItemFactory;
+import net.ucucraft.items.pack.PackGenerator;
+import net.ucucraft.items.recipe.RecipeManager;
+import net.ucucraft.items.util.Keys;
+import org.bukkit.Bukkit;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
+
+public final class UcucraftItemsPlugin extends JavaPlugin {
+
+    private Keys keys;
+    private Lang lang;
+    private ItemFactory items;
+    private ArmorTiers armorTiers;
+    private ArmorService armorService;
+    private RecipeManager recipes;
+    private PackGenerator pack;
+    private BukkitTask setBonusTask;
+
+    @Override
+    public void onEnable() {
+        saveDefaultConfig();
+        this.keys = new Keys(this);
+        this.lang = new Lang(this);
+        this.items = new ItemFactory(this, keys);
+        this.armorTiers = new ArmorTiers(this, items);
+        this.armorService = new ArmorService(this, keys, armorTiers);
+        this.recipes = new RecipeManager(this, items, armorService);
+
+        reloadEverything();
+
+        getServer().getPluginManager().registerEvents(new ArmorListener(armorService), this);
+        ItemsCommand command = new ItemsCommand(this);
+        getCommand("ucitems").setExecutor(command);
+        getCommand("ucitems").setTabCompleter(command);
+    }
+
+    @Override
+    public void onDisable() {
+        if (recipes != null) {
+            recipes.unregister();
+        }
+        if (setBonusTask != null) {
+            setBonusTask.cancel();
+        }
+    }
+
+    public void reloadEverything() {
+        reloadConfig();
+        FileConfiguration config = getConfig();
+
+        lang.load(config.getString("language", "en"), config.getString("prefix", ""));
+        items.load(config.getConfigurationSection("items"));
+        armorTiers.load(config.getConfigurationSection("armor.tiers"));
+        armorService.configure(config.getConfigurationSection("armor"));
+        recipes.register(config.getConfigurationSection("recipes"));
+
+        String namespace = config.getString("resource-pack.namespace", "ucucraft");
+        this.pack = new PackGenerator(this, namespace);
+
+        startSetBonusTask(config.getInt("armor.set-bonus.apply-interval-ticks", 40));
+    }
+
+    private void startSetBonusTask(int intervalTicks) {
+        if (setBonusTask != null) {
+            setBonusTask.cancel();
+        }
+        long interval = Math.max(1, intervalTicks);
+        setBonusTask = Bukkit.getScheduler().runTaskTimer(this, () -> {
+            for (Player player : Bukkit.getOnlinePlayers()) {
+                armorService.refreshSetEffects(player);
+            }
+        }, interval, interval);
+    }
+
+    /** Builds a custom item and stamps armor stats where applicable. */
+    public ItemStack createItem(String id) {
+        ItemStack item = items.build(id);
+        if (item != null) {
+            armorService.stamp(item);
+        }
+        return item;
+    }
+
+    public Lang lang() {
+        return lang;
+    }
+
+    public ItemFactory items() {
+        return items;
+    }
+
+    public PackGenerator pack() {
+        return pack;
+    }
+}

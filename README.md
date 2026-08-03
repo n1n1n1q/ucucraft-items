@@ -1,0 +1,75 @@
+# UcucraftItems
+
+A Paper plugin for **Minecraft/Paper 26.2** (Java 25) adding rose gold, a lockpick
+item, and a full armor revamp. Everything is configurable and all player-facing
+text lives in separate language files.
+
+## Features
+
+- **Rose Gold** — craft a *Raw Rose Gold Alloy* from raw iron + raw gold + raw
+  copper (shapeless), then smelt it into a *Rose Gold Ingot*. Ingots craft a full
+  rose gold armor set that sits between iron and diamond (higher armor, with
+  toughness).
+- **Lockpick** — a simple custom item with its own texture and recipe.
+- **Armor revamp** — armor values are rebalanced into an explicit progression and
+  vanilla pieces are overwritten the moment they are worn:
+
+  | Tier       | Helmet | Chest | Legs | Boots | Total | Full-set bonus |
+  |------------|:------:|:-----:|:----:|:-----:|:-----:|----------------|
+  | Leather    | 1 | 2 | 1 | 1 | **5**  | Speed |
+  | Copper     | 2 | 3 | 2 | 1 | **8**  | — |
+  | Chainmail  | 2 | 4 | 3 | 2 | **11** | — |
+  | Iron       | 2 | 6 | 5 | 2 | **15** | — |
+  | Rose Gold  | 3 | 6 | 5 | 3 | **17** (+toughness) | — |
+
+  Vanilla **gold** armor keeps its normal armor values but grants a **Haste +
+  Speed** full-set bonus. Diamond and netherite are left fully vanilla (no tier,
+  no bonus). Chainmail is now craftable from iron ingots + nuggets.
+
+## Building
+
+Requires JDK 25. Uses the Paper `26.2.build.92-stable` API.
+
+```sh
+gradle build          # or ./gradlew build
+```
+
+The jar lands in `build/libs/UcucraftItems-1.0.0.jar`. Drop it in `plugins/`.
+
+> On Windows with a non-ASCII path, the `gradlew` launcher can fail to locate the
+> wrapper jar — use the installed `gradle` instead.
+
+## Commands (`/ucitems`, alias `/uci`, permission `ucucraft.admin`)
+
+- `give <item> [player] [amount]` — give a custom item.
+- `pack` — generate the resource pack (`plugins/UcucraftItems/UcucraftItems-Pack.zip`).
+- `reload` — reload config, language, recipes and armor tiers live.
+
+Custom item ids: `rose_gold_alloy`, `rose_gold_ingot`, `lockpick`,
+`rose_gold_helmet`, `rose_gold_chestplate`, `rose_gold_leggings`,
+`rose_gold_boots`.
+
+## Configuration
+
+- `config.yml` — prefix, item definitions, recipes, and armor tiers. Base
+  materials, models, recipe shapes, armor values and set effects are all editable.
+  After changing armor numbers, bump `armor.stamp-version` to re-stamp worn gear.
+- `lang/en.yml`, `lang/uk.yml` — messages (MiniMessage format). Select one with
+  `language:` in `config.yml`.
+
+## Resource pack
+
+Put your own textures in `plugins/UcucraftItems/textures/` and run `/ucitems pack`.
+
+- On first run that folder is seeded with placeholder PNGs so you can see the exact
+  paths and sizes to match:
+  - `item/<id>.png` — 16×16 inventory icons (`rose_gold_ingot`, `rose_gold_alloy`,
+    `lockpick`, `rose_gold_helmet`, `rose_gold_chestplate`, `rose_gold_leggings`,
+    `rose_gold_boots`)
+  - `entity/equipment/humanoid/rose_gold.png` and
+    `entity/equipment/humanoid_leggings/rose_gold.png` — 64×32 worn-armor layers
+- Replace those files with your artwork (keep the names/paths) and run `/ucitems pack`
+  again. The command rebuilds `UcucraftItems-Pack.zip` around your textures plus the
+  generated item models and `pack.mcmeta`; merge its `assets/` into your server pack.
+
+The custom-model namespace is set by `resource-pack.namespace` in `config.yml`.

@@ -1,10 +1,12 @@
 package net.ucucraft.items.item;
 
+import net.ucucraft.items.util.ArmorSlots;
 import net.ucucraft.items.util.Keys;
 import net.ucucraft.items.util.Text;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.components.EquippableComponent;
@@ -85,7 +87,9 @@ public final class ItemFactory {
         }
         if (def.equippableModel() != null) {
             EquippableComponent equippable = meta.getEquippable();
-            if (equippable != null && equippable.getSlot() != null) {
+            EquipmentSlot slot = ArmorSlots.slotOf(def.material());
+            if (equippable != null && slot != null) {
+                equippable.setSlot(slot);
                 equippable.setModel(def.equippableModel());
                 meta.setEquippable(equippable);
             }

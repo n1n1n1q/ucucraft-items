@@ -14,11 +14,32 @@ resource-pack:
   namespace: ucucraft
 
 # ---------------------------------------------------------------------
+# Shimmer: a liquid block that levitates anyone who jumps into it.
+#   Place/remove blocks in-game using a Shimmer Bucket.
+# ---------------------------------------------------------------------
+shimmer:
+  # Liquid the shimmer block is rendered as.
+  material: WATER
+  # Levitation applied on entry (100 ticks = 5 seconds).
+  levitation-duration-ticks: 100
+  # Amplifier of levitation effect.
+  levitation-amplifier: 0
+
+# ---------------------------------------------------------------------
 # Custom items. The base "material" is only a vehicle - its look is
 # replaced by "item-model" once the resource pack is applied, so the
 # material just needs to avoid clashing with vanilla recipes.
 # ---------------------------------------------------------------------
 items:
+  shimmer:
+    material: CLAY_BALL
+    item-model: ucucraft:shimmer
+    name: "<light_purple>Shimmer</light_purple>"
+  shimmer_bucket:
+    material: WATER_BUCKET
+    item-model: ucucraft:shimmer_bucket
+    name: "<light_purple>Shimmer Bucket</light_purple>"
+    max-stack-size: 1
   rose_gold_alloy:
     material: BRICK
     item-model: ucucraft:rose_gold_alloy
@@ -58,6 +79,13 @@ items:
 #   ingredient/result references:  {item: <custom id>}  or  {material: STONE}
 # ---------------------------------------------------------------------
 recipes:
+  shimmer_bucket:
+    enabled: true
+    type: shapeless
+    ingredients:
+      - { item: shimmer }
+      - { material: BUCKET }
+    result: { item: shimmer_bucket, amount: 1 }
   # Combine the three raw metals into a raw alloy...
   rose_gold_alloy:
     enabled: true

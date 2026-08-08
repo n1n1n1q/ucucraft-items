@@ -7,12 +7,16 @@ import net.ucucraft.items.command.ItemsCommand;
 import net.ucucraft.items.config.Lang;
 import net.ucucraft.items.item.ItemFactory;
 import net.ucucraft.items.pack.PackGenerator;
+import net.ucucraft.items.api.ShimmerApi;
 import net.ucucraft.items.recipe.RecipeManager;
+import net.ucucraft.items.shimmer.ShimmerListener;
+import net.ucucraft.items.shimmer.ShimmerService;
 import net.ucucraft.items.util.Keys;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -24,6 +28,7 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
     private ArmorTiers armorTiers;
     private ArmorService armorService;
     private RecipeManager recipes;
+    private ShimmerService shimmer;
     private PackGenerator pack;
     private BukkitTask setBonusTask;
 
@@ -36,10 +41,14 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         this.armorTiers = new ArmorTiers(this, items);
         this.armorService = new ArmorService(this, keys, armorTiers);
         this.recipes = new RecipeManager(this, items, armorService);
+        this.shimmer = new ShimmerService(this);
 
         reloadEverything();
+        shimmer.load();
 
         getServer().getPluginManager().registerEvents(new ArmorListener(armorService), this);
+        getServer().getPluginManager().registerEvents(new ShimmerListener(this, shimmer), this);
+        getServer().getServicesManager().register(ShimmerApi.class, shimmer, this, ServicePriority.Normal);
         ItemsCommand command = new ItemsCommand(this);
         getCommand("ucitems").setExecutor(command);
         getCommand("ucitems").setTabCompleter(command);
@@ -49,6 +58,10 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
     public void onDisable() {
         if (recipes != null) {
             recipes.unregister();
+        }
+        if (shimmer != null) {
+            shimmer.stop();
+            shimmer.save();
         }
         if (setBonusTask != null) {
             setBonusTask.cancel();
@@ -64,6 +77,7 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         armorTiers.load(config.getConfigurationSection("armor.tiers"));
         armorService.configure(config.getConfigurationSection("armor"));
         recipes.register(config.getConfigurationSection("recipes"));
+        shimmer.configure(config.getConfigurationSection("shimmer"));
 
         String namespace = config.getString("resource-pack.namespace", "ucucraft");
         this.pack = new PackGenerator(this, namespace);
@@ -98,6 +112,11 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
 
     public ItemFactory items() {
         return items;
+    }
+
+    /** Public shimmer API, also available via the Bukkit services manager. */
+    public ShimmerApi shimmer() {
+        return shimmer;
     }
 
     public PackGenerator pack() {

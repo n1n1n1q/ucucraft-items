@@ -1,6 +1,7 @@
 package net.ucucraft.items.armor;
 
 import net.ucucraft.items.item.ItemFactory;
+import net.ucucraft.items.util.ArmorSlots;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
@@ -114,19 +115,6 @@ public final class ArmorTiers {
     }
 
     public static EquipmentSlot slotOf(Material material) {
-        String name = material.name();
-        if (name.endsWith("_HELMET")) {
-            return EquipmentSlot.HEAD;
-        }
-        if (name.endsWith("_CHESTPLATE")) {
-            return EquipmentSlot.CHEST;
-        }
-        if (name.endsWith("_LEGGINGS")) {
-            return EquipmentSlot.LEGS;
-        }
-        if (name.endsWith("_BOOTS")) {
-            return EquipmentSlot.FEET;
-        }
-        return null;
+        return ArmorSlots.slotOf(material);
     }
 }

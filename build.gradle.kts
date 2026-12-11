@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "net.ucucraft"
-version = "1.0.0"
+version = "1.3.0"
 
 repositories {
     mavenCentral()
@@ -11,7 +11,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.2.build.92-stable")
+    compileOnly("io.papermc.paper:paper-api:26.4.build.61-alpha")
 }
 
 java {

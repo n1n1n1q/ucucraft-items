@@ -1,8 +1,6 @@
 # UcucraftItems
 
-A Paper plugin for **Minecraft/Paper 26.2** (Java 25) adding rose gold, a lockpick
-item, and a full armor revamp. Everything is configurable and all player-facing
-text lives in separate language files.
+Custom ores, rose-gold equipment, profession tools, and resource-pack generation for Paper. Requires Paper 26.4 and Java 25. Items also provides Enderstone ore definitions for WorldEvents and the blacksmith hammer used by Skills.
 
 ## Features
 
@@ -28,7 +26,7 @@ text lives in separate language files.
 
 ## Building
 
-Requires JDK 25. Uses the Paper `26.2.build.92-stable` API.
+Requires JDK 25. Uses the Paper `26.4.build.61-alpha` API.
 
 ```sh
 gradle build          # or ./gradlew build
@@ -73,3 +71,13 @@ Put your own textures in `plugins/UcucraftItems/textures/` and run `/ucitems pac
   generated item models and `pack.mcmeta`; merge its `assets/` into your server pack.
 
 The custom-model namespace is set by `resource-pack.namespace` in `config.yml`.
+
+## Blacksmith hammer
+
+Five iron ingots and two sticks make a reusable hammer. Only a blacksmith can craft it. Skills 0.3.0 supplies the class check and anvil interaction. See the [forge guide](../ucucraft-skills/docs/blacksmith.md).
+
+## Enderstone ores
+
+The Endstone Blight event places five mineral variants. Items uses a native ore block for mining and a custom model for its appearance. Fortune uses the native drop table. Silk Touch yields the matching placeable sample.
+
+The five IDs are `enderstone_diamond_ore`, `enderstone_gold_ore`, `enderstone_iron_ore`, `enderstone_redstone_ore` and `enderstone_coal_ore`. Distribute the generated resource pack to players to show the custom textures. To change the art, edit `plugins/UcucraftItems/textures/block/enderstone_<mineral>_ore.png` and run `/ucitems pack`.

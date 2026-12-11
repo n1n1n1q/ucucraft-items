@@ -8,7 +8,10 @@ import net.ucucraft.items.config.Lang;
 import net.ucucraft.items.item.ItemFactory;
 import net.ucucraft.items.pack.PackGenerator;
 import net.ucucraft.items.api.ShimmerApi;
+import net.ucucraft.items.api.EnderstoneOres;
+import net.ucucraft.items.ore.OreBlocks;
 import net.ucucraft.items.recipe.RecipeManager;
+import net.ucucraft.items.recipe.HammerCrafting;
 import net.ucucraft.items.shimmer.ShimmerListener;
 import net.ucucraft.items.shimmer.ShimmerService;
 import net.ucucraft.items.util.Keys;
@@ -46,6 +49,10 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         reloadEverything();
         shimmer.load();
 
+        OreBlocks ores = new OreBlocks(this, items);
+        getServer().getPluginManager().registerEvents(ores, this);
+        getServer().getServicesManager().register(EnderstoneOres.class, ores, this, ServicePriority.Normal);
+        getServer().getPluginManager().registerEvents(new HammerCrafting(items), this);
         getServer().getPluginManager().registerEvents(new ArmorListener(armorService), this);
         getServer().getPluginManager().registerEvents(new ShimmerListener(this, shimmer), this);
         getServer().getServicesManager().register(ShimmerApi.class, shimmer, this, ServicePriority.Normal);
@@ -72,6 +79,14 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         reloadConfig();
         FileConfiguration config = getConfig();
 
+        // The item and recipe loaders enumerate local keys. Include this new definition on older installs.
+        var additions = new java.util.ArrayList<>(java.util.List.of("items.blacksmith_hammer", "recipes.blacksmith_hammer"));
+        for (String mineral : OreBlocks.MINERALS) additions.add("items.enderstone_" + mineral + "_ore");
+        for (String path : additions) {
+            if (!config.contains(path, true) && config.getDefaults() != null) {
+                config.set(path, config.getDefaults().getConfigurationSection(path));
+            }
+        }
         lang.load(config.getString("language", "en"), config.getString("prefix", ""));
         items.load(config.getConfigurationSection("items"));
         armorTiers.load(config.getConfigurationSection("armor.tiers"));

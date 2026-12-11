@@ -1,9 +1,9 @@
 name: UcucraftItems
 version: '${version}'
 main: net.ucucraft.items.UcucraftItemsPlugin
-api-version: '26.2'
+api-version: '26.4'
 author: Ucucraft
-description: Custom items - rose gold, lockpick, and a full armor revamp.
+description: Custom ores, rose-gold equipment, profession tools, and resource-pack generation for Paper.
 commands:
   ucitems:
     description: UcucraftItems admin command.

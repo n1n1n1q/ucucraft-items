@@ -31,6 +31,31 @@ shimmer:
 # material just needs to avoid clashing with vanilla recipes.
 # ---------------------------------------------------------------------
 items:
+  enderstone_diamond_ore:
+    material: DIAMOND_ORE
+    item-model: ucucraft:enderstone_diamond_ore
+    name: "<yellow>Enderstone Diamond Ore"
+  enderstone_gold_ore:
+    material: GOLD_ORE
+    item-model: ucucraft:enderstone_gold_ore
+    name: "<yellow>Enderstone Gold Ore"
+  enderstone_iron_ore:
+    material: IRON_ORE
+    item-model: ucucraft:enderstone_iron_ore
+    name: "<yellow>Enderstone Iron Ore"
+  enderstone_redstone_ore:
+    material: REDSTONE_ORE
+    item-model: ucucraft:enderstone_redstone_ore
+    name: "<yellow>Enderstone Redstone Ore"
+  enderstone_coal_ore:
+    material: COAL_ORE
+    item-model: ucucraft:enderstone_coal_ore
+    name: "<yellow>Enderstone Coal Ore"
+  blacksmith_hammer:
+    material: BRICK
+    item-model: ucucraft:blacksmith_hammer
+    name: "<gray>Blacksmith Hammer"
+    max-stack-size: 1
   shimmer:
     material: CLAY_BALL
     item-model: ucucraft:shimmer
@@ -79,6 +104,12 @@ items:
 #   ingredient/result references:  {item: <custom id>}  or  {material: STONE}
 # ---------------------------------------------------------------------
 recipes:
+  blacksmith_hammer:
+    enabled: true
+    type: shaped
+    shape: ["III", "ISI", " S "]
+    ingredients: { I: { material: IRON_INGOT }, S: { material: STICK } }
+    result: { item: blacksmith_hammer }
   shimmer_bucket:
     enabled: true
     type: shapeless

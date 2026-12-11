@@ -1,6 +1,7 @@
 package net.ucucraft.items.pack;
 
 import org.bukkit.plugin.Plugin;
+import net.ucucraft.items.ore.OreBlocks;
 
 import javax.imageio.ImageIO;
 import java.awt.Color;
@@ -37,7 +38,7 @@ public final class PackGenerator {
 
     /** Item ids that get a flat inventory model (textures/item/&lt;id&gt;.png). */
     private static final List<String> ITEM_ICONS =
-            List.of("rose_gold_ingot", "rose_gold_alloy", "lockpick",
+            List.of("rose_gold_ingot", "rose_gold_alloy", "lockpick", "blacksmith_hammer",
                     "rose_gold_helmet", "rose_gold_chestplate", "rose_gold_leggings", "rose_gold_boots");
 
     private final Plugin plugin;
@@ -49,8 +50,12 @@ public final class PackGenerator {
     public PackGenerator(Plugin plugin, String namespace) {
         this.plugin = plugin;
         this.namespace = namespace;
+        for (String mineral : OreBlocks.MINERALS) {
+            textures.put("block/enderstone_" + mineral + "_ore.png", () -> oreTexture(mineral));
+        }
         textures.put("item/rose_gold_ingot.png", this::ingot);
         textures.put("item/rose_gold_alloy.png", this::alloy);
+        textures.put("item/blacksmith_hammer.png", this::hammer);
         textures.put("item/lockpick.png", this::lockpick);
         textures.put("item/rose_gold_helmet.png", () -> silhouette(2, 3, 13, 8));
         textures.put("item/rose_gold_chestplate.png", () -> silhouette(3, 3, 12, 13));
@@ -71,6 +76,13 @@ public final class PackGenerator {
         writeMcMeta(root);
         for (String id : ITEM_ICONS) {
             writeItemModel(assets, id);
+        }
+        for (String mineral : OreBlocks.MINERALS) {
+            String id = "enderstone_" + mineral + "_ore";
+            write(assets.resolve("items/" + id + ".json"),
+                    "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"" + namespace + ":block/" + id + "\"}}");
+            write(assets.resolve("models/block/" + id + ".json"),
+                    "{\"parent\":\"minecraft:block/cube_all\",\"textures\":{\"all\":\"" + namespace + ":block/" + id + "\"}}");
         }
         writeEquipmentDefinition(assets);
 
@@ -116,8 +128,8 @@ public final class PackGenerator {
                 {
                   "pack": {
                     "description": "UcucraftItems custom item textures",
-                    "pack_format": 64,
-                    "supported_formats": { "min_inclusive": 1, "max_inclusive": 999 }
+                    "min_format": [104, 0],
+                    "max_format": [104, 0]
                   }
                 }
                 """);
@@ -166,6 +178,40 @@ public final class PackGenerator {
         }
         block(img, 6, 5, 1, 1, LIGHT);
         block(img, 9, 8, 1, 1, DARK);
+        return img;
+    }
+
+    private BufferedImage oreTexture(String mineral) {
+        int rgb = switch (mineral) {
+            case "diamond" -> 0x48d8ca;
+            case "gold" -> 0xfab52e;
+            case "iron" -> 0xb5846d;
+            case "redstone" -> 0xcc3644;
+            default -> 0x414052;
+        };
+        var random = new java.util.Random(mineral.hashCode());
+        BufferedImage img = blank();
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                int shade = random.nextInt(18) + ((x + y / 2) % 6 == 0 ? 15 : 0);
+                img.setRGB(x, y, new Color(228 - shade, 230 - shade, 174 - shade).getRGB());
+            }
+        }
+        Color crystal = new Color(rgb);
+        for (int[] cell : new int[][]{{1, 1}, {8, 0}, {4, 6}, {10, 7}, {1, 11}, {8, 12}}) {
+            int x = cell[0] + random.nextInt(3), y = cell[1] + random.nextInt(2);
+            block(img, x, y + 1, 3, 2, crystal.darker());
+            block(img, x + 1, y, 2, 2, crystal);
+            block(img, x + 1, y, 1, 1, crystal.brighter());
+        }
+        return img;
+    }
+
+    private BufferedImage hammer() {
+        BufferedImage img = blank();
+        block(img, 7, 6, 2, 9, new Color(0x85, 0x59, 0x35));
+        block(img, 3, 2, 10, 5, METAL);
+        block(img, 3, 2, 10, 1, Color.WHITE);
         return img;
     }
 

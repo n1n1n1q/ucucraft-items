@@ -68,7 +68,15 @@ Put your own textures in `plugins/UcucraftItems/textures/` and run `/ucitems pac
     `entity/equipment/humanoid_leggings/rose_gold.png` — 64×32 worn-armor layers
 - Replace those files with your artwork (keep the names/paths) and run `/ucitems pack`
   again. The command rebuilds `UcucraftItems-Pack.zip` around your textures plus the
-  generated item models and `pack.mcmeta`; merge its `assets/` into your server pack.
+  generated item models and `pack.mcmeta`.
+
+The plugin delivers the pack itself. At startup it builds the zip and serves it from a
+built-in web server on TCP port 8101 (`resource-pack.host`). Each joining player is
+offered the pack at the address they used to connect. `/ucitems pack` re-sends a changed
+pack to everyone online. Open the port to players in your firewall. Set
+`resource-pack.host.public-address` when players join through a proxy, or turn
+`resource-pack.host.enabled` off to host the zip elsewhere. To combine it with another
+server pack, merge its `assets/` into that pack instead.
 
 The custom-model namespace is set by `resource-pack.namespace` in `config.yml`.
 

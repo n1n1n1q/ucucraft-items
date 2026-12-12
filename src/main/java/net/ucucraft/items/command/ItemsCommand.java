@@ -92,6 +92,8 @@ public final class ItemsCommand implements CommandExecutor, TabCompleter {
         try {
             File zip = plugin.pack().generate();
             lang.send(sender, "pack-done", Map.of("path", zip.getAbsolutePath()));
+            int sent = plugin.packHost().publish(zip);
+            lang.send(sender, "pack-published", Map.of("count", String.valueOf(sent)));
         } catch (Exception e) {
             lang.send(sender, "pack-failed", Map.of("error", String.valueOf(e.getMessage())));
         }

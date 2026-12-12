@@ -9,4 +9,5 @@ gave-item: "<green>Видано <white><amount>x <item></white> гравцю <wh
 received-item: "<green>Ви отримали <white><amount>x <item></white>."
 pack-generating: "<gray>Генерування ресурспаку..."
 pack-done: "<green>Ресурспак збережено у <white><path></white>"
+pack-published: "<green>Гравці тепер завантажують новий ресурспак. Надіслано <white><count></white> онлайн."
 pack-failed: "<red>Не вдалося згенерувати ресурспак: <white><error></white>"

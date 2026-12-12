@@ -277,10 +277,14 @@ public final class PackGenerator {
     }
 
     private void zip(Path source, Path target) throws IOException {
+        // Sorted entries with a fixed timestamp: identical inputs give an identical zip and hash,
+        // so players only download the pack again when its contents change.
         try (ZipOutputStream zos = new ZipOutputStream(new FileOutputStream(target.toFile()));
              Stream<Path> paths = Files.walk(source)) {
-            for (Path path : (Iterable<Path>) paths.filter(Files::isRegularFile)::iterator) {
-                zos.putNextEntry(new ZipEntry(source.relativize(path).toString().replace('\\', '/')));
+            for (Path path : (Iterable<Path>) paths.filter(Files::isRegularFile).sorted()::iterator) {
+                ZipEntry entry = new ZipEntry(source.relativize(path).toString().replace('\\', '/'));
+                entry.setTime(315532800000L); // 1980-01-01, the earliest time a zip can store
+                zos.putNextEntry(entry);
                 Files.copy(path, zos);
                 zos.closeEntry();
             }

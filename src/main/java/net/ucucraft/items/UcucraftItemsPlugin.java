@@ -7,6 +7,7 @@ import net.ucucraft.items.command.ItemsCommand;
 import net.ucucraft.items.config.Lang;
 import net.ucucraft.items.item.ItemFactory;
 import net.ucucraft.items.pack.PackGenerator;
+import net.ucucraft.items.pack.PackHost;
 import net.ucucraft.items.api.ShimmerApi;
 import net.ucucraft.items.api.EnderstoneOres;
 import net.ucucraft.items.ore.OreBlocks;
@@ -33,6 +34,7 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
     private RecipeManager recipes;
     private ShimmerService shimmer;
     private PackGenerator pack;
+    private PackHost packHost;
     private BukkitTask setBonusTask;
 
     @Override
@@ -45,6 +47,7 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         this.armorService = new ArmorService(this, keys, armorTiers);
         this.recipes = new RecipeManager(this, items, armorService);
         this.shimmer = new ShimmerService(this);
+        this.packHost = new PackHost(this);
 
         reloadEverything();
         shimmer.load();
@@ -56,6 +59,8 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new ArmorListener(armorService), this);
         getServer().getPluginManager().registerEvents(new ShimmerListener(this, shimmer), this);
         getServer().getServicesManager().register(ShimmerApi.class, shimmer, this, ServicePriority.Normal);
+        getServer().getPluginManager().registerEvents(packHost, this);
+        publishPack();
         ItemsCommand command = new ItemsCommand(this);
         getCommand("ucitems").setExecutor(command);
         getCommand("ucitems").setTabCompleter(command);
@@ -63,6 +68,9 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (packHost != null) {
+            packHost.stop();
+        }
         if (recipes != null) {
             recipes.unregister();
         }
@@ -96,6 +104,7 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
 
         String namespace = config.getString("resource-pack.namespace", "ucucraft");
         this.pack = new PackGenerator(this, namespace);
+        packHost.configure(config.getConfigurationSection("resource-pack"));
 
         startSetBonusTask(config.getInt("armor.set-bonus.apply-interval-ticks", 40));
     }
@@ -136,5 +145,18 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
 
     public PackGenerator pack() {
         return pack;
+    }
+
+    public PackHost packHost() {
+        return packHost;
+    }
+
+    /** Builds the resource pack from the textures folder and serves it to players. */
+    private void publishPack() {
+        try {
+            packHost.publish(pack.generate());
+        } catch (Exception e) {
+            getLogger().log(java.util.logging.Level.WARNING, "Could not build the resource pack", e);
+        }
     }
 }

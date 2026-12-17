@@ -62,8 +62,8 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(packHost, this);
         publishPack();
         ItemsCommand command = new ItemsCommand(this);
-        getCommand("ucitems").setExecutor(command);
-        getCommand("ucitems").setTabCompleter(command);
+        getCommand("items").setExecutor(command);
+        getCommand("items").setTabCompleter(command);
     }
 
     @Override
@@ -95,7 +95,7 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
                 config.set(path, config.getDefaults().getConfigurationSection(path));
             }
         }
-        lang.load(config.getString("language", "en"), config.getString("prefix", ""));
+        lang.load(config.getString("language", "en"));
         items.load(config.getConfigurationSection("items"));
         armorTiers.load(config.getConfigurationSection("armor.tiers"));
         armorService.configure(config.getConfigurationSection("armor"));

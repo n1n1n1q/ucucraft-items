@@ -1,1 +1,1 @@
-rootProject.name = "UcucraftItems"
+rootProject.name = "ucucraft-items"

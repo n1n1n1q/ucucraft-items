@@ -32,32 +32,48 @@ Requires JDK 25. Uses the Paper `26.4.build.61-alpha` API.
 gradle build          # or ./gradlew build
 ```
 
-The jar lands in `build/libs/UcucraftItems-1.0.0.jar`. Drop it in `plugins/`.
+The jar lands in `build/libs/ucucraft-items-0.9.0.jar`. Drop it in `plugins/`.
 
 > On Windows with a non-ASCII path, the `gradlew` launcher can fail to locate the
 > wrapper jar — use the installed `gradle` instead.
 
-## Commands (`/ucitems`, alias `/uci`, permission `ucucraft.admin`)
+## Commands
 
-- `give <item> [player] [amount]` — give a custom item.
-- `pack` — generate the resource pack (`plugins/UcucraftItems/UcucraftItems-Pack.zip`).
-- `reload` — reload config, language, recipes and armor tiers live.
+`/items` is admin only.
+
+| Command | What it does |
+|---|---|
+| `/items help` | List the commands. Also shown with no arguments. |
+| `/items give <item> [player] [amount]` | Give a custom item. |
+| `/items pack` | Generate the resource pack (`plugins/UcucraftItems/UcucraftItems-Pack.zip`) and resend it to everyone online. |
+| `/items reload` | Reload config, language, recipes and armor tiers. |
 
 Custom item ids: `rose_gold_alloy`, `rose_gold_ingot`, `lockpick`,
 `rose_gold_helmet`, `rose_gold_chestplate`, `rose_gold_leggings`,
 `rose_gold_boots`.
 
+## Permissions
+
+| Permission | Default | Grants |
+|---|---|---|
+| `ucucraft.items.admin` | op | Every `/items` command. |
+
+## Messages
+
+Chat replies use the `[Items]` prefix in rose gold. Items sends nothing to the action bar, boss bar or titles. It follows the [plugin conventions](https://github.com/n1n1n1q/ucucraft-map/blob/main/CONVENTIONS.md) with no exceptions.
+
 ## Configuration
 
-- `config.yml` — prefix, item definitions, recipes, and armor tiers. Base
+- `config.yml` — item definitions, recipes, and armor tiers. Base
   materials, models, recipe shapes, armor values and set effects are all editable.
   After changing armor numbers, bump `armor.stamp-version` to re-stamp worn gear.
-- `lang/en.yml`, `lang/uk.yml` — messages (MiniMessage format). Select one with
-  `language:` in `config.yml`.
+- `lang/en.yml`, `lang/uk.yml` — messages and the chat prefix (MiniMessage). Select one with
+  `language:` in `config.yml`. New keys are added to an existing file on startup; edited
+  values are kept.
 
 ## Resource pack
 
-Put your own textures in `plugins/UcucraftItems/textures/` and run `/ucitems pack`.
+Put your own textures in `plugins/UcucraftItems/textures/` and run `/items pack`.
 
 - On first run that folder is seeded with placeholder PNGs so you can see the exact
   paths and sizes to match:
@@ -66,13 +82,13 @@ Put your own textures in `plugins/UcucraftItems/textures/` and run `/ucitems pac
     `rose_gold_boots`)
   - `entity/equipment/humanoid/rose_gold.png` and
     `entity/equipment/humanoid_leggings/rose_gold.png` — 64×32 worn-armor layers
-- Replace those files with your artwork (keep the names/paths) and run `/ucitems pack`
+- Replace those files with your artwork (keep the names/paths) and run `/items pack`
   again. The command rebuilds `UcucraftItems-Pack.zip` around your textures plus the
   generated item models and `pack.mcmeta`.
 
 The plugin delivers the pack itself. At startup it builds the zip and serves it from a
 built-in web server on TCP port 8101 (`resource-pack.host`). Each joining player is
-offered the pack at the address they used to connect. `/ucitems pack` re-sends a changed
+offered the pack at the address they used to connect. `/items pack` re-sends a changed
 pack to everyone online. Open the port to players in your firewall. Set
 `resource-pack.host.public-address` when players join through a proxy, or turn
 `resource-pack.host.enabled` off to host the zip elsewhere. To combine it with another
@@ -82,10 +98,10 @@ The custom-model namespace is set by `resource-pack.namespace` in `config.yml`.
 
 ## Blacksmith hammer
 
-Five iron ingots and two sticks make a reusable hammer. Only a blacksmith can craft it. Skills 0.3.0 supplies the class check and anvil interaction. See the [forge guide](../ucucraft-skills/docs/blacksmith.md).
+Five iron ingots and two sticks make a reusable hammer. Only a blacksmith can craft it. Skills supplies the class check and anvil interaction. See the [forge guide](../ucucraft-skills/docs/blacksmith.md).
 
 ## Enderstone ores
 
 The Endstone Blight event places five mineral variants. Items uses a native ore block for mining and a custom model for its appearance. Fortune uses the native drop table. Silk Touch yields the matching placeable sample.
 
-The five IDs are `enderstone_diamond_ore`, `enderstone_gold_ore`, `enderstone_iron_ore`, `enderstone_redstone_ore` and `enderstone_coal_ore`. Distribute the generated resource pack to players to show the custom textures. To change the art, edit `plugins/UcucraftItems/textures/block/enderstone_<mineral>_ore.png` and run `/ucitems pack`.
+The five IDs are `enderstone_diamond_ore`, `enderstone_gold_ore`, `enderstone_iron_ore`, `enderstone_redstone_ore` and `enderstone_coal_ore`. Distribute the generated resource pack to players to show the custom textures. To change the art, edit `plugins/UcucraftItems/textures/block/enderstone_<mineral>_ore.png` and run `/items pack`.

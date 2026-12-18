@@ -20,7 +20,34 @@ Custom ores, rose-gold equipment, profession tools, and resource-pack generation
 
   Names and lore are in `lang/<language>.yml` under `item-names` and `item-lore`. They
   ride on vanilla materials (a straw hat is a leather helmet, a thermometer a stick), so
-  vanilla crafting recipes refuse every custom item; only this plugin's recipes take them.
+  only this plugin's recipes take a custom item, and only where the recipe names it by id.
+  A recipe slot that asks for `STICK` does not take a thermometer. Furnaces, brewing stands,
+  cartography tables and villagers refuse custom items too. Items with `vanilla-uses: true`
+  (the fish) are exempt.
+- **Mob drop materials** — 40 materials that UCUCraft Mobs drops by habitat, cave,
+  event and creature ([design](../ucucraft-mobs/docs/DROPS.md)), drawn in
+  `art/materials.py` there. Each turns into something the eras and classes already use:
+
+  | Material | Turns into |
+  |---|---|
+  | Beeswax | 2 candles with string; waxes copper |
+  | Oak Gall | 2 ink sacs with a potion |
+  | Birch Tar, Pine Pitch, Peat Brick | Fuel for 6, 4 and 8 items; tar and pitch make 8 and 6 torches |
+  | Gale Feather, Vine Fang, Shark Tooth | 8, 4 and 4 arrows |
+  | Rime Crystal, Tusk Ivory, Fulgurite | 4 packed ice, a bone block, 4 glass |
+  | Ochre | 2 orange dye, or 8 terracotta into orange terracotta |
+  | Silk Cocoon, Geode Core | 4 string, 6 amethyst shards |
+  | Brass Fitting | Compass (4 and redstone), spyglass (2 and an amethyst shard), lockpick (with an iron nugget) |
+  | Saltpeter, Sulfur | Saltpeter, sulfur and charcoal make 3 gunpowder; sulfur, coal and gunpowder make 3 fire charges |
+  | Lumen Spores, Sea Glass, Fault Crystal | 2 glow lichen, 4 cyan glass panes, 4 quartz |
+  | Salamander Skin, Newt Hide | Leather in a smoker |
+  | Spore Sac, Antlion Mandible, Bloom Essence | 4, 4 and 8 bone meal; a mandible smelts into 2 iron nuggets |
+  | Borer Plate | Turtle shell from 5 |
+  | Imp Horn, Gale Essence | 2 fire charges with coal, 4 wind charges |
+
+  Sculk Ichor, Blood Garnet, Sun Salt, Golem Core, Cave Pearl, Wasp Stinger, Harpy Plume,
+  the Frost, Flame and Tide essences, Herald Sigil, Ambergris and Serpent Scale have no recipe
+  yet. They are meant for Skills catalysts, Farming dishes and Countries era payments.
 - **Farm and kitchen** — seeds, harvests and dishes for UCUCraft Farming, which grows
   them, with every crop's four growth-stage models (`crop_<crop>_<stage>`) in the bundled pack:
   - seeds for rice, corn, tomato, chili, barley, flax and lettuce; cuttings, seedlings and
@@ -75,7 +102,7 @@ The jar lands in `build/libs/ucucraft-items-0.9.0.jar`. Drop it in `plugins/`.
 
 Custom item ids: `rose_gold_alloy`, `rose_gold_ingot`, `lockpick`,
 `rose_gold_helmet`, `rose_gold_chestplate`, `rose_gold_leggings`,
-`rose_gold_boots`.
+`rose_gold_boots`, plus the fishing items below.
 
 ## Permissions
 
@@ -125,6 +152,36 @@ The season and weather items come ready-made in the jar (`pack/files.txt` lists 
 models, textures and equipment layers exported by `art/items.py` in ucucraft-mobs. A drop-in file
 at the same path in the generated pack folder wins. Hats use the `slot: head` setting: worn
 without an armour layer, they are drawn by their item model, like a carved pumpkin.
+
+## Fishing items
+
+Items owns the IDs, names, models, durability and recipes of everything [UCUCraft Fishing](../ucucraft-fishing/README.md) uses; Fishing decides where fish bite, rod stats and bait effects.
+
+- 32 fish `fish_<kind>` on cod or salmon bases, so a furnace, smoker or campfire cooks them. Names are coloured by rarity.
+- Rods `copper_rod`, `iron_rod`, `gilded_rod`, `deepsea_rod`, crafted like a vanilla rod from copper, iron, gold and iron, or diamond, iron and a prismarine shard. Fishing refuses a cast above the caster's country era.
+- Bait `worms` (dug up by Fishing), `chum` (two sprats or minnows and bone meal) and `glow_lure` (glow ink sac, string, iron nugget).
+- `message_bottle` and `sea_chart` for sunken coffers.
+
+New item keys:
+
+| Key | Meaning |
+|---|---|
+| `max-damage` | Durability of a tool on a damageable base, such as a rod. |
+| `placeholder` | `{ shape: fish\|rod\|bait\|bottle\|chart, colors: [body, accent] }`. The pack writes a model for the item and seeds `textures/item/<model path>.png` with a drawn icon until you replace it. |
+| `fuel-ticks` | Burn time in a furnace (1600 = 8 items, like coal). A custom item without it never burns. The base must be a vanilla fuel. |
+| `vanilla-uses` | `true` lets furnaces, campfires and villagers treat the item as its base material. The fish use it so they cook as cod and salmon. |
+
+Recipe `type` is `shaped`, `shapeless`, `furnace`, `smoker`, `blast_furnace` or `campfire`. The cooking types take `input`, `result`, `experience` and `cooking-time`.
+
+Item and recipe definitions added in a newer version are merged into an existing config on startup. To turn a recipe off, set `enabled: false` rather than deleting it.
+
+## Plugin API
+
+Other plugins load these from Bukkit's services manager:
+
+- `CustomItems`: build a stack by ID, read the ID of a stack, list IDs. Fishing builds every fish, rod and bait through it.
+- `ItemsApi`: create a stack by ID and amount, read an ID, list IDs. Farming uses it.
+- `ShimmerApi`, `EnderstoneOres` and `BlacksmithAccess` as described in their sections.
 
 ## Blacksmith hammer
 

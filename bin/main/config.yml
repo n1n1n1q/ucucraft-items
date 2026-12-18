@@ -1,10 +1,7 @@
 # =====================================================================
 #  UcucraftItems configuration
-#  Everything here is live-reloadable with /ucitems reload
+#  Everything here is live-reloadable with /items reload
 # =====================================================================
-
-# Message prefix for all plugin chat output (MiniMessage format).
-prefix: "<gradient:#f7c1b0:#e0a899>[Ucucraft]</gradient> "
 
 # Language file to load from the lang/ folder (without .yml).
 language: en
@@ -12,6 +9,32 @@ language: en
 resource-pack:
   # Namespace used for the generated resource pack and item models.
   namespace: ucucraft
+  # Offer the pack to every player when they join. The pack is rebuilt from
+  # plugins/UcucraftItems/textures/ at startup and by /items pack.
+  send-on-join: true
+  # Kick players who decline the pack.
+  required: false
+  # Text on the client's download prompt (MiniMessage). Empty for none.
+  prompt: "<gray>Textures for UCUCraft items</gray>"
+  host:
+    # Serve the pack from a built-in web server. Open this TCP port to players.
+    enabled: true
+    port: 8101
+    bind: 0.0.0.0
+    # Host players download from. Empty uses the address they typed to join.
+    public-address: ""
+
+# ---------------------------------------------------------------------
+# Shimmer: a liquid block that levitates anyone who jumps into it.
+#   Place/remove blocks in-game using a Shimmer Bucket.
+# ---------------------------------------------------------------------
+shimmer:
+  # Liquid the shimmer block is rendered as.
+  material: WATER
+  # Levitation applied on entry (100 ticks = 5 seconds).
+  levitation-duration-ticks: 100
+  # Amplifier of levitation effect.
+  levitation-amplifier: 0
 
 # ---------------------------------------------------------------------
 # Custom items. The base "material" is only a vehicle - its look is
@@ -19,6 +42,40 @@ resource-pack:
 # material just needs to avoid clashing with vanilla recipes.
 # ---------------------------------------------------------------------
 items:
+  enderstone_diamond_ore:
+    material: DIAMOND_ORE
+    item-model: ucucraft:enderstone_diamond_ore
+    name: "<yellow>Enderstone Diamond Ore"
+  enderstone_gold_ore:
+    material: GOLD_ORE
+    item-model: ucucraft:enderstone_gold_ore
+    name: "<yellow>Enderstone Gold Ore"
+  enderstone_iron_ore:
+    material: IRON_ORE
+    item-model: ucucraft:enderstone_iron_ore
+    name: "<yellow>Enderstone Iron Ore"
+  enderstone_redstone_ore:
+    material: REDSTONE_ORE
+    item-model: ucucraft:enderstone_redstone_ore
+    name: "<yellow>Enderstone Redstone Ore"
+  enderstone_coal_ore:
+    material: COAL_ORE
+    item-model: ucucraft:enderstone_coal_ore
+    name: "<yellow>Enderstone Coal Ore"
+  blacksmith_hammer:
+    material: BRICK
+    item-model: ucucraft:blacksmith_hammer
+    name: "<gray>Blacksmith Hammer"
+    max-stack-size: 1
+  shimmer:
+    material: CLAY_BALL
+    item-model: ucucraft:shimmer
+    name: "<light_purple>Shimmer</light_purple>"
+  shimmer_bucket:
+    material: WATER_BUCKET
+    item-model: ucucraft:shimmer_bucket
+    name: "<light_purple>Shimmer Bucket</light_purple>"
+    max-stack-size: 1
   rose_gold_alloy:
     material: BRICK
     item-model: ucucraft:rose_gold_alloy
@@ -53,11 +110,610 @@ items:
     equippable-model: ucucraft:rose_gold
     name: "<gradient:#f7c1b0:#e0a899>Rose Gold Boots</gradient>"
 
+  # Season and weather items, drawn with the mob art kit (art/items.py in ucucraft-mobs) and dropped by
+  # season mobs and weather events. Names and lore live in lang/<language>.yml (item-names, item-lore).
+  # UcucraftWeather gives them their effects by id: warmth, shade, readings and footing.
+  # "slot" wears an item that has no armour layer of its own (hats are drawn by their item model).
+  christmas_hat:
+    material: LEATHER_HELMET
+    item-model: ucucraft:christmas_hat
+    slot: head
+    max-stack-size: 1
+  straw_hat:
+    material: LEATHER_HELMET
+    item-model: ucucraft:straw_hat
+    slot: head
+    max-stack-size: 1
+  fur_hood:
+    material: LEATHER_HELMET
+    item-model: ucucraft:fur_hood
+    slot: head
+    max-stack-size: 1
+  fur_coat:
+    material: LEATHER_CHESTPLATE
+    item-model: ucucraft:fur_coat
+    equippable-model: ucucraft:fur_coat
+  linen_shirt:
+    material: LEATHER_CHESTPLATE
+    item-model: ucucraft:linen_shirt
+    equippable-model: ucucraft:linen_shirt
+  snowshoes:
+    material: LEATHER_BOOTS
+    item-model: ucucraft:snowshoes
+    equippable-model: ucucraft:snowshoes
+  hobnail_boots:
+    material: CHAINMAIL_BOOTS
+    item-model: ucucraft:hobnail_boots
+    equippable-model: ucucraft:hobnail_boots
+  ice_skates:
+    material: LEATHER_BOOTS
+    item-model: ucucraft:ice_skates
+    equippable-model: ucucraft:ice_skates
+  thermometer:
+    material: STICK
+    item-model: ucucraft:thermometer
+    max-stack-size: 1
+  storm_glass:
+    material: PRISMARINE_CRYSTALS
+    item-model: ucucraft:storm_glass
+    max-stack-size: 1
+  weather_vane:
+    material: STICK
+    item-model: ucucraft:weather_vane
+    max-stack-size: 1
+  waterskin:
+    material: LEATHER
+    item-model: ucucraft:waterskin
+    max-stack-size: 1
+  hand_warmer:
+    material: BRICK
+    item-model: ucucraft:hand_warmer
+    max-stack-size: 1
+  umbrella:
+    material: STICK
+    item-model: ucucraft:umbrella
+    max-stack-size: 1
+  almanac:
+    material: PAPER
+    item-model: ucucraft:almanac
+    max-stack-size: 1
+  frost_cloth:
+    material: PAPER
+    item-model: ucucraft:frost_cloth
+    max-stack-size: 16
+  aurora_shard:
+    material: AMETHYST_SHARD
+    item-model: ucucraft:aurora_shard
+  eclipse_shard:
+    material: ECHO_SHARD
+    item-model: ucucraft:eclipse_shard
+  fulgurite:
+    material: QUARTZ
+    item-model: ucucraft:fulgurite
+  meteoric_iron:
+    material: RAW_IRON
+    item-model: ucucraft:meteoric_iron
+  pumice:
+    material: FLINT
+    item-model: ucucraft:pumice
+  obsidian_glass:
+    material: AMETHYST_SHARD
+    item-model: ucucraft:obsidian_glass
+
+  # Mob drop materials, drawn in art/materials.py (ucucraft-mobs) and dropped by mobs as docs/DROPS.md there
+  # describes. Paper bases have no vanilla use: crafting, furnaces, brewing, trades and cartography take a custom
+  # item only through these recipes. fuel-ticks makes one burn (1600 = 8 items, like coal).
+  beeswax:
+    material: HONEYCOMB
+    item-model: ucucraft:beeswax
+  oak_gall:
+    material: PAPER
+    item-model: ucucraft:oak_gall
+  birch_tar:
+    material: CHARCOAL
+    item-model: ucucraft:birch_tar
+    fuel-ticks: 1200
+  gale_feather:
+    material: FEATHER
+    item-model: ucucraft:gale_feather
+  peat_brick:
+    material: CHARCOAL
+    item-model: ucucraft:peat_brick
+    fuel-ticks: 1600
+  rime_crystal:
+    material: PAPER
+    item-model: ucucraft:rime_crystal
+  pine_pitch:
+    material: CHARCOAL
+    item-model: ucucraft:pine_pitch
+    fuel-ticks: 800
+  tusk_ivory:
+    material: PAPER
+    item-model: ucucraft:tusk_ivory
+  ochre:
+    material: BRICK
+    item-model: ucucraft:ochre
+  silk_cocoon:
+    material: PAPER
+    item-model: ucucraft:silk_cocoon
+  brass_fitting:
+    material: PAPER
+    item-model: ucucraft:brass_fitting
+  geode_core:
+    material: PAPER
+    item-model: ucucraft:geode_core
+  saltpeter:
+    material: PAPER
+    item-model: ucucraft:saltpeter
+  cave_pearl:
+    material: PAPER
+    item-model: ucucraft:cave_pearl
+  lumen_spores:
+    material: PAPER
+    item-model: ucucraft:lumen_spores
+  sulfur:
+    material: PAPER
+    item-model: ucucraft:sulfur
+  sculk_ichor:
+    material: PAPER
+    item-model: ucucraft:sculk_ichor
+  blood_garnet:
+    material: PAPER
+    item-model: ucucraft:blood_garnet
+  sea_glass:
+    material: PAPER
+    item-model: ucucraft:sea_glass
+  sun_salt:
+    material: PAPER
+    item-model: ucucraft:sun_salt
+  fault_crystal:
+    material: PAPER
+    item-model: ucucraft:fault_crystal
+  salamander_skin:
+    material: LEATHER
+    item-model: ucucraft:salamander_skin
+  newt_hide:
+    material: LEATHER
+    item-model: ucucraft:newt_hide
+  golem_core:
+    material: PAPER
+    item-model: ucucraft:golem_core
+  spore_sac:
+    material: PAPER
+    item-model: ucucraft:spore_sac
+  vine_fang:
+    material: PAPER
+    item-model: ucucraft:vine_fang
+  antlion_mandible:
+    material: PAPER
+    item-model: ucucraft:antlion_mandible
+  borer_plate:
+    material: PAPER
+    item-model: ucucraft:borer_plate
+  wasp_stinger:
+    material: PAPER
+    item-model: ucucraft:wasp_stinger
+  imp_horn:
+    material: PAPER
+    item-model: ucucraft:imp_horn
+  harpy_plume:
+    material: FEATHER
+    item-model: ucucraft:harpy_plume
+  gale_essence:
+    material: PAPER
+    item-model: ucucraft:gale_essence
+  frost_essence:
+    material: PAPER
+    item-model: ucucraft:frost_essence
+  flame_essence:
+    material: PAPER
+    item-model: ucucraft:flame_essence
+  tide_essence:
+    material: PAPER
+    item-model: ucucraft:tide_essence
+  bloom_essence:
+    material: PAPER
+    item-model: ucucraft:bloom_essence
+  herald_sigil:
+    material: PAPER
+    item-model: ucucraft:herald_sigil
+  shark_tooth:
+    material: PAPER
+    item-model: ucucraft:shark_tooth
+  ambergris:
+    material: PAPER
+    item-model: ucucraft:ambergris
+  serpent_scale:
+    material: PAPER
+    item-model: ucucraft:serpent_scale
+
+  # Crops for UcucraftFarming: seeds to plant, what they yield and what is cooked from it. Drawn in
+  # art/farm.py (ucucraft-mobs); the growth stages are models only (crop_<crop>_<stage>), not items.
+  rice_seeds:
+    material: PAPER
+    item-model: ucucraft:rice_seeds
+  corn_seeds:
+    material: PAPER
+    item-model: ucucraft:corn_seeds
+  tomato_seeds:
+    material: PAPER
+    item-model: ucucraft:tomato_seeds
+  chili_seeds:
+    material: PAPER
+    item-model: ucucraft:chili_seeds
+  barley_seeds:
+    material: PAPER
+    item-model: ucucraft:barley_seeds
+  flax_seeds:
+    material: PAPER
+    item-model: ucucraft:flax_seeds
+  lettuce_seeds:
+    material: PAPER
+    item-model: ucucraft:lettuce_seeds
+  grapes_seeds:
+    material: PAPER
+    item-model: ucucraft:grapes_seeds
+  tea_seeds:
+    material: PAPER
+    item-model: ucucraft:tea_seeds
+  coffee_seeds:
+    material: PAPER
+    item-model: ucucraft:coffee_seeds
+  cranberries_seeds:
+    material: PAPER
+    item-model: ucucraft:cranberries_seeds
+  cloudberries_seeds:
+    material: PAPER
+    item-model: ucucraft:cloudberries_seeds
+  rice:
+    material: PAPER
+    item-model: ucucraft:rice
+  corn:
+    material: PAPER
+    item-model: ucucraft:corn
+    food: {nutrition: 3, saturation: 2.4, always: false, seconds: 1.6}
+  tomato:
+    material: PAPER
+    item-model: ucucraft:tomato
+    food: {nutrition: 2, saturation: 1.6, always: false, seconds: 1.6}
+  chili:
+    material: PAPER
+    item-model: ucucraft:chili
+    food: {nutrition: 1, saturation: 0.6, always: true, seconds: 1.2}
+  barley:
+    material: PAPER
+    item-model: ucucraft:barley
+  flax:
+    material: PAPER
+    item-model: ucucraft:flax
+  lettuce:
+    material: PAPER
+    item-model: ucucraft:lettuce
+    food: {nutrition: 2, saturation: 1.2, always: false, seconds: 1.6}
+  grapes:
+    material: PAPER
+    item-model: ucucraft:grapes
+    food: {nutrition: 2, saturation: 1.2, always: false, seconds: 1.2}
+  tea_leaves:
+    material: PAPER
+    item-model: ucucraft:tea_leaves
+  coffee_beans:
+    material: PAPER
+    item-model: ucucraft:coffee_beans
+  cranberries:
+    material: PAPER
+    item-model: ucucraft:cranberries
+    food: {nutrition: 2, saturation: 1.0, always: false, seconds: 0.8}
+  cloudberries:
+    material: PAPER
+    item-model: ucucraft:cloudberries
+    food: {nutrition: 2, saturation: 2.4, always: false, seconds: 0.8}
+  rice_bowl:
+    material: PAPER
+    item-model: ucucraft:rice_bowl
+    max-stack-size: 16
+    food: {nutrition: 7, saturation: 8.4, remainder: BOWL}
+  chili_stew:
+    material: PAPER
+    item-model: ucucraft:chili_stew
+    max-stack-size: 16
+    food: {nutrition: 8, saturation: 9.6, remainder: BOWL}
+  garden_salad:
+    material: PAPER
+    item-model: ucucraft:garden_salad
+    max-stack-size: 16
+    food: {nutrition: 6, saturation: 7.2, remainder: BOWL}
+  roasted_corn:
+    material: PAPER
+    item-model: ucucraft:roasted_corn
+    max-stack-size: 16
+    food: {nutrition: 6, saturation: 7.2}
+  hot_tea:
+    material: PAPER
+    item-model: ucucraft:hot_tea
+    max-stack-size: 16
+    food: {nutrition: 1, saturation: 1.0, always: true, drink: true, remainder: GLASS_BOTTLE}
+  iced_tea:
+    material: PAPER
+    item-model: ucucraft:iced_tea
+    max-stack-size: 16
+    food: {nutrition: 1, saturation: 1.0, always: true, drink: true, remainder: GLASS_BOTTLE}
+  coffee:
+    material: PAPER
+    item-model: ucucraft:coffee
+    max-stack-size: 16
+    food: {nutrition: 1, saturation: 1.0, always: true, drink: true, remainder: GLASS_BOTTLE, effects: [{type: SPEED, seconds: 90, level: 1}, {type: HASTE, seconds: 90, level: 1}]}
+
+  # -------------------------------------------------------------------
+  # Fishing. Items owns these IDs, names and models; UcucraftFishing owns
+  # where they bite, their size, rods' stats and bait effects (fish.yml
+  # and gear.yml there). Cod and salmon bases cook into vanilla food.
+  # Item names are coloured by rarity: white, green, aqua, purple, gold.
+  # -------------------------------------------------------------------
+  fish_sprat:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/sprat
+    name: "<white>Sprat</white>"
+    placeholder: { shape: fish, colors: ["#9fb4c0", "#5d7584"] }
+  fish_minnow:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/minnow
+    name: "<white>Minnow</white>"
+    placeholder: { shape: fish, colors: ["#a7a37a", "#6b6a4a"] }
+  fish_perch:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/perch
+    name: "<white>River Perch</white>"
+    placeholder: { shape: fish, colors: ["#9bab4a", "#3f4a22"] }
+  fish_herring:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/herring
+    name: "<white>Herring</white>"
+    placeholder: { shape: fish, colors: ["#b8c8d8", "#5a7088"] }
+  fish_mackerel:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/mackerel
+    name: "<white>Mackerel</white>"
+    placeholder: { shape: fish, colors: ["#4f8a8b", "#1f3f4f"] }
+  fish_flounder:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/flounder
+    name: "<green>Flounder</green>"
+    placeholder: { shape: fish, colors: ["#a08a6a", "#6a5a40"] }
+  fish_brook_trout:
+    material: SALMON
+    vanilla-uses: true
+    item-model: ucucraft:fish/brook_trout
+    name: "<green>Brook Trout</green>"
+    placeholder: { shape: fish, colors: ["#8a9a6a", "#c0503a"] }
+  fish_catfish:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/catfish
+    name: "<green>Mire Catfish</green>"
+    placeholder: { shape: fish, colors: ["#5a5040", "#2f2a22"] }
+  fish_pike:
+    material: SALMON
+    vanilla-uses: true
+    item-model: ucucraft:fish/pike
+    name: "<green>Northern Pike</green>"
+    placeholder: { shape: fish, colors: ["#6a8a4a", "#c0c070"] }
+  fish_sea_bass:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/sea_bass
+    name: "<green>Sea Bass</green>"
+    placeholder: { shape: fish, colors: ["#7a8a9a", "#3a4a5a"] }
+  fish_red_snapper:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/red_snapper
+    name: "<green>Red Snapper</green>"
+    placeholder: { shape: fish, colors: ["#d0503a", "#f0a080"] }
+  fish_eel:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/eel
+    name: "<green>Silt Eel</green>"
+    placeholder: { shape: fish, colors: ["#4a4a30", "#2a2a18"] }
+  fish_blind_cavefish:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/blind_cavefish
+    name: "<green>Blind Cavefish</green>"
+    placeholder: { shape: fish, colors: ["#e8d0d0", "#b09090"] }
+  fish_oasis_tilapia:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/oasis_tilapia
+    name: "<green>Oasis Tilapia</green>"
+    placeholder: { shape: fish, colors: ["#c0b090", "#7a6a50"] }
+  fish_coral_parrotfish:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/coral_parrotfish
+    name: "<green>Coral Parrotfish</green>"
+    placeholder: { shape: fish, colors: ["#40c0b0", "#f06090"] }
+  fish_lanternfish:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/lanternfish
+    name: "<green>Lanternfish</green>"
+    placeholder: { shape: fish, colors: ["#304060", "#a0f0ff"] }
+  fish_arctic_char:
+    material: SALMON
+    vanilla-uses: true
+    item-model: ucucraft:fish/arctic_char
+    name: "<aqua>Arctic Char</aqua>"
+    placeholder: { shape: fish, colors: ["#8090a0", "#e06040"] }
+  fish_sturgeon:
+    material: SALMON
+    vanilla-uses: true
+    item-model: ucucraft:fish/sturgeon
+    name: "<aqua>Sturgeon</aqua>"
+    placeholder: { shape: fish, colors: ["#6a6a60", "#c0c0b0"] }
+  fish_halibut:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/halibut
+    name: "<aqua>Deepwater Halibut</aqua>"
+    placeholder: { shape: fish, colors: ["#7a6a50", "#e0e0d0"] }
+  fish_bluefin_tuna:
+    material: SALMON
+    vanilla-uses: true
+    item-model: ucucraft:fish/bluefin_tuna
+    name: "<aqua>Bluefin Tuna</aqua>"
+    placeholder: { shape: fish, colors: ["#203a6a", "#a0b0c0"] }
+  fish_ember_carp:
+    material: SALMON
+    vanilla-uses: true
+    item-model: ucucraft:fish/ember_carp
+    name: "<aqua>Ember Carp</aqua>"
+    placeholder: { shape: fish, colors: ["#c04020", "#f0a030"] }
+  fish_golden_carp:
+    material: SALMON
+    vanilla-uses: true
+    item-model: ucucraft:fish/golden_carp
+    name: "<aqua>Aurum Golden Carp</aqua>"
+    placeholder: { shape: fish, colors: ["#e0b030", "#fff070"] }
+  fish_geode_loach:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/geode_loach
+    name: "<aqua>Geode Loach</aqua>"
+    placeholder: { shape: fish, colors: ["#8a60c0", "#e0c0ff"] }
+  fish_blood_piranha:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/blood_piranha
+    name: "<aqua>Blood Piranha</aqua>"
+    placeholder: { shape: fish, colors: ["#802020", "#c0c0c0"] }
+  fish_swordfish:
+    material: SALMON
+    vanilla-uses: true
+    item-model: ucucraft:fish/swordfish
+    name: "<light_purple>Swordfish</light_purple>"
+    placeholder: { shape: fish, colors: ["#304a7a", "#c0c8d0"] }
+  fish_storm_marlin:
+    material: SALMON
+    vanilla-uses: true
+    item-model: ucucraft:fish/storm_marlin
+    name: "<light_purple>Storm Marlin</light_purple>"
+    placeholder: { shape: fish, colors: ["#304050", "#f0f060"] }
+  fish_aurora_char:
+    material: SALMON
+    vanilla-uses: true
+    item-model: ucucraft:fish/aurora_char
+    name: "<light_purple>Aurora Char</light_purple>"
+    placeholder: { shape: fish, colors: ["#40c080", "#a060e0"] }
+  fish_eclipse_eel:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/eclipse_eel
+    name: "<light_purple>Eclipse Eel</light_purple>"
+    placeholder: { shape: fish, colors: ["#202020", "#f0d060"] }
+  fish_wreck_grouper:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/wreck_grouper
+    name: "<gold>Wreckers Grouper</gold>"
+    placeholder: { shape: fish, colors: ["#5a4a30", "#a08050"] }
+  fish_fjord_kingfish:
+    material: SALMON
+    vanilla-uses: true
+    item-model: ucucraft:fish/fjord_kingfish
+    name: "<gold>Fjord Kingfish</gold>"
+    placeholder: { shape: fish, colors: ["#a0c0e0", "#3a5a8a"] }
+  fish_coral_queen:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/coral_queen
+    name: "<gold>Coral Queen</gold>"
+    placeholder: { shape: fish, colors: ["#f080a0", "#40e0d0"] }
+  fish_abyss_angler:
+    material: COD
+    vanilla-uses: true
+    item-model: ucucraft:fish/abyss_angler
+    name: "<gold>Abyss Angler</gold>"
+    placeholder: { shape: fish, colors: ["#101830", "#60f0ff"] }
+  copper_rod:
+    material: FISHING_ROD
+    item-model: ucucraft:rod/copper_rod
+    name: "<white>Copper Fishing Rod</white>"
+    max-damage: 96
+    placeholder: { shape: rod, colors: ["#c87a4a", "#e8a070"] }
+  iron_rod:
+    material: FISHING_ROD
+    item-model: ucucraft:rod/iron_rod
+    name: "<white>Iron Reel Rod</white>"
+    max-damage: 160
+    placeholder: { shape: rod, colors: ["#c8ccd0", "#6a6e72"] }
+  gilded_rod:
+    material: FISHING_ROD
+    item-model: ucucraft:rod/gilded_rod
+    name: "<white>Gilded Lure Rod</white>"
+    max-damage: 128
+    placeholder: { shape: rod, colors: ["#f0c040", "#ffe890"] }
+  deepsea_rod:
+    material: FISHING_ROD
+    item-model: ucucraft:rod/deepsea_rod
+    name: "<white>Deep-Sea Rod</white>"
+    max-damage: 320
+    placeholder: { shape: rod, colors: ["#4ad0d0", "#20606a"] }
+  # Bait rides on vehicles with few vanilla uses; Fishing blocks them
+  # from crafting and smelting as their base material.
+  worms:
+    material: CLAY_BALL
+    item-model: ucucraft:bait/worms
+    name: "<gray>Worms</gray>"
+    placeholder: { shape: bait, colors: ["#c07a70", "#8a4a44"] }
+  chum:
+    material: CLAY_BALL
+    item-model: ucucraft:bait/chum
+    name: "<gray>Chum</gray>"
+    placeholder: { shape: bait, colors: ["#8a3a3a", "#d0c0a0"] }
+  glow_lure:
+    material: CLAY_BALL
+    item-model: ucucraft:bait/glow_lure
+    name: "<aqua>Glow Lure</aqua>"
+    placeholder: { shape: bait, colors: ["#40d0c0", "#e0fff8"] }
+  message_bottle:
+    material: PAPER
+    item-model: ucucraft:message_bottle
+    name: "<yellow>Message in a Bottle</yellow>"
+    max-stack-size: 1
+    placeholder: { shape: bottle, colors: ["#a8d8c8", "#e8dcb0"] }
+  sea_chart:
+    material: PAPER
+    item-model: ucucraft:sea_chart
+    name: "<yellow>Sea Chart</yellow>"
+    max-stack-size: 1
+    placeholder: { shape: chart, colors: ["#e8dcb0", "#c03030"] }
+
 # ---------------------------------------------------------------------
 # Recipes. Set enabled: false on any you don't want.
 #   ingredient/result references:  {item: <custom id>}  or  {material: STONE}
 # ---------------------------------------------------------------------
 recipes:
+  blacksmith_hammer:
+    enabled: true
+    type: shaped
+    shape: ["III", "ISI", " S "]
+    ingredients: { I: { material: IRON_INGOT }, S: { material: STICK } }
+    result: { item: blacksmith_hammer }
+  shimmer_bucket:
+    enabled: true
+    type: shapeless
+    ingredients:
+      - { item: shimmer }
+      - { material: BUCKET }
+    result: { item: shimmer_bucket, amount: 1 }
   # Combine the three raw metals into a raw alloy...
   rose_gold_alloy:
     enabled: true
@@ -130,6 +786,142 @@ recipes:
     shape: ["  N", " I ", "I  "]
     ingredients: { N: { material: IRON_NUGGET }, I: { material: IRON_INGOT } }
     result: { item: lockpick, amount: 1 }
+  # Kitchen: the farm's produce cooked into food that warms or cools (UcucraftWeather gear.food).
+  rice_bowl: {enabled: true, type: shapeless, ingredients: [{item: rice}, {item: rice}, BOWL], result: {item: rice_bowl}}
+  chili_stew: {enabled: true, type: shapeless, ingredients: [{item: chili}, {item: corn}, {item: tomato}, BOWL], result: {item: chili_stew}}
+  garden_salad: {enabled: true, type: shapeless, ingredients: [{item: lettuce}, {item: tomato}, BOWL], result: {item: garden_salad}}
+  hot_tea: {enabled: true, type: shapeless, ingredients: [{item: tea_leaves}, POTION], result: {item: hot_tea}}
+  iced_tea: {enabled: true, type: shapeless, ingredients: [{item: tea_leaves}, POTION, ICE], result: {item: iced_tea}}
+  coffee: {enabled: true, type: shapeless, ingredients: [{item: coffee_beans}, {item: coffee_beans}, POTION], result: {item: coffee}}
+  roasted_corn: {enabled: true, type: furnace, input: {item: corn}, result: {item: roasted_corn}, experience: 0.35, cooking-time: 200}
+  barley_bread: {enabled: true, type: shapeless, ingredients: [{item: barley}, {item: barley}, {item: barley}], result: {material: BREAD}}
+  linen_shirt: {enabled: true, type: shaped, shape: ["F F", "FFF", "FFF"], ingredients: {F: {item: flax}}, result: {item: linen_shirt}}
+
+  # Fishing rods. Fishing also refuses a cast with a rod above the
+  # caster's country era, so a traded rod follows the same ladder.
+  copper_rod:
+    enabled: true
+    type: shaped
+    shape: ["  I", " IS", "I S"]
+    ingredients: { I: { material: COPPER_INGOT }, S: { material: STRING } }
+    result: { item: copper_rod }
+  iron_rod:
+    enabled: true
+    type: shaped
+    shape: ["  I", " IS", "I S"]
+    ingredients: { I: { material: IRON_INGOT }, S: { material: STRING } }
+    result: { item: iron_rod }
+  gilded_rod:
+    enabled: true
+    type: shaped
+    shape: ["  G", " IS", "I S"]
+    ingredients: { G: { material: GOLD_INGOT }, I: { material: IRON_INGOT }, S: { material: STRING } }
+    result: { item: gilded_rod }
+  deepsea_rod:
+    enabled: true
+    type: shaped
+    shape: ["  D", " IS", "I P"]
+    ingredients: { D: { material: DIAMOND }, I: { material: IRON_INGOT }, S: { material: STRING }, P: { material: PRISMARINE_SHARD } }
+    result: { item: deepsea_rod }
+  chum_from_sprats:
+    enabled: true
+    type: shapeless
+    ingredients:
+      - { item: fish_sprat }
+      - { item: fish_sprat }
+      - { material: BONE_MEAL }
+    result: { item: chum, amount: 4 }
+  chum_from_minnows:
+    enabled: true
+    type: shapeless
+    ingredients:
+      - { item: fish_minnow }
+      - { item: fish_minnow }
+      - { material: BONE_MEAL }
+    result: { item: chum, amount: 4 }
+  glow_lure:
+    enabled: true
+    type: shapeless
+    ingredients: [GLOW_INK_SAC, STRING, IRON_NUGGET]
+    result: { item: glow_lure, amount: 2 }
+
+  # Mob drop materials (ucucraft-mobs/docs/DROPS.md): what they turn into.
+  beeswax_candles: {enabled: true, type: shapeless, ingredients: [{item: beeswax}, STRING], result: {material: CANDLE, amount: 2}}
+  oak_gall_ink: {enabled: true, type: shapeless, ingredients: [{item: oak_gall}, POTION], result: {material: INK_SAC, amount: 2}}
+  birch_tar_torches:
+    enabled: true
+    type: shaped
+    shape: ["T", "S"]
+    ingredients: { T: { item: birch_tar }, S: { material: STICK } }
+    result: { material: TORCH, amount: 8 }
+  pine_pitch_torches:
+    enabled: true
+    type: shaped
+    shape: ["P", "S"]
+    ingredients: { P: { item: pine_pitch }, S: { material: STICK } }
+    result: { material: TORCH, amount: 6 }
+  gale_feather_arrows:
+    enabled: true
+    type: shaped
+    shape: ["F", "S", "G"]
+    ingredients: { F: { material: FLINT }, S: { material: STICK }, G: { item: gale_feather } }
+    result: { material: ARROW, amount: 8 }
+  rime_crystal_ice: {enabled: true, type: shapeless, ingredients: [{item: rime_crystal}], result: {material: PACKED_ICE, amount: 4}}
+  tusk_ivory_bone_block: {enabled: true, type: shapeless, ingredients: [{item: tusk_ivory}], result: {material: BONE_BLOCK}}
+  fulgurite_glass: {enabled: true, type: shapeless, ingredients: [{item: fulgurite}], result: {material: GLASS, amount: 4}}
+  ochre_dye: {enabled: true, type: shapeless, ingredients: [{item: ochre}], result: {material: ORANGE_DYE, amount: 2}}
+  ochre_terracotta:
+    enabled: true
+    type: shaped
+    shape: ["TTT", "TOT", "TTT"]
+    ingredients: { T: { material: TERRACOTTA }, O: { item: ochre } }
+    result: { material: ORANGE_TERRACOTTA, amount: 8 }
+  silk_cocoon_string: {enabled: true, type: shapeless, ingredients: [{item: silk_cocoon}], result: {material: STRING, amount: 4}}
+  brass_compass:
+    enabled: true
+    type: shaped
+    shape: [" B ", "BRB", " B "]
+    ingredients: { B: { item: brass_fitting }, R: { material: REDSTONE } }
+    result: { material: COMPASS }
+  brass_spyglass:
+    enabled: true
+    type: shaped
+    shape: ["A", "B", "B"]
+    ingredients: { A: { material: AMETHYST_SHARD }, B: { item: brass_fitting } }
+    result: { material: SPYGLASS }
+  brass_lockpick: {enabled: true, type: shapeless, ingredients: [{item: brass_fitting}, IRON_NUGGET], result: {item: lockpick}}
+  geode_core_amethyst: {enabled: true, type: shapeless, ingredients: [{item: geode_core}], result: {material: AMETHYST_SHARD, amount: 6}}
+  saltpeter_gunpowder: {enabled: true, type: shapeless, ingredients: [{item: saltpeter}, {item: sulfur}, CHARCOAL], result: {material: GUNPOWDER, amount: 3}}
+  sulfur_fire_charges: {enabled: true, type: shapeless, ingredients: [{item: sulfur}, COAL, GUNPOWDER], result: {material: FIRE_CHARGE, amount: 3}}
+  lumen_spores_lichen: {enabled: true, type: shapeless, ingredients: [{item: lumen_spores}], result: {material: GLOW_LICHEN, amount: 2}}
+  sea_glass_panes: {enabled: true, type: shapeless, ingredients: [{item: sea_glass}], result: {material: CYAN_STAINED_GLASS_PANE, amount: 4}}
+  fault_crystal_quartz: {enabled: true, type: shapeless, ingredients: [{item: fault_crystal}], result: {material: QUARTZ, amount: 4}}
+  salamander_skin_leather: {enabled: true, type: smoker, input: {item: salamander_skin}, result: {material: LEATHER}, cooking-time: 100}
+  newt_hide_leather: {enabled: true, type: smoker, input: {item: newt_hide}, result: {material: LEATHER}, cooking-time: 100}
+  spore_sac_bone_meal: {enabled: true, type: shapeless, ingredients: [{item: spore_sac}], result: {material: BONE_MEAL, amount: 4}}
+  vine_fang_arrows:
+    enabled: true
+    type: shaped
+    shape: ["V", "S", "F"]
+    ingredients: { V: { item: vine_fang }, S: { material: STICK }, F: { material: FEATHER } }
+    result: { material: ARROW, amount: 4 }
+  antlion_mandible_bone_meal: {enabled: true, type: shapeless, ingredients: [{item: antlion_mandible}], result: {material: BONE_MEAL, amount: 4}}
+  antlion_mandible_nuggets: {enabled: true, type: furnace, input: {item: antlion_mandible}, result: {material: IRON_NUGGET, amount: 2}, cooking-time: 200}
+  borer_plate_helmet:
+    enabled: true
+    type: shaped
+    shape: ["BBB", "B B"]
+    ingredients: { B: { item: borer_plate } }
+    result: { material: TURTLE_HELMET }
+  imp_horn_fire_charges: {enabled: true, type: shapeless, ingredients: [{item: imp_horn}, COAL], result: {material: FIRE_CHARGE, amount: 2}}
+  gale_essence_wind: {enabled: true, type: shapeless, ingredients: [{item: gale_essence}], result: {material: WIND_CHARGE, amount: 4}}
+  bloom_essence_bone_meal: {enabled: true, type: shapeless, ingredients: [{item: bloom_essence}], result: {material: BONE_MEAL, amount: 8}}
+  shark_tooth_arrows:
+    enabled: true
+    type: shaped
+    shape: ["T", "S", "F"]
+    ingredients: { T: { item: shark_tooth }, S: { material: STICK }, F: { material: FEATHER } }
+    result: { material: ARROW, amount: 4 }
 
 # ---------------------------------------------------------------------
 # Armor revamp.

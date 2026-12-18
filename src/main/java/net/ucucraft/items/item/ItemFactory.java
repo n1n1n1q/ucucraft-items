@@ -63,6 +63,7 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
             java.util.List<String> lore = lang != null && !lang.rawList("item-lore." + id).isEmpty()
                     ? lang.rawList("item-lore." + id) : s.getStringList("lore");
             ItemDef.Food food = food(id, s.getConfigurationSection("food"));
+            Integer maxDamage = s.contains("max-damage") ? s.getInt("max-damage") : null;
             defs.put(id, new ItemDef(
                     id,
                     material,
@@ -72,7 +73,12 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
                     maxStack,
                     slot,
                     java.util.List.copyOf(lore),
-                    food
+                    food,
+                    maxDamage,
+                    s.getString("placeholder.shape"),
+                    s.getStringList("placeholder.colors"),
+                    s.contains("fuel-ticks") ? s.getInt("fuel-ticks") : null,
+                    s.getBoolean("vanilla-uses", false)
             ));
         }
     }
@@ -103,8 +109,17 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
         return value == null || value.isBlank() ? null : NamespacedKey.fromString(value);
     }
 
+    public java.util.Collection<ItemDef> defs() {
+        return java.util.Collections.unmodifiableCollection(defs.values());
+    }
+
     public Set<String> ids() {
         return defs.keySet();
+    }
+
+    /** The definition of a custom id, or null. */
+    public ItemDef def(String id) {
+        return id == null ? null : defs.get(id);
     }
 
     public boolean isKnown(String id) {
@@ -127,6 +142,9 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
         }
         if (def.maxStackSize() != null) {
             meta.setMaxStackSize(def.maxStackSize());
+        }
+        if (def.maxDamage() != null && meta instanceof org.bukkit.inventory.meta.Damageable damageable) {
+            damageable.setMaxDamage(def.maxDamage());
         }
         if (def.equippableModel() != null) {
             EquippableComponent equippable = meta.getEquippable();

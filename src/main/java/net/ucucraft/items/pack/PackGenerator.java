@@ -1,6 +1,7 @@
 package net.ucucraft.items.pack;
 
 import org.bukkit.plugin.Plugin;
+import net.ucucraft.items.item.ItemDef;
 import net.ucucraft.items.ore.OreBlocks;
 
 import javax.imageio.ImageIO;
@@ -46,10 +47,21 @@ public final class PackGenerator {
 
     /** Texture path (relative to the textures/ folder) -> placeholder renderer. */
     private final Map<String, Supplier<BufferedImage>> textures = new LinkedHashMap<>();
+    /** Model path -> item definition, for items that declare a placeholder shape. */
+    private final Map<String, ItemDef> drawn = new LinkedHashMap<>();
 
-    public PackGenerator(Plugin plugin, String namespace) {
+    public PackGenerator(Plugin plugin, String namespace, java.util.Collection<ItemDef> defs) {
         this.plugin = plugin;
         this.namespace = namespace;
+        for (ItemDef def : defs) {
+            if (def.placeholderShape() == null || def.itemModel() == null
+                    || !def.itemModel().getNamespace().equals(namespace)) {
+                continue;
+            }
+            String path = def.itemModel().getKey();
+            drawn.put(path, def);
+            textures.put("item/" + path + ".png", () -> Placeholders.draw(def.placeholderShape(), def.placeholderColors()));
+        }
         for (String mineral : OreBlocks.MINERALS) {
             textures.put("block/enderstone_" + mineral + "_ore.png", () -> oreTexture(mineral));
         }
@@ -76,6 +88,17 @@ public final class PackGenerator {
         writeMcMeta(root);
         for (String id : ITEM_ICONS) {
             writeItemModel(assets, id);
+        }
+        for (Map.Entry<String, ItemDef> entry : drawn.entrySet()) {
+            String path = entry.getKey();
+            String parent = "rod".equals(entry.getValue().placeholderShape())
+                    ? "minecraft:item/handheld_rod" : "minecraft:item/generated";
+            write(assets.resolve("items/" + path + ".json"), """
+                    { "model": { "type": "minecraft:model", "model": "%s:item/%s" } }
+                    """.formatted(namespace, path));
+            write(assets.resolve("models/item/" + path + ".json"), """
+                    { "parent": "%s", "textures": { "layer0": "%s:item/%s" } }
+                    """.formatted(parent, namespace, path));
         }
         for (String mineral : OreBlocks.MINERALS) {
             String id = "enderstone_" + mineral + "_ore";

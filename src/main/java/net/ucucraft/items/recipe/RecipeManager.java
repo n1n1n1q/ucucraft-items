@@ -6,18 +6,21 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.inventory.BlastingRecipe;
+import org.bukkit.inventory.CampfireRecipe;
 import org.bukkit.inventory.FurnaceRecipe;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.Recipe;
 import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.ShapelessRecipe;
+import org.bukkit.inventory.SmokingRecipe;
 import org.bukkit.plugin.Plugin;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/** Registers and removes the plugin's crafting/smelting recipes from config. */
+/** Registers and removes the plugin's crafting and cooking recipes (furnace, smoker, blast_furnace, campfire) from config. */
 public final class RecipeManager {
 
     private final Plugin plugin;
@@ -65,6 +68,12 @@ public final class RecipeManager {
         return switch (type) {
             case "shapeless" -> shapeless(key, result, s);
             case "furnace" -> furnace(key, result, s);
+            case "smoker" -> new SmokingRecipe(key, result, choice(s.get("input")),
+                    (float) s.getDouble("experience", 0.1), s.getInt("cooking-time", 100));
+            case "blast_furnace" -> new BlastingRecipe(key, result, choice(s.get("input")),
+                    (float) s.getDouble("experience", 0.1), s.getInt("cooking-time", 100));
+            case "campfire" -> new CampfireRecipe(key, result, choice(s.get("input")),
+                    (float) s.getDouble("experience", 0.1), s.getInt("cooking-time", 600));
             case "shaped" -> shaped(key, result, s);
             default -> throw new IllegalArgumentException("unknown recipe type: " + type);
         };

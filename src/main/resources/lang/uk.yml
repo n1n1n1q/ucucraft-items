@@ -40,6 +40,46 @@ item-names:
   meteoric_iron: "<#857a6f>Метеоритне залізо"
   pumice: "<#d0cdc4>Пемза"
   obsidian_glass: "<#7a55b5>Обсидіанове скло"
+  beeswax: "<#f2c85e>Бджолиний віск"
+  oak_gall: "<#b88a56>Дубовий горішок"
+  birch_tar: "<#5a4b3b>Березовий дьоготь"
+  gale_feather: "<#a6e8ff>Буревійне перо"
+  peat_brick: "<#6a553b>Торф’яна цеглина"
+  rime_crystal: "<#a6cff2>Кристал інею"
+  pine_pitch: "<#d08a2a>Соснова смола"
+  tusk_ivory: "<#ebe5cf>Бивнева кістка"
+  ochre: "<#dc8236>Охра"
+  silk_cocoon: "<#f2efe5>Шовковий кокон"
+  brass_fitting: "<#d9a62c>Латунна арматура"
+  geode_core: "<#c19ae6>Серце жеоди"
+  saltpeter: "<#f0efeb>Селітра"
+  cave_pearl: "<#f6f2e8>Печерна перлина"
+  lumen_spores: "<#7af0c4>Світні спори"
+  sulfur: "<#efe259>Сірка"
+  sculk_ichor: "<#27c9c4>Скалковий іхор"
+  blood_garnet: "<#bd2a3f>Кривавий гранат"
+  sea_glass: "<#7dc6ba>Морське скло"
+  sun_salt: "<#ece0b6>Сонячна сіль"
+  fault_crystal: "<#dbd8d2>Кристал розлому"
+  salamander_skin: "<#f08f3e>Шкіра саламандри"
+  newt_hide: "<#7c9e4c>Шкурка тритона"
+  golem_core: "<#fb923c>Ядро голема"
+  spore_sac: "<#bf97ae>Спорова торбинка"
+  vine_fang: "<#90a552>Лозяне ікло"
+  antlion_mandible: "<#875b31>Щелепа мурашиного лева"
+  borer_plate: "<#c8a66b>Пластина бурильника"
+  wasp_stinger: "<#e0aa22>Жало оси"
+  imp_horn: "<#b04028>Ріг біса"
+  harpy_plume: "<#bc976c>Перо гарпії"
+  gale_essence: "<#c8f6ff>Есенція бурі"
+  frost_essence: "<#8cc8f5>Есенція морозу"
+  flame_essence: "<#ff8a2a>Есенція полум’я"
+  tide_essence: "<#1fa3b8>Есенція припливу"
+  bloom_essence: "<#f08ab8>Есенція цвітіння"
+  herald_sigil: "<#efc650>Печатка глашатая"
+  shark_tooth: "<#ece8db>Акулячий зуб"
+  ambergris: "<#b5b1a4>Амбра"
+  serpent_scale: "<#38a8a3>Луска змія"
   rice_seeds: "<#c9b27a>Насіння рису"
   corn_seeds: "<#c9b27a>Насіння кукурудзи"
   tomato_seeds: "<#c9b27a>Насіння томатів"
@@ -94,6 +134,46 @@ item-lore:
   meteoric_iron: ["<gray>Залізо з неба. Переплавляється на залізо."]
   pumice: ["<gray>Легкий пористий вулканічний камінь."]
   obsidian_glass: ["<gray>Вулканічне скло з лавової бомби."]
+  beeswax: ["<gray>З вуликів Heartland. Вощить мідь."]
+  oak_gall: ["<gray>Росте на дубах Westwood. З нього чорнило."]
+  birch_tar: ["<gray>Виварюють вуглярі Silverbirch."]
+  gale_feather: ["<gray>Губиться на вітрах Stormcrown."]
+  peat_brick: ["<gray>Нарізана на болотах Blackmere. Горить як вугілля."]
+  rime_crystal: ["<gray>Ніколи до кінця не тане."]
+  pine_pitch: ["<gray>Живиця Snowpine, липка й швидко горить."]
+  tusk_ivory: ["<gray>Від Tuskfin із Shiverfjord."]
+  ochre: ["<gray>Земляний пігмент Aurum."]
+  silk_cocoon: ["<gray>Сплітають ткачі Verdhollow."]
+  brass_fitting: ["<gray>Знята з уламків Wreckers."]
+  geode_core: ["<gray>Серцевина жеоди з Geodehaven."]
+  saltpeter: ["<gray>Зішкрябана зі стін печер."]
+  cave_pearl: ["<gray>Росте краплю за краплею під сталактитами."]
+  lumen_spores: ["<gray>Світяться в пишних печерах."]
+  sulfur: ["<gray>Жовта кірка із сірчаних печер."]
+  sculk_ichor: ["<gray>Видобутий із глибин."]
+  blood_garnet: ["<gray>Дає лише кривавий місяць."]
+  sea_glass: ["<gray>Лишається на березі після цунамі."]
+  sun_salt: ["<gray>Висохла під час спеки."]
+  fault_crystal: ["<gray>Відколовся від скелі під час землетрусу."]
+  salamander_skin: ["<gray>Закоптіть, щоб отримати шкіру."]
+  newt_hide: ["<gray>Закоптіть, щоб отримати шкіру."]
+  golem_core: ["<gray>Досі тепле."]
+  spore_sac: ["<gray>Від спорника. Згодиться на городі."]
+  vine_fang: ["<gray>Зуб клацала."]
+  antlion_mandible: ["<gray>Досить гостра, щоб різати пісковик."]
+  borer_plate: ["<gray>Панцир Dune Borer."]
+  wasp_stinger: ["<gray>Досі має отруту."]
+  imp_horn: ["<gray>Тліє на кінчику."]
+  harpy_plume: ["<gray>Махове перо Cliff Harpy."]
+  gale_essence: ["<gray>Дух вітру в пляшечці."]
+  frost_essence: ["<gray>Дух морозу в пляшечці."]
+  flame_essence: ["<gray>Дух вогню в пляшечці."]
+  tide_essence: ["<gray>Дух води в пляшечці."]
+  bloom_essence: ["<gray>Дух квітів у пляшечці."]
+  herald_sigil: ["<gray>Знята з полеглого глашатая."]
+  shark_tooth: ["<gray>Зазубрений."]
+  ambergris: ["<gray>Рідкісна й запашна, від кита."]
+  serpent_scale: ["<gray>Від Tidecoil Serpent."]
   rice_seeds: ["<gray>Сади на зораній землі. Найкраще росте в рідних краях."]
   corn_seeds: ["<gray>Сади на зораній землі. Найкраще росте в рідних краях."]
   tomato_seeds: ["<gray>Сади на зораній землі. Найкраще росте в рідних краях."]

@@ -8,6 +8,10 @@ import org.bukkit.inventory.EquipmentSlot;
 /**
  * Immutable definition of a custom item loaded from config.
  * slot: where it is worn when it has no equipment model of its own (a hat drawn by its item model), or null.
+ * {@code placeholderShape} and {@code placeholderColors} describe the drawn icon the pack seeds for items
+ * that have no built-in texture: fish, rod, bait, bottle or chart.
+ * {@code fuelTicks} is the burn time in a furnace, or null when the item must not burn at all.
+ * {@code vanillaUses} lets furnaces, campfires and villagers treat it as its base material (fish cook as cod).
  */
 public record ItemDef(
         String id,
@@ -18,7 +22,12 @@ public record ItemDef(
         Integer maxStackSize,
         EquipmentSlot slot,
         List<String> lore,
-        Food food
+        Food food,
+        Integer maxDamage,
+        String placeholderShape,
+        List<String> placeholderColors,
+        Integer fuelTicks,
+        boolean vanillaUses
 ) {
     /**
      * Eaten or drunk. seconds is the time to consume; remainder is what is left in hand (a bowl, a bottle);

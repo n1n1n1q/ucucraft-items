@@ -8,6 +8,7 @@ import net.ucucraft.items.config.Lang;
 import net.ucucraft.items.item.ItemFactory;
 import net.ucucraft.items.pack.PackGenerator;
 import net.ucucraft.items.pack.PackHost;
+import net.ucucraft.items.api.CustomItems;
 import net.ucucraft.items.api.ShimmerApi;
 import net.ucucraft.items.api.EnderstoneOres;
 import net.ucucraft.items.ore.OreBlocks;
@@ -57,10 +58,27 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         getServer().getServicesManager().register(EnderstoneOres.class, ores, this, ServicePriority.Normal);
         getServer().getPluginManager().registerEvents(new HammerCrafting(items), this);
         getServer().getPluginManager().registerEvents(new net.ucucraft.items.recipe.IngredientGuard(this, items), this);
+        getServer().getPluginManager().registerEvents(new net.ucucraft.items.recipe.MachineGuard(this, items), this);
         getServer().getPluginManager().registerEvents(new ArmorListener(armorService), this);
         getServer().getPluginManager().registerEvents(new ShimmerListener(this, shimmer), this);
         getServer().getServicesManager().register(ShimmerApi.class, shimmer, this, ServicePriority.Normal);
         getServer().getServicesManager().register(net.ucucraft.items.api.ItemsApi.class, items, this, ServicePriority.Normal);
+        getServer().getServicesManager().register(CustomItems.class, new CustomItems() {
+            @Override
+            public ItemStack create(String id) {
+                return createItem(id);
+            }
+
+            @Override
+            public String idOf(ItemStack item) {
+                return items.idOf(item);
+            }
+
+            @Override
+            public java.util.Set<String> ids() {
+                return java.util.Set.copyOf(items.ids());
+            }
+        }, this, ServicePriority.Normal);
         getServer().getPluginManager().registerEvents(packHost, this);
         publishPack();
         ItemsCommand command = new ItemsCommand(this);
@@ -89,12 +107,16 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         reloadConfig();
         FileConfiguration config = getConfig();
 
-        // The item and recipe loaders enumerate local keys. Include this new definition on older installs.
+        // The item and recipe loaders enumerate local keys. Include definitions added since an
+        // install was created; a recipe is switched off with enabled: false, not by deleting it.
         var additions = new java.util.ArrayList<String>();
-        var defaults = config.getDefaults();
-        for (String section : java.util.List.of("items", "recipes")) {
-            var known = defaults == null ? null : defaults.getConfigurationSection(section);
-            if (known != null) for (String id : known.getKeys(false)) additions.add(section + "." + id);
+        if (config.getDefaults() != null) {
+            for (String section : java.util.List.of("items", "recipes")) {
+                var defaults = config.getDefaults().getConfigurationSection(section);
+                if (defaults != null) {
+                    for (String id : defaults.getKeys(false)) additions.add(section + "." + id);
+                }
+            }
         }
         for (String path : additions) {
             if (!config.contains(path, true) && config.getDefaults() != null) {
@@ -109,7 +131,7 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         shimmer.configure(config.getConfigurationSection("shimmer"));
 
         String namespace = config.getString("resource-pack.namespace", "ucucraft");
-        this.pack = new PackGenerator(this, namespace);
+        this.pack = new PackGenerator(this, namespace, items.defs());
         packHost.configure(config.getConfigurationSection("resource-pack"));
 
         startSetBonusTask(config.getInt("armor.set-bonus.apply-interval-ticks", 40));

@@ -41,6 +41,46 @@ item-names:
   meteoric_iron: "<#857a6f>Meteoric Iron"
   pumice: "<#d0cdc4>Pumice"
   obsidian_glass: "<#7a55b5>Obsidian Glass"
+  beeswax: "<#f2c85e>Beeswax"
+  oak_gall: "<#b88a56>Oak Gall"
+  birch_tar: "<#5a4b3b>Birch Tar"
+  gale_feather: "<#a6e8ff>Gale Feather"
+  peat_brick: "<#6a553b>Peat Brick"
+  rime_crystal: "<#a6cff2>Rime Crystal"
+  pine_pitch: "<#d08a2a>Pine Pitch"
+  tusk_ivory: "<#ebe5cf>Tusk Ivory"
+  ochre: "<#dc8236>Ochre"
+  silk_cocoon: "<#f2efe5>Silk Cocoon"
+  brass_fitting: "<#d9a62c>Brass Fitting"
+  geode_core: "<#c19ae6>Geode Core"
+  saltpeter: "<#f0efeb>Saltpeter"
+  cave_pearl: "<#f6f2e8>Cave Pearl"
+  lumen_spores: "<#7af0c4>Lumen Spores"
+  sulfur: "<#efe259>Sulfur"
+  sculk_ichor: "<#27c9c4>Sculk Ichor"
+  blood_garnet: "<#bd2a3f>Blood Garnet"
+  sea_glass: "<#7dc6ba>Sea Glass"
+  sun_salt: "<#ece0b6>Sun Salt"
+  fault_crystal: "<#dbd8d2>Fault Crystal"
+  salamander_skin: "<#f08f3e>Salamander Skin"
+  newt_hide: "<#7c9e4c>Newt Hide"
+  golem_core: "<#fb923c>Golem Core"
+  spore_sac: "<#bf97ae>Spore Sac"
+  vine_fang: "<#90a552>Vine Fang"
+  antlion_mandible: "<#875b31>Antlion Mandible"
+  borer_plate: "<#c8a66b>Borer Plate"
+  wasp_stinger: "<#e0aa22>Wasp Stinger"
+  imp_horn: "<#b04028>Imp Horn"
+  harpy_plume: "<#bc976c>Harpy Plume"
+  gale_essence: "<#c8f6ff>Gale Essence"
+  frost_essence: "<#8cc8f5>Frost Essence"
+  flame_essence: "<#ff8a2a>Flame Essence"
+  tide_essence: "<#1fa3b8>Tide Essence"
+  bloom_essence: "<#f08ab8>Bloom Essence"
+  herald_sigil: "<#efc650>Herald Sigil"
+  shark_tooth: "<#ece8db>Shark Tooth"
+  ambergris: "<#b5b1a4>Ambergris"
+  serpent_scale: "<#38a8a3>Serpent Scale"
   rice_seeds: "<#c9b27a>Rice Seeds"
   corn_seeds: "<#c9b27a>Corn Seeds"
   tomato_seeds: "<#c9b27a>Tomato Seeds"
@@ -95,6 +135,46 @@ item-lore:
   meteoric_iron: ["<gray>Iron from the sky. Smelts into iron."]
   pumice: ["<gray>Light, porous volcanic stone."]
   obsidian_glass: ["<gray>Volcanic glass from a lava bomb."]
+  beeswax: ["<gray>From Heartland hives. Waxes copper."]
+  oak_gall: ["<gray>Westwood oaks grow them. Steep for ink."]
+  birch_tar: ["<gray>Silverbirch charcoal burners boil it down."]
+  gale_feather: ["<gray>Shed on the Stormcrown winds."]
+  peat_brick: ["<gray>Cut from the Blackmere bogs. Burns like coal."]
+  rime_crystal: ["<gray>Never quite melts."]
+  pine_pitch: ["<gray>Snowpine resin, sticky and quick to burn."]
+  tusk_ivory: ["<gray>From the Tuskfin of the Shiverfjord."]
+  ochre: ["<gray>Aurum earth pigment."]
+  silk_cocoon: ["<gray>Verdhollow weavers spin these."]
+  brass_fitting: ["<gray>Salvaged from the Wreckers wrecks."]
+  geode_core: ["<gray>The heart of a Geodehaven geode."]
+  saltpeter: ["<gray>Scraped from cave walls."]
+  cave_pearl: ["<gray>Grown drop by drop under dripstone."]
+  lumen_spores: ["<gray>They glow in lush caves."]
+  sulfur: ["<gray>Yellow crust from the sulfur caves."]
+  sculk_ichor: ["<gray>Drawn from the deep."]
+  blood_garnet: ["<gray>Only the blood moon gives these."]
+  sea_glass: ["<gray>Left on the shore by a tsunami."]
+  sun_salt: ["<gray>Dried out in a heat wave."]
+  fault_crystal: ["<gray>Split from rock in an earthquake."]
+  salamander_skin: ["<gray>Smoke it into leather."]
+  newt_hide: ["<gray>Smoke it into leather."]
+  golem_core: ["<gray>Still warm."]
+  spore_sac: ["<gray>From a sporeling. Good for the garden."]
+  vine_fang: ["<gray>The bite of a snapper."]
+  antlion_mandible: ["<gray>Sharp enough to cut sandstone."]
+  borer_plate: ["<gray>Armour from the Dune Borer."]
+  wasp_stinger: ["<gray>Still carries venom."]
+  imp_horn: ["<gray>Smoulders at the tip."]
+  harpy_plume: ["<gray>A flight feather from the Cliff Harpy."]
+  gale_essence: ["<gray>A wind spirit, bottled."]
+  frost_essence: ["<gray>A frost spirit, bottled."]
+  flame_essence: ["<gray>A fire spirit, bottled."]
+  tide_essence: ["<gray>A water spirit, bottled."]
+  bloom_essence: ["<gray>A flower spirit, bottled."]
+  herald_sigil: ["<gray>Taken from a fallen herald."]
+  shark_tooth: ["<gray>Serrated."]
+  ambergris: ["<gray>Rare and fragrant, from a whale."]
+  serpent_scale: ["<gray>From the Tidecoil Serpent."]
   rice_seeds: ["<gray>Plant on farmland. Grows best in its home lands."]
   corn_seeds: ["<gray>Plant on farmland. Grows best in its home lands."]
   tomato_seeds: ["<gray>Plant on farmland. Grows best in its home lands."]

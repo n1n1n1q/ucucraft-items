@@ -1,12 +1,200 @@
+prefix: "<dark_gray>[</dark_gray><#e8a598>Предмети</#e8a598><dark_gray>]</dark_gray> "
 no-permission: "<red>У вас немає прав на цю дію."
 players-only: "<red>Лише гравці можуть це використовувати."
 reloaded: "<green>Конфігурацію перезавантажено."
 unknown-item: "<red>Невідомий предмет: <white><id></white>"
 unknown-player: "<red>Гравця не знайдено: <white><name></white>"
-usage: "<yellow>Використання: <white>/ucitems <give|pack|reload></white>"
-usage-give: "<yellow>Використання: <white>/ucitems give <item> [гравець] [кількість]</white>"
+usage: "<yellow>Використання: <white>/items <help|give|pack|reload></white>"
+usage-give: "<yellow>Використання: <white>/items give <предмет> [гравець] [кількість]</white>"
+help-header: "<#e8a598>Команди предметів"
+help-give: "<white>/items give <предмет> [гравець] [кількість]</white> <gray>· видати особливий предмет"
+help-pack: "<white>/items pack</white> <gray>· перезібрати й надіслати ресурспак"
+help-reload: "<white>/items reload</white> <gray>· перезавантажити конфігурацію"
 gave-item: "<green>Видано <white><amount>x <item></white> гравцю <white><player></white>."
 received-item: "<green>Ви отримали <white><amount>x <item></white>."
 pack-generating: "<gray>Генерування ресурспаку..."
 pack-done: "<green>Ресурспак збережено у <white><path></white>"
+pack-published: "<green>Гравці тепер завантажують новий ресурспак. Надіслано <white><count></white> онлайн."
 pack-failed: "<red>Не вдалося згенерувати ресурспак: <white><error></white>"
+
+item-names:
+  christmas_hat: "<#e05a4e>Різдвяна шапка"
+  straw_hat: "<#e6c46a>Солом'яний капелюх"
+  fur_hood: "<#b39066>Хутряний каптур"
+  fur_coat: "<#b39066>Хутряна шуба"
+  linen_shirt: "<#efe7d6>Лляна сорочка"
+  snowshoes: "<#cfe3ef>Снігоступи"
+  hobnail_boots: "<#a9adb3>Чоботи з цвяхами"
+  ice_skates: "<#bfe6ff>Ковзани"
+  thermometer: "<#e8453a>Термометр"
+  storm_glass: "<#a9cdd8>Штормгласс"
+  weather_vane: "<#c26b45>Флюгер"
+  waterskin: "<#b07a4f>Бурдюк"
+  hand_warmer: "<#f07a26>Грілка для рук"
+  umbrella: "<#4a7cb0>Парасоля"
+  almanac: "<#6fbf9a>Альманах хлібороба"
+  frost_cloth: "<#dbe7f2>Укривне полотно"
+  aurora_shard: "<#4fd9a4>Уламок сяйва"
+  eclipse_shard: "<#8a7bd0>Уламок затемнення"
+  fulgurite: "<#c4b18e>Фульгурит"
+  meteoric_iron: "<#857a6f>Метеоритне залізо"
+  pumice: "<#d0cdc4>Пемза"
+  obsidian_glass: "<#7a55b5>Обсидіанове скло"
+  beeswax: "<#f2c85e>Бджолиний віск"
+  oak_gall: "<#b88a56>Дубовий горішок"
+  birch_tar: "<#5a4b3b>Березовий дьоготь"
+  gale_feather: "<#a6e8ff>Буревійне перо"
+  peat_brick: "<#6a553b>Торф’яна цеглина"
+  rime_crystal: "<#a6cff2>Кристал інею"
+  pine_pitch: "<#d08a2a>Соснова смола"
+  tusk_ivory: "<#ebe5cf>Бивнева кістка"
+  ochre: "<#dc8236>Охра"
+  silk_cocoon: "<#f2efe5>Шовковий кокон"
+  brass_fitting: "<#d9a62c>Латунна арматура"
+  geode_core: "<#c19ae6>Серце жеоди"
+  saltpeter: "<#f0efeb>Селітра"
+  cave_pearl: "<#f6f2e8>Печерна перлина"
+  lumen_spores: "<#7af0c4>Світні спори"
+  sulfur: "<#efe259>Сірка"
+  sculk_ichor: "<#27c9c4>Скалковий іхор"
+  blood_garnet: "<#bd2a3f>Кривавий гранат"
+  sea_glass: "<#7dc6ba>Морське скло"
+  sun_salt: "<#ece0b6>Сонячна сіль"
+  fault_crystal: "<#dbd8d2>Кристал розлому"
+  salamander_skin: "<#f08f3e>Шкіра саламандри"
+  newt_hide: "<#7c9e4c>Шкурка тритона"
+  golem_core: "<#fb923c>Ядро голема"
+  spore_sac: "<#bf97ae>Спорова торбинка"
+  vine_fang: "<#90a552>Лозяне ікло"
+  antlion_mandible: "<#875b31>Щелепа мурашиного лева"
+  borer_plate: "<#c8a66b>Пластина бурильника"
+  wasp_stinger: "<#e0aa22>Жало оси"
+  imp_horn: "<#b04028>Ріг біса"
+  harpy_plume: "<#bc976c>Перо гарпії"
+  gale_essence: "<#c8f6ff>Есенція бурі"
+  frost_essence: "<#8cc8f5>Есенція морозу"
+  flame_essence: "<#ff8a2a>Есенція полум’я"
+  tide_essence: "<#1fa3b8>Есенція припливу"
+  bloom_essence: "<#f08ab8>Есенція цвітіння"
+  herald_sigil: "<#efc650>Печатка глашатая"
+  shark_tooth: "<#ece8db>Акулячий зуб"
+  ambergris: "<#b5b1a4>Амбра"
+  serpent_scale: "<#38a8a3>Луска змія"
+  rice_seeds: "<#c9b27a>Насіння рису"
+  corn_seeds: "<#c9b27a>Насіння кукурудзи"
+  tomato_seeds: "<#c9b27a>Насіння томатів"
+  chili_seeds: "<#c9b27a>Насіння чилі"
+  barley_seeds: "<#c9b27a>Насіння ячменю"
+  flax_seeds: "<#c9b27a>Насіння льону"
+  lettuce_seeds: "<#c9b27a>Насіння салату"
+  grapes_seeds: "<#c9b27a>Живці винограду"
+  tea_seeds: "<#c9b27a>Саджанці чаю"
+  coffee_seeds: "<#c9b27a>Саджанці кави"
+  cranberries_seeds: "<#c9b27a>Вуса журавлини"
+  cloudberries_seeds: "<#c9b27a>Вуса морошки"
+  rice: "<#9bc53d>Рис"
+  corn: "<#9bc53d>Кукурудза"
+  tomato: "<#9bc53d>Томат"
+  chili: "<#9bc53d>Перець чилі"
+  barley: "<#9bc53d>Ячмінь"
+  flax: "<#9bc53d>Льон"
+  lettuce: "<#9bc53d>Салат"
+  grapes: "<#9bc53d>Виноград"
+  tea_leaves: "<#9bc53d>Чайне листя"
+  coffee_beans: "<#9bc53d>Кавові зерна"
+  cranberries: "<#9bc53d>Журавлина"
+  cloudberries: "<#9bc53d>Морошка"
+  rice_bowl: "<#f0a868>Миска рису"
+  chili_stew: "<#f0a868>Рагу з чилі"
+  garden_salad: "<#f0a868>Городній салат"
+  roasted_corn: "<#f0a868>Печена кукурудза"
+  hot_tea: "<#f0a868>Гарячий чай"
+  iced_tea: "<#f0a868>Холодний чай"
+  coffee: "<#f0a868>Кава"
+item-lore:
+  christmas_hat: ["<gray>Трохи тепла в холод.", "<dark_gray>Зимовий сувенір"]
+  straw_hat: ["<gray>Тінь від сонця: прохолодніше", "<gray>надворі у спеку."]
+  fur_hood: ["<gray>Гріє голову в холод."]
+  fur_coat: ["<gray>Набагато тепліше в холод,", "<gray>задушливо в спеку."]
+  linen_shirt: ["<gray>Легка й повітряна: прохолодніше в спеку."]
+  snowshoes: ["<gray>Ходьба по пухкому снігу", "<gray>і швидше по снігу."]
+  hobnail_boots: ["<gray>Залізні цвяхи: не ковзаєшся", "<gray>на кризі."]
+  ice_skates: ["<gray>Швидко ковзаєш по льоду."]
+  thermometer: ["<gray>Тримай у руці, щоб бачити", "<gray>відчутну температуру."]
+  storm_glass: ["<gray>Тримай у руці: кристали показують", "<gray>завтрашню погоду."]
+  weather_vane: ["<gray>Тримай у руці, щоб знати вітер."]
+  waterskin: ["<gray>ПКМ, щоб напитися й охолонути.", "<gray>ПКМ по воді, щоб наповнити."]
+  hand_warmer: ["<gray>Гріє в будь-якій руці в холод."]
+  umbrella: ["<gray>Захищає від дощу й снігу в руці.", "<gray>Повільно падаєш, якщо стрибнеш."]
+  almanac: ["<gray>ПКМ: пора року, скільки днів лишилось", "<gray>і погода наперед."]
+  frost_cloth: ["<gray>Вкриває молоді посіви в морозні ночі."]
+  aurora_shard: ["<gray>Впав із північного сяйва."]
+  eclipse_shard: ["<gray>Скалка тіні затемнення."]
+  fulgurite: ["<gray>Пісок, сплавлений блискавкою."]
+  meteoric_iron: ["<gray>Залізо з неба. Переплавляється на залізо."]
+  pumice: ["<gray>Легкий пористий вулканічний камінь."]
+  obsidian_glass: ["<gray>Вулканічне скло з лавової бомби."]
+  beeswax: ["<gray>З вуликів Heartland. Вощить мідь."]
+  oak_gall: ["<gray>Росте на дубах Westwood. З нього чорнило."]
+  birch_tar: ["<gray>Виварюють вуглярі Silverbirch."]
+  gale_feather: ["<gray>Губиться на вітрах Stormcrown."]
+  peat_brick: ["<gray>Нарізана на болотах Blackmere. Горить як вугілля."]
+  rime_crystal: ["<gray>Ніколи до кінця не тане."]
+  pine_pitch: ["<gray>Живиця Snowpine, липка й швидко горить."]
+  tusk_ivory: ["<gray>Від Tuskfin із Shiverfjord."]
+  ochre: ["<gray>Земляний пігмент Aurum."]
+  silk_cocoon: ["<gray>Сплітають ткачі Verdhollow."]
+  brass_fitting: ["<gray>Знята з уламків Wreckers."]
+  geode_core: ["<gray>Серцевина жеоди з Geodehaven."]
+  saltpeter: ["<gray>Зішкрябана зі стін печер."]
+  cave_pearl: ["<gray>Росте краплю за краплею під сталактитами."]
+  lumen_spores: ["<gray>Світяться в пишних печерах."]
+  sulfur: ["<gray>Жовта кірка із сірчаних печер."]
+  sculk_ichor: ["<gray>Видобутий із глибин."]
+  blood_garnet: ["<gray>Дає лише кривавий місяць."]
+  sea_glass: ["<gray>Лишається на березі після цунамі."]
+  sun_salt: ["<gray>Висохла під час спеки."]
+  fault_crystal: ["<gray>Відколовся від скелі під час землетрусу."]
+  salamander_skin: ["<gray>Закоптіть, щоб отримати шкіру."]
+  newt_hide: ["<gray>Закоптіть, щоб отримати шкіру."]
+  golem_core: ["<gray>Досі тепле."]
+  spore_sac: ["<gray>Від спорника. Згодиться на городі."]
+  vine_fang: ["<gray>Зуб клацала."]
+  antlion_mandible: ["<gray>Досить гостра, щоб різати пісковик."]
+  borer_plate: ["<gray>Панцир Dune Borer."]
+  wasp_stinger: ["<gray>Досі має отруту."]
+  imp_horn: ["<gray>Тліє на кінчику."]
+  harpy_plume: ["<gray>Махове перо Cliff Harpy."]
+  gale_essence: ["<gray>Дух вітру в пляшечці."]
+  frost_essence: ["<gray>Дух морозу в пляшечці."]
+  flame_essence: ["<gray>Дух вогню в пляшечці."]
+  tide_essence: ["<gray>Дух води в пляшечці."]
+  bloom_essence: ["<gray>Дух квітів у пляшечці."]
+  herald_sigil: ["<gray>Знята з полеглого глашатая."]
+  shark_tooth: ["<gray>Зазубрений."]
+  ambergris: ["<gray>Рідкісна й запашна, від кита."]
+  serpent_scale: ["<gray>Від Tidecoil Serpent."]
+  rice_seeds: ["<gray>Сади на зораній землі. Найкраще росте в рідних краях."]
+  corn_seeds: ["<gray>Сади на зораній землі. Найкраще росте в рідних краях."]
+  tomato_seeds: ["<gray>Сади на зораній землі. Найкраще росте в рідних краях."]
+  chili_seeds: ["<gray>Сади на зораній землі. Найкраще росте в рідних краях."]
+  barley_seeds: ["<gray>Сади на зораній землі. Найкраще росте в рідних краях."]
+  flax_seeds: ["<gray>Сади на зораній землі. Найкраще росте в рідних краях."]
+  lettuce_seeds: ["<gray>Сади на зораній землі. Найкраще росте в рідних краях."]
+  grapes_seeds: ["<gray>Сади на зораній землі. Плодоносить знову після збору."]
+  tea_seeds: ["<gray>Сади на зораній землі. Плодоносить знову після збору."]
+  coffee_seeds: ["<gray>Сади на зораній землі. Плодоносить знову після збору."]
+  cranberries_seeds: ["<gray>Сади на зораній землі. Плодоносить знову після збору."]
+  cloudberries_seeds: ["<gray>Сади на зораній землі. Плодоносить знову після збору."]
+  rice: ["<gray>Звари два з мискою."]
+  chili: ["<gray>Пекучий: гріє якийсь час."]
+  barley: ["<gray>Три — буханець хліба."]
+  flax: ["<gray>Вісім — лляна сорочка."]
+  tea_leaves: ["<gray>Завари з пляшкою води; з льодом — холодний."]
+  coffee_beans: ["<gray>Завари два з пляшкою води."]
+  rice_bowl: ["<gray>Ситно."]
+  chili_stew: ["<gray>Гріє шість хвилин."]
+  garden_salad: ["<gray>Освіжає п’ять хвилин."]
+  hot_tea: ["<gray>Гріє п’ять хвилин."]
+  iced_tea: ["<gray>Освіжає п’ять хвилин."]
+  coffee: ["<gray>Бадьорить і гріє кілька хвилин."]

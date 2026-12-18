@@ -1,0 +1,36 @@
+# Testing and known bugs
+
+This file feeds the repo's GitHub issues. Each `###` entry under **Known bugs** becomes a Bug issue, and each one under **To test** a Testing issue. After adding entries, run `python3 scripts/sync_issues.py <path to this checkout>` from [ucucraft/.github](https://github.com/ucucraft/.github). It opens the missing issues and writes their numbers after the headings. When an issue is closed, remove its entry.
+
+## Known bugs
+
+No known bugs.
+
+## To test
+
+### Rose gold, the lockpick and the armour revamp · #2
+
+**Kind:** Needs testing · **Environment:** scratch Paper 26.4 server, real client with the Items pack
+
+- [ ] Raw Rose Gold Alloy (shapeless), smelting, and the full rose gold armour set with its textures
+- [ ] Armour values per tier as in the README, applied the moment vanilla armour is worn
+- [ ] Full-set bonuses: leather Speed, gold Haste and Speed; diamond and netherite unchanged
+- [ ] Chainmail recipe from iron ingots and nuggets
+- [ ] Vanilla recipes refuse every custom item
+
+### Season, weather and farm items · #3
+
+**Kind:** Needs testing · **Environment:** as above, with Mobs, Weather and Farming
+
+- [ ] Worn items draw on the head or as armour layers (hats, Fur Coat, Linen Shirt, Snowshoes, Hobnail Boots, Ice Skates)
+- [ ] Held items and finds have names, lore and models in English and Ukrainian
+- [ ] Seeds, harvests and dishes: food values, bowls and bottles coming back, Coffee's Speed and Haste
+- [ ] All crop stage models in the bundled pack
+
+### Blacksmith hammer and Enderstone ores · #4
+
+**Kind:** Needs testing · **Environment:** with Skills and WorldEvents
+
+- [ ] Only a blacksmith can craft the hammer
+- [ ] Enderstone ores placed by the Blight show their custom texture; Fortune uses the native drops; Silk Touch gives the placeable sample
+- [ ] `/items pack` rebuilds the pack after a texture edit

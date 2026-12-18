@@ -110,6 +110,96 @@ items:
     equippable-model: ucucraft:rose_gold
     name: "<gradient:#f7c1b0:#e0a899>Rose Gold Boots</gradient>"
 
+  # Season and weather items, drawn with the mob art kit (art/items.py in ucucraft-mobs) and dropped by
+  # season mobs and weather events. Names and lore live in lang/<language>.yml (item-names, item-lore).
+  # UcucraftWeather gives them their effects by id: warmth, shade, readings and footing.
+  # "slot" wears an item that has no armour layer of its own (hats are drawn by their item model).
+  christmas_hat:
+    material: LEATHER_HELMET
+    item-model: ucucraft:christmas_hat
+    slot: head
+    max-stack-size: 1
+  straw_hat:
+    material: LEATHER_HELMET
+    item-model: ucucraft:straw_hat
+    slot: head
+    max-stack-size: 1
+  fur_hood:
+    material: LEATHER_HELMET
+    item-model: ucucraft:fur_hood
+    slot: head
+    max-stack-size: 1
+  fur_coat:
+    material: LEATHER_CHESTPLATE
+    item-model: ucucraft:fur_coat
+    equippable-model: ucucraft:fur_coat
+  linen_shirt:
+    material: LEATHER_CHESTPLATE
+    item-model: ucucraft:linen_shirt
+    equippable-model: ucucraft:linen_shirt
+  snowshoes:
+    material: LEATHER_BOOTS
+    item-model: ucucraft:snowshoes
+    equippable-model: ucucraft:snowshoes
+  hobnail_boots:
+    material: CHAINMAIL_BOOTS
+    item-model: ucucraft:hobnail_boots
+    equippable-model: ucucraft:hobnail_boots
+  ice_skates:
+    material: LEATHER_BOOTS
+    item-model: ucucraft:ice_skates
+    equippable-model: ucucraft:ice_skates
+  thermometer:
+    material: STICK
+    item-model: ucucraft:thermometer
+    max-stack-size: 1
+  storm_glass:
+    material: PRISMARINE_CRYSTALS
+    item-model: ucucraft:storm_glass
+    max-stack-size: 1
+  weather_vane:
+    material: STICK
+    item-model: ucucraft:weather_vane
+    max-stack-size: 1
+  waterskin:
+    material: LEATHER
+    item-model: ucucraft:waterskin
+    max-stack-size: 1
+  hand_warmer:
+    material: BRICK
+    item-model: ucucraft:hand_warmer
+    max-stack-size: 1
+  umbrella:
+    material: STICK
+    item-model: ucucraft:umbrella
+    max-stack-size: 1
+  almanac:
+    material: PAPER
+    item-model: ucucraft:almanac
+    max-stack-size: 1
+  frost_cloth:
+    material: PAPER
+    item-model: ucucraft:frost_cloth
+    max-stack-size: 16
+  aurora_shard:
+    material: AMETHYST_SHARD
+    item-model: ucucraft:aurora_shard
+  eclipse_shard:
+    material: ECHO_SHARD
+    item-model: ucucraft:eclipse_shard
+  fulgurite:
+    material: QUARTZ
+    item-model: ucucraft:fulgurite
+  meteoric_iron:
+    material: RAW_IRON
+    item-model: ucucraft:meteoric_iron
+  pumice:
+    material: FLINT
+    item-model: ucucraft:pumice
+  obsidian_glass:
+    material: AMETHYST_SHARD
+    item-model: ucucraft:obsidian_glass
+
 # ---------------------------------------------------------------------
 # Recipes. Set enabled: false on any you don't want.
 #   ingredient/result references:  {item: <custom id>}  or  {material: STONE}

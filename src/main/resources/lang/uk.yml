@@ -16,3 +16,50 @@ pack-generating: "<gray>Генерування ресурспаку..."
 pack-done: "<green>Ресурспак збережено у <white><path></white>"
 pack-published: "<green>Гравці тепер завантажують новий ресурспак. Надіслано <white><count></white> онлайн."
 pack-failed: "<red>Не вдалося згенерувати ресурспак: <white><error></white>"
+
+item-names:
+  christmas_hat: "<#e05a4e>Різдвяна шапка"
+  straw_hat: "<#e6c46a>Солом'яний капелюх"
+  fur_hood: "<#b39066>Хутряний каптур"
+  fur_coat: "<#b39066>Хутряна шуба"
+  linen_shirt: "<#efe7d6>Лляна сорочка"
+  snowshoes: "<#cfe3ef>Снігоступи"
+  hobnail_boots: "<#a9adb3>Чоботи з цвяхами"
+  ice_skates: "<#bfe6ff>Ковзани"
+  thermometer: "<#e8453a>Термометр"
+  storm_glass: "<#a9cdd8>Штормгласс"
+  weather_vane: "<#c26b45>Флюгер"
+  waterskin: "<#b07a4f>Бурдюк"
+  hand_warmer: "<#f07a26>Грілка для рук"
+  umbrella: "<#4a7cb0>Парасоля"
+  almanac: "<#6fbf9a>Альманах хлібороба"
+  frost_cloth: "<#dbe7f2>Укривне полотно"
+  aurora_shard: "<#4fd9a4>Уламок сяйва"
+  eclipse_shard: "<#8a7bd0>Уламок затемнення"
+  fulgurite: "<#c4b18e>Фульгурит"
+  meteoric_iron: "<#857a6f>Метеоритне залізо"
+  pumice: "<#d0cdc4>Пемза"
+  obsidian_glass: "<#7a55b5>Обсидіанове скло"
+item-lore:
+  christmas_hat: ["<gray>Трохи тепла в холод.", "<dark_gray>Зимовий сувенір"]
+  straw_hat: ["<gray>Тінь від сонця: прохолодніше", "<gray>надворі у спеку."]
+  fur_hood: ["<gray>Гріє голову в холод."]
+  fur_coat: ["<gray>Набагато тепліше в холод,", "<gray>задушливо в спеку."]
+  linen_shirt: ["<gray>Легка й повітряна: прохолодніше в спеку."]
+  snowshoes: ["<gray>Ходьба по пухкому снігу", "<gray>і швидше по снігу."]
+  hobnail_boots: ["<gray>Залізні цвяхи: не ковзаєшся", "<gray>на кризі."]
+  ice_skates: ["<gray>Швидко ковзаєш по льоду."]
+  thermometer: ["<gray>Тримай у руці, щоб бачити", "<gray>відчутну температуру."]
+  storm_glass: ["<gray>Тримай у руці: кристали показують", "<gray>завтрашню погоду."]
+  weather_vane: ["<gray>Тримай у руці, щоб знати вітер."]
+  waterskin: ["<gray>ПКМ, щоб напитися й охолонути.", "<gray>ПКМ по воді, щоб наповнити."]
+  hand_warmer: ["<gray>Гріє в будь-якій руці в холод."]
+  umbrella: ["<gray>Захищає від дощу й снігу в руці.", "<gray>Повільно падаєш, якщо стрибнеш."]
+  almanac: ["<gray>ПКМ: пора року, скільки днів лишилось", "<gray>і погода наперед."]
+  frost_cloth: ["<gray>Вкриває молоді посіви в морозні ночі."]
+  aurora_shard: ["<gray>Впав із північного сяйва."]
+  eclipse_shard: ["<gray>Скалка тіні затемнення."]
+  fulgurite: ["<gray>Пісок, сплавлений блискавкою."]
+  meteoric_iron: ["<gray>Залізо з неба. Переплавляється на залізо."]
+  pumice: ["<gray>Легкий пористий вулканічний камінь."]
+  obsidian_glass: ["<gray>Вулканічне скло з лавової бомби."]

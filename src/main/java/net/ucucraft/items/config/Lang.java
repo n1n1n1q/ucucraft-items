@@ -64,6 +64,15 @@ public final class Lang {
         }
     }
 
+    /** The text under a key, or null when neither this language nor English has it. */
+    public String raw(String key) {
+        return messages == null ? null : messages.getString(key);
+    }
+
+    public java.util.List<String> rawList(String key) {
+        return messages == null ? java.util.List.of() : messages.getStringList(key);
+    }
+
     public Component component(String key, Map<String, String> placeholders) {
         String raw = messages.getString(key, key);
         return Text.parse(prefix + raw, placeholders);

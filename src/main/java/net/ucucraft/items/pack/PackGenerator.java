@@ -95,9 +95,42 @@ public final class PackGenerator {
             Files.copy(source, target);
         }
 
+        copyBundled(root);
+
         File zip = new File(plugin.getDataFolder(), "UcucraftItems-Pack.zip");
         zip(root, zip.toPath());
         return zip;
+    }
+
+    /**
+     * Models drawn with the mob art kit (art/items.py in ucucraft-mobs): hats, tools, clothes and their
+     * equipment layers. Listed in pack/files.txt; JSON is rewritten to the configured namespace.
+     */
+    private void copyBundled(Path root) throws IOException {
+        List<String> files;
+        try (var in = plugin.getResource("pack/files.txt")) {
+            if (in == null) return;
+            files = new String(in.readAllBytes(), StandardCharsets.UTF_8).lines().map(String::trim).filter(l -> !l.isEmpty()).toList();
+        }
+        for (String file : files) {
+            try (var in = plugin.getResource("pack/" + file)) {
+                if (in == null) {
+                    plugin.getLogger().warning("Bundled pack file missing: " + file);
+                    continue;
+                }
+                byte[] data = in.readAllBytes();
+                String target = file.replace("assets/ucucraft/", "assets/" + namespace + "/");
+                if (file.endsWith(".json") && !"ucucraft".equals(namespace)) {
+                    data = new String(data, StandardCharsets.UTF_8).replace("\"ucucraft:", "\"" + namespace + ":")
+                            .getBytes(StandardCharsets.UTF_8);
+                }
+                Path path = root.resolve(target);
+                // A drop-in texture of the same path wins over the drawn one.
+                if (Files.exists(path)) continue;
+                Files.createDirectories(path.getParent());
+                Files.write(path, data);
+            }
+        }
     }
 
     /** Ensures the drop-in textures/ folder exists and has a file for every id. */

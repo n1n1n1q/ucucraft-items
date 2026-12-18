@@ -56,9 +56,11 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(ores, this);
         getServer().getServicesManager().register(EnderstoneOres.class, ores, this, ServicePriority.Normal);
         getServer().getPluginManager().registerEvents(new HammerCrafting(items), this);
+        getServer().getPluginManager().registerEvents(new net.ucucraft.items.recipe.IngredientGuard(this, items), this);
         getServer().getPluginManager().registerEvents(new ArmorListener(armorService), this);
         getServer().getPluginManager().registerEvents(new ShimmerListener(this, shimmer), this);
         getServer().getServicesManager().register(ShimmerApi.class, shimmer, this, ServicePriority.Normal);
+        getServer().getServicesManager().register(net.ucucraft.items.api.ItemsApi.class, items, this, ServicePriority.Normal);
         getServer().getPluginManager().registerEvents(packHost, this);
         publishPack();
         ItemsCommand command = new ItemsCommand(this);
@@ -88,15 +90,19 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         FileConfiguration config = getConfig();
 
         // The item and recipe loaders enumerate local keys. Include this new definition on older installs.
-        var additions = new java.util.ArrayList<>(java.util.List.of("items.blacksmith_hammer", "recipes.blacksmith_hammer"));
-        for (String mineral : OreBlocks.MINERALS) additions.add("items.enderstone_" + mineral + "_ore");
+        var additions = new java.util.ArrayList<String>();
+        var defaults = config.getDefaults();
+        for (String section : java.util.List.of("items", "recipes")) {
+            var known = defaults == null ? null : defaults.getConfigurationSection(section);
+            if (known != null) for (String id : known.getKeys(false)) additions.add(section + "." + id);
+        }
         for (String path : additions) {
             if (!config.contains(path, true) && config.getDefaults() != null) {
                 config.set(path, config.getDefaults().getConfigurationSection(path));
             }
         }
         lang.load(config.getString("language", "en"));
-        items.load(config.getConfigurationSection("items"));
+        items.load(config.getConfigurationSection("items"), lang);
         armorTiers.load(config.getConfigurationSection("armor.tiers"));
         armorService.configure(config.getConfigurationSection("armor"));
         recipes.register(config.getConfigurationSection("recipes"));

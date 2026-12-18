@@ -16,3 +16,51 @@ pack-generating: "<gray>Generating resource pack..."
 pack-done: "<green>Resource pack written to <white><path></white>"
 pack-published: "<green>Players now download the new pack. Re-sent to <white><count></white> online."
 pack-failed: "<red>Failed to generate resource pack: <white><error></white>"
+
+# Names and lore of the season and weather items (MiniMessage). Lore lines are not italic.
+item-names:
+  christmas_hat: "<#e05a4e>Christmas Hat"
+  straw_hat: "<#e6c46a>Straw Hat"
+  fur_hood: "<#b39066>Fur Hood"
+  fur_coat: "<#b39066>Fur Coat"
+  linen_shirt: "<#efe7d6>Linen Shirt"
+  snowshoes: "<#cfe3ef>Snowshoes"
+  hobnail_boots: "<#a9adb3>Hobnail Boots"
+  ice_skates: "<#bfe6ff>Ice Skates"
+  thermometer: "<#e8453a>Thermometer"
+  storm_glass: "<#a9cdd8>Storm Glass"
+  weather_vane: "<#c26b45>Weather Vane"
+  waterskin: "<#b07a4f>Waterskin"
+  hand_warmer: "<#f07a26>Hand Warmer"
+  umbrella: "<#4a7cb0>Umbrella"
+  almanac: "<#6fbf9a>Farmer's Almanac"
+  frost_cloth: "<#dbe7f2>Frost Cloth"
+  aurora_shard: "<#4fd9a4>Aurora Shard"
+  eclipse_shard: "<#8a7bd0>Eclipse Shard"
+  fulgurite: "<#c4b18e>Fulgurite"
+  meteoric_iron: "<#857a6f>Meteoric Iron"
+  pumice: "<#d0cdc4>Pumice"
+  obsidian_glass: "<#7a55b5>Obsidian Glass"
+item-lore:
+  christmas_hat: ["<gray>A little warmth in the cold.", "<dark_gray>Winter keepsake"]
+  straw_hat: ["<gray>Shade from the sun: cooler outdoors", "<gray>on hot days."]
+  fur_hood: ["<gray>Keeps your head warm in the cold."]
+  fur_coat: ["<gray>Much warmer in the cold,", "<gray>stifling in the heat."]
+  linen_shirt: ["<gray>Light and airy: cooler in the heat."]
+  snowshoes: ["<gray>Walk on powder snow and", "<gray>faster across snow."]
+  hobnail_boots: ["<gray>Iron studs: no slipping", "<gray>on icy ground."]
+  ice_skates: ["<gray>Glide fast over ice."]
+  thermometer: ["<gray>Hold it to read the temperature", "<gray>you feel."]
+  storm_glass: ["<gray>Hold it to read tomorrow's weather", "<gray>in the crystals."]
+  weather_vane: ["<gray>Hold it to read the wind."]
+  waterskin: ["<gray>Right-click to drink and cool down.", "<gray>Right-click water to refill."]
+  hand_warmer: ["<gray>Warm in either hand while cold."]
+  umbrella: ["<gray>Keeps rain and snow off while held.", "<gray>Falls gently if you jump."]
+  almanac: ["<gray>Right-click for the season, the days", "<gray>left and the weather to come."]
+  frost_cloth: ["<gray>Covers young crops on frosty nights."]
+  aurora_shard: ["<gray>Fell from the northern lights."]
+  eclipse_shard: ["<gray>A sliver of the eclipse's shadow."]
+  fulgurite: ["<gray>Sand fused by lightning."]
+  meteoric_iron: ["<gray>Iron from the sky. Smelts into iron."]
+  pumice: ["<gray>Light, porous volcanic stone."]
+  obsidian_glass: ["<gray>Volcanic glass from a lava bomb."]

@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Set;
 
 /** Builds and identifies custom items from the "items" config section. */
-public final class ItemFactory {
+public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
 
     private final Plugin plugin;
     private final Keys keys;
@@ -30,6 +30,11 @@ public final class ItemFactory {
     }
 
     public void load(ConfigurationSection section) {
+        load(section, null);
+    }
+
+    /** Names and lore come from the language file (item-names.<id>, item-lore.<id>) before the config. */
+    public void load(ConfigurationSection section, net.ucucraft.items.config.Lang lang) {
         defs.clear();
         if (section == null) {
             return;
@@ -45,13 +50,27 @@ public final class ItemFactory {
                 continue;
             }
             Integer maxStack = s.contains("max-stack-size") ? s.getInt("max-stack-size") : null;
+            EquipmentSlot slot = null;
+            String slotName = s.getString("slot");
+            if (slotName != null) {
+                try {
+                    slot = EquipmentSlot.valueOf(slotName.trim().toUpperCase(java.util.Locale.ROOT));
+                } catch (IllegalArgumentException e) {
+                    plugin.getLogger().warning("Item '" + id + "' has an unknown slot '" + slotName + "'.");
+                }
+            }
+            String name = lang != null && lang.raw("item-names." + id) != null ? lang.raw("item-names." + id) : s.getString("name");
+            java.util.List<String> lore = lang != null && !lang.rawList("item-lore." + id).isEmpty()
+                    ? lang.rawList("item-lore." + id) : s.getStringList("lore");
             defs.put(id, new ItemDef(
                     id,
                     material,
-                    s.getString("name"),
+                    name,
                     key(s.getString("item-model")),
                     key(s.getString("equippable-model")),
-                    maxStack
+                    maxStack,
+                    slot,
+                    java.util.List.copyOf(lore)
             ));
         }
     }
@@ -87,16 +106,40 @@ public final class ItemFactory {
         }
         if (def.equippableModel() != null) {
             EquippableComponent equippable = meta.getEquippable();
-            EquipmentSlot slot = ArmorSlots.slotOf(def.material());
+            EquipmentSlot slot = def.slot() != null ? def.slot() : ArmorSlots.slotOf(def.material());
             if (equippable != null && slot != null) {
                 equippable.setSlot(slot);
                 equippable.setModel(def.equippableModel());
                 meta.setEquippable(equippable);
             }
+        } else if (def.slot() != null) {
+            // Worn, and drawn on the body by its item model (like a carved pumpkin): no armour layer, no overlay.
+            EquippableComponent equippable = meta.getEquippable();
+            equippable.setSlot(def.slot());
+            equippable.setModel(null);
+            equippable.setCameraOverlay(null);
+            meta.setEquippable(equippable);
+        }
+        if (!def.lore().isEmpty()) {
+            meta.lore(def.lore().stream()
+                    .map(line -> Text.parse(line).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC, false))
+                    .toList());
         }
         meta.getPersistentDataContainer().set(keys.itemId, PersistentDataType.STRING, id);
         item.setItemMeta(meta);
         return item;
+    }
+
+    @Override
+    public ItemStack create(String id, int amount) {
+        ItemStack item = build(id);
+        if (item != null) item.setAmount(Math.max(1, Math.min(amount, item.getMaxStackSize())));
+        return item;
+    }
+
+    @Override
+    public String id(ItemStack item) {
+        return idOf(item);
     }
 
     /** Returns the custom id stored on the item, or null if it is not one of ours. */

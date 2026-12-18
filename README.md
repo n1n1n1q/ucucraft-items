@@ -9,6 +9,18 @@ Custom ores, rose-gold equipment, profession tools, and resource-pack generation
   rose gold armor set that sits between iron and diamond (higher armor, with
   toughness).
 - **Lockpick** — a simple custom item with its own texture and recipe.
+- **Season and weather items** — 22 items drawn with the mob art kit and dropped by
+  mobs (UCUCraft Mobs) and weather events (UCUCraft Weather), which also give them
+  their effects:
+  - worn: Christmas Hat, Straw Hat, Fur Hood (drawn on the head by their item model),
+    Fur Coat, Linen Shirt, Snowshoes, Hobnail Boots, Ice Skates (own armour layers);
+  - held: Thermometer, Storm Glass, Weather Vane, Waterskin, Hand Warmer, Umbrella,
+    Farmer's Almanac, Frost Cloth;
+  - finds: Aurora Shard, Eclipse Shard, Fulgurite, Meteoric Iron, Pumice, Obsidian Glass.
+
+  Names and lore are in `lang/<language>.yml` under `item-names` and `item-lore`. They
+  ride on vanilla materials (a straw hat is a leather helmet, a thermometer a stick), so
+  vanilla crafting recipes refuse every custom item; only this plugin's recipes take them.
 - **Armor revamp** — armor values are rebalanced into an explicit progression and
   vanilla pieces are overwritten the moment they are worn:
 
@@ -95,6 +107,11 @@ pack to everyone online. Open the port to players in your firewall. Set
 server pack, merge its `assets/` into that pack instead.
 
 The custom-model namespace is set by `resource-pack.namespace` in `config.yml`.
+
+The season and weather items come ready-made in the jar (`pack/files.txt` lists them): 3D item
+models, textures and equipment layers exported by `art/items.py` in ucucraft-mobs. A drop-in file
+at the same path in the generated pack folder wins. Hats use the `slot: head` setting: worn
+without an armour layer, they are drawn by their item model, like a carved pumpkin.
 
 ## Blacksmith hammer
 

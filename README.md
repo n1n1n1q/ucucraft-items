@@ -21,6 +21,19 @@ Custom ores, rose-gold equipment, profession tools, and resource-pack generation
   Names and lore are in `lang/<language>.yml` under `item-names` and `item-lore`. They
   ride on vanilla materials (a straw hat is a leather helmet, a thermometer a stick), so
   vanilla crafting recipes refuse every custom item; only this plugin's recipes take them.
+- **Farm and kitchen** — seeds, harvests and dishes for UCUCraft Farming, which grows
+  them, with every crop's four growth-stage models (`crop_<crop>_<stage>`) in the bundled pack:
+  - seeds for rice, corn, tomato, chili, barley, flax and lettuce; cuttings, seedlings and
+    runners for grapes, tea, coffee, cranberries and cloudberries;
+  - harvests: corn, tomato, chili, lettuce, grapes and both berries are edible raw; rice,
+    tea leaves, coffee beans, barley and flax are for cooking;
+  - dishes: Rice Bowl, Chili Stew, Garden Salad, Roasted Corn (furnace), Hot Tea, Iced Tea
+    and Coffee (Speed and Haste for 90 s). Bowls and bottles come back when eaten; barley
+    crafts into bread and flax into a Linen Shirt.
+
+  Food values are under each item's `food:` (nutrition, saturation, eat time, drink, the
+  item left behind and effects), and UCUCraft Weather makes the hot and cold dishes warm or
+  cool you.
 - **Armor revamp** — armor values are rebalanced into an explicit progression and
   vanilla pieces are overwritten the moment they are worn:
 

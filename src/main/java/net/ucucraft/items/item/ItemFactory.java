@@ -62,6 +62,7 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
             String name = lang != null && lang.raw("item-names." + id) != null ? lang.raw("item-names." + id) : s.getString("name");
             java.util.List<String> lore = lang != null && !lang.rawList("item-lore." + id).isEmpty()
                     ? lang.rawList("item-lore." + id) : s.getStringList("lore");
+            ItemDef.Food food = food(id, s.getConfigurationSection("food"));
             defs.put(id, new ItemDef(
                     id,
                     material,
@@ -70,9 +71,32 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
                     key(s.getString("equippable-model")),
                     maxStack,
                     slot,
-                    java.util.List.copyOf(lore)
+                    java.util.List.copyOf(lore),
+                    food
             ));
         }
+    }
+
+    private ItemDef.Food food(String id, ConfigurationSection f) {
+        if (f == null) {
+            return null;
+        }
+        var effects = new java.util.ArrayList<org.bukkit.potion.PotionEffect>();
+        for (var map : f.getMapList("effects")) {
+            Object name = map.get("type");
+            var type = name == null ? null : org.bukkit.Registry.EFFECT.get(NamespacedKey.minecraft(name.toString().toLowerCase(java.util.Locale.ROOT)));
+            if (type == null) {
+                plugin.getLogger().warning("Item '" + id + "' has an unknown food effect '" + name + "'.");
+                continue;
+            }
+            int seconds = map.get("seconds") instanceof Number n ? n.intValue() : 30;
+            int level = map.get("level") instanceof Number n ? n.intValue() : 1;
+            effects.add(new org.bukkit.potion.PotionEffect(type, seconds * 20, Math.max(0, level - 1)));
+        }
+        String remainder = f.getString("remainder");
+        return new ItemDef.Food(f.getInt("nutrition", 2), (float) f.getDouble("saturation", 1.2), f.getBoolean("always", false),
+                (float) f.getDouble("seconds", 1.6), f.getBoolean("drink", false),
+                remainder == null ? null : Material.matchMaterial(remainder), java.util.List.copyOf(effects));
     }
 
     private NamespacedKey key(String value) {
@@ -127,6 +151,9 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
         }
         meta.getPersistentDataContainer().set(keys.itemId, PersistentDataType.STRING, id);
         item.setItemMeta(meta);
+        if (def.food() != null) {
+            applyFood(item, def.food());
+        }
         return item;
     }
 
@@ -149,5 +176,26 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
         }
         return item.getItemMeta().getPersistentDataContainer()
                 .get(keys.itemId, PersistentDataType.STRING);
+    }
+
+    @SuppressWarnings("UnstableApiUsage")
+    private static void applyFood(ItemStack item, ItemDef.Food food) {
+        item.setData(io.papermc.paper.datacomponent.DataComponentTypes.FOOD,
+                io.papermc.paper.datacomponent.item.FoodProperties.food()
+                        .nutrition(food.nutrition()).saturation(food.saturation()).canAlwaysEat(food.always()).build());
+        var consumable = io.papermc.paper.datacomponent.item.Consumable.consumable()
+                .consumeSeconds(food.seconds())
+                .animation(food.drink() ? io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation.DRINK
+                        : io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation.EAT)
+                .sound(food.drink() ? org.bukkit.Sound.ENTITY_GENERIC_DRINK : org.bukkit.Sound.ENTITY_GENERIC_EAT)
+                .hasConsumeParticles(!food.drink());
+        if (!food.effects().isEmpty()) {
+            consumable.addEffect(io.papermc.paper.datacomponent.item.consumable.ConsumeEffect.applyStatusEffects(food.effects(), 1f));
+        }
+        item.setData(io.papermc.paper.datacomponent.DataComponentTypes.CONSUMABLE, consumable.build());
+        if (food.remainder() != null) {
+            item.setData(io.papermc.paper.datacomponent.DataComponentTypes.USE_REMAINDER,
+                    io.papermc.paper.datacomponent.item.UseRemainder.useRemainder(new ItemStack(food.remainder())));
+        }
     }
 }

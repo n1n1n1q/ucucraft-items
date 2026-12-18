@@ -1,0 +1,78 @@
+{
+ "textures": {
+  "0": "ucucraft:item/crop_cranberries_2",
+  "particle": "ucucraft:item/crop_cranberries_2"
+ },
+ "elements": [
+  {
+   "from": [
+    4.5,
+    0.0,
+    4.5
+   ],
+   "to": [
+    11.5,
+    5.0,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.0,
+      0.0,
+      10.5,
+      2.5
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      3.5,
+      3.5,
+      6.0
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      3.5,
+      3.5,
+      7.0,
+      6.0
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      10.5,
+      0.0,
+      14.0,
+      2.5
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      7.0,
+      3.5,
+      3.5,
+      0.0
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      3.5,
+      0.0,
+      0.0,
+      3.5
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ],
+ "gui_light": "front",
+ "display": {}
+}

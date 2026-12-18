@@ -200,6 +200,123 @@ items:
     material: AMETHYST_SHARD
     item-model: ucucraft:obsidian_glass
 
+  # Crops for UcucraftFarming: seeds to plant, what they yield and what is cooked from it. Drawn in
+  # art/farm.py (ucucraft-mobs); the growth stages are models only (crop_<crop>_<stage>), not items.
+  rice_seeds:
+    material: PAPER
+    item-model: ucucraft:rice_seeds
+  corn_seeds:
+    material: PAPER
+    item-model: ucucraft:corn_seeds
+  tomato_seeds:
+    material: PAPER
+    item-model: ucucraft:tomato_seeds
+  chili_seeds:
+    material: PAPER
+    item-model: ucucraft:chili_seeds
+  barley_seeds:
+    material: PAPER
+    item-model: ucucraft:barley_seeds
+  flax_seeds:
+    material: PAPER
+    item-model: ucucraft:flax_seeds
+  lettuce_seeds:
+    material: PAPER
+    item-model: ucucraft:lettuce_seeds
+  grapes_seeds:
+    material: PAPER
+    item-model: ucucraft:grapes_seeds
+  tea_seeds:
+    material: PAPER
+    item-model: ucucraft:tea_seeds
+  coffee_seeds:
+    material: PAPER
+    item-model: ucucraft:coffee_seeds
+  cranberries_seeds:
+    material: PAPER
+    item-model: ucucraft:cranberries_seeds
+  cloudberries_seeds:
+    material: PAPER
+    item-model: ucucraft:cloudberries_seeds
+  rice:
+    material: PAPER
+    item-model: ucucraft:rice
+  corn:
+    material: PAPER
+    item-model: ucucraft:corn
+    food: {nutrition: 3, saturation: 2.4, always: false, seconds: 1.6}
+  tomato:
+    material: PAPER
+    item-model: ucucraft:tomato
+    food: {nutrition: 2, saturation: 1.6, always: false, seconds: 1.6}
+  chili:
+    material: PAPER
+    item-model: ucucraft:chili
+    food: {nutrition: 1, saturation: 0.6, always: true, seconds: 1.2}
+  barley:
+    material: PAPER
+    item-model: ucucraft:barley
+  flax:
+    material: PAPER
+    item-model: ucucraft:flax
+  lettuce:
+    material: PAPER
+    item-model: ucucraft:lettuce
+    food: {nutrition: 2, saturation: 1.2, always: false, seconds: 1.6}
+  grapes:
+    material: PAPER
+    item-model: ucucraft:grapes
+    food: {nutrition: 2, saturation: 1.2, always: false, seconds: 1.2}
+  tea_leaves:
+    material: PAPER
+    item-model: ucucraft:tea_leaves
+  coffee_beans:
+    material: PAPER
+    item-model: ucucraft:coffee_beans
+  cranberries:
+    material: PAPER
+    item-model: ucucraft:cranberries
+    food: {nutrition: 2, saturation: 1.0, always: false, seconds: 0.8}
+  cloudberries:
+    material: PAPER
+    item-model: ucucraft:cloudberries
+    food: {nutrition: 2, saturation: 2.4, always: false, seconds: 0.8}
+  rice_bowl:
+    material: PAPER
+    item-model: ucucraft:rice_bowl
+    max-stack-size: 16
+    food: {nutrition: 7, saturation: 8.4, remainder: BOWL}
+  chili_stew:
+    material: PAPER
+    item-model: ucucraft:chili_stew
+    max-stack-size: 16
+    food: {nutrition: 8, saturation: 9.6, remainder: BOWL}
+  garden_salad:
+    material: PAPER
+    item-model: ucucraft:garden_salad
+    max-stack-size: 16
+    food: {nutrition: 6, saturation: 7.2, remainder: BOWL}
+  roasted_corn:
+    material: PAPER
+    item-model: ucucraft:roasted_corn
+    max-stack-size: 16
+    food: {nutrition: 6, saturation: 7.2}
+  hot_tea:
+    material: PAPER
+    item-model: ucucraft:hot_tea
+    max-stack-size: 16
+    food: {nutrition: 1, saturation: 1.0, always: true, drink: true, remainder: GLASS_BOTTLE}
+  iced_tea:
+    material: PAPER
+    item-model: ucucraft:iced_tea
+    max-stack-size: 16
+    food: {nutrition: 1, saturation: 1.0, always: true, drink: true, remainder: GLASS_BOTTLE}
+  coffee:
+    material: PAPER
+    item-model: ucucraft:coffee
+    max-stack-size: 16
+    food: {nutrition: 1, saturation: 1.0, always: true, drink: true, remainder: GLASS_BOTTLE, effects: [{type: SPEED, seconds: 90, level: 1}, {type: HASTE, seconds: 90, level: 1}]}
+
 # ---------------------------------------------------------------------
 # Recipes. Set enabled: false on any you don't want.
 #   ingredient/result references:  {item: <custom id>}  or  {material: STONE}
@@ -290,6 +407,16 @@ recipes:
     shape: ["  N", " I ", "I  "]
     ingredients: { N: { material: IRON_NUGGET }, I: { material: IRON_INGOT } }
     result: { item: lockpick, amount: 1 }
+  # Kitchen: the farm's produce cooked into food that warms or cools (UcucraftWeather gear.food).
+  rice_bowl: {enabled: true, type: shapeless, ingredients: [{item: rice}, {item: rice}, BOWL], result: {item: rice_bowl}}
+  chili_stew: {enabled: true, type: shapeless, ingredients: [{item: chili}, {item: corn}, {item: tomato}, BOWL], result: {item: chili_stew}}
+  garden_salad: {enabled: true, type: shapeless, ingredients: [{item: lettuce}, {item: tomato}, BOWL], result: {item: garden_salad}}
+  hot_tea: {enabled: true, type: shapeless, ingredients: [{item: tea_leaves}, POTION], result: {item: hot_tea}}
+  iced_tea: {enabled: true, type: shapeless, ingredients: [{item: tea_leaves}, POTION, ICE], result: {item: iced_tea}}
+  coffee: {enabled: true, type: shapeless, ingredients: [{item: coffee_beans}, {item: coffee_beans}, POTION], result: {item: coffee}}
+  roasted_corn: {enabled: true, type: furnace, input: {item: corn}, result: {item: roasted_corn}, experience: 0.35, cooking-time: 200}
+  barley_bread: {enabled: true, type: shapeless, ingredients: [{item: barley}, {item: barley}, {item: barley}], result: {material: BREAD}}
+  linen_shirt: {enabled: true, type: shaped, shape: ["F F", "FFF", "FFF"], ingredients: {F: {item: flax}}, result: {item: linen_shirt}}
 
 # ---------------------------------------------------------------------
 # Armor revamp.

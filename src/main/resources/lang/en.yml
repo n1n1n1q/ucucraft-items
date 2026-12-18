@@ -41,6 +41,37 @@ item-names:
   meteoric_iron: "<#857a6f>Meteoric Iron"
   pumice: "<#d0cdc4>Pumice"
   obsidian_glass: "<#7a55b5>Obsidian Glass"
+  rice_seeds: "<#c9b27a>Rice Seeds"
+  corn_seeds: "<#c9b27a>Corn Seeds"
+  tomato_seeds: "<#c9b27a>Tomato Seeds"
+  chili_seeds: "<#c9b27a>Chili Seeds"
+  barley_seeds: "<#c9b27a>Barley Seeds"
+  flax_seeds: "<#c9b27a>Flax Seeds"
+  lettuce_seeds: "<#c9b27a>Lettuce Seeds"
+  grapes_seeds: "<#c9b27a>Grape Cuttings"
+  tea_seeds: "<#c9b27a>Tea Seedlings"
+  coffee_seeds: "<#c9b27a>Coffee Seedlings"
+  cranberries_seeds: "<#c9b27a>Cranberry Runners"
+  cloudberries_seeds: "<#c9b27a>Cloudberry Runners"
+  rice: "<#9bc53d>Rice"
+  corn: "<#9bc53d>Corn"
+  tomato: "<#9bc53d>Tomato"
+  chili: "<#9bc53d>Chili Pepper"
+  barley: "<#9bc53d>Barley"
+  flax: "<#9bc53d>Flax"
+  lettuce: "<#9bc53d>Lettuce"
+  grapes: "<#9bc53d>Grapes"
+  tea_leaves: "<#9bc53d>Tea Leaves"
+  coffee_beans: "<#9bc53d>Coffee Beans"
+  cranberries: "<#9bc53d>Cranberries"
+  cloudberries: "<#9bc53d>Cloudberries"
+  rice_bowl: "<#f0a868>Rice Bowl"
+  chili_stew: "<#f0a868>Chili Stew"
+  garden_salad: "<#f0a868>Garden Salad"
+  roasted_corn: "<#f0a868>Roasted Corn"
+  hot_tea: "<#f0a868>Hot Tea"
+  iced_tea: "<#f0a868>Iced Tea"
+  coffee: "<#f0a868>Coffee"
 item-lore:
   christmas_hat: ["<gray>A little warmth in the cold.", "<dark_gray>Winter keepsake"]
   straw_hat: ["<gray>Shade from the sun: cooler outdoors", "<gray>on hot days."]
@@ -64,3 +95,27 @@ item-lore:
   meteoric_iron: ["<gray>Iron from the sky. Smelts into iron."]
   pumice: ["<gray>Light, porous volcanic stone."]
   obsidian_glass: ["<gray>Volcanic glass from a lava bomb."]
+  rice_seeds: ["<gray>Plant on farmland. Grows best in its home lands."]
+  corn_seeds: ["<gray>Plant on farmland. Grows best in its home lands."]
+  tomato_seeds: ["<gray>Plant on farmland. Grows best in its home lands."]
+  chili_seeds: ["<gray>Plant on farmland. Grows best in its home lands."]
+  barley_seeds: ["<gray>Plant on farmland. Grows best in its home lands."]
+  flax_seeds: ["<gray>Plant on farmland. Grows best in its home lands."]
+  lettuce_seeds: ["<gray>Plant on farmland. Grows best in its home lands."]
+  grapes_seeds: ["<gray>Plant on farmland. Bears again after each harvest."]
+  tea_seeds: ["<gray>Plant on farmland. Bears again after each harvest."]
+  coffee_seeds: ["<gray>Plant on farmland. Bears again after each harvest."]
+  cranberries_seeds: ["<gray>Plant on farmland. Bears again after each harvest."]
+  cloudberries_seeds: ["<gray>Plant on farmland. Bears again after each harvest."]
+  rice: ["<gray>Cook two with a bowl."]
+  chili: ["<gray>Hot: warms you for a while."]
+  barley: ["<gray>Three make a loaf of bread."]
+  flax: ["<gray>Eight weave a linen shirt."]
+  tea_leaves: ["<gray>Brew with a water bottle; add ice to chill it."]
+  coffee_beans: ["<gray>Brew two with a water bottle."]
+  rice_bowl: ["<gray>Filling."]
+  chili_stew: ["<gray>Warms you through for six minutes."]
+  garden_salad: ["<gray>Cools you for five minutes."]
+  hot_tea: ["<gray>Warms you for five minutes."]
+  iced_tea: ["<gray>Cools you for five minutes."]
+  coffee: ["<gray>Quick and warm for a few minutes."]

@@ -17,6 +17,14 @@ public record ItemDef(
         NamespacedKey equippableModel,
         Integer maxStackSize,
         EquipmentSlot slot,
-        List<String> lore
+        List<String> lore,
+        Food food
 ) {
+    /**
+     * Eaten or drunk. seconds is the time to consume; remainder is what is left in hand (a bowl, a bottle);
+     * effects are potion effects applied when consumed.
+     */
+    public record Food(int nutrition, float saturation, boolean always, float seconds, boolean drink,
+                       Material remainder, List<org.bukkit.potion.PotionEffect> effects) {
+    }
 }

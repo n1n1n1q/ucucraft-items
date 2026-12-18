@@ -55,6 +55,7 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
 
         OreBlocks ores = new OreBlocks(this, items);
         getServer().getPluginManager().registerEvents(ores, this);
+        ores.relightLoaded();
         getServer().getServicesManager().register(EnderstoneOres.class, ores, this, ServicePriority.Normal);
         getServer().getPluginManager().registerEvents(new HammerCrafting(items), this);
         getServer().getPluginManager().registerEvents(new net.ucucraft.items.recipe.IngredientGuard(this, items), this);

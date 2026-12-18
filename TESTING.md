@@ -34,3 +34,13 @@ No known bugs.
 - [ ] Only a blacksmith can craft the hammer
 - [ ] Enderstone ores placed by the Blight show their custom texture; Fortune uses the native drops; Silk Touch gives the placeable sample
 - [ ] `/items pack` rebuilds the pack after a texture edit
+
+### Shimmer · #5
+
+**Kind:** Needs testing · **Environment:** live server, survival
+
+- [ ] A Shimmer Bucket pours one shimmer block that stays put and leaves an empty bucket
+- [ ] Walking or falling in gives Levitation and lifts the player out
+- [ ] An item thrown in comes apart into its ingredients
+- [ ] An empty bucket scoops the shimmer back into a Shimmer Bucket
+- [ ] Shimmer blocks are still there after a restart

@@ -5,8 +5,6 @@ import net.ucucraft.items.item.ItemDef;
 import net.ucucraft.items.ore.OreBlocks;
 
 import javax.imageio.ImageIO;
-import java.awt.Color;
-import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -25,22 +23,35 @@ import java.util.zip.ZipOutputStream;
 /**
  * Generates a self-contained resource pack for the custom items.
  * <p>
- * Textures are read from the drop-in folder {@code plugins/UcucraftItems/textures/}
- * so they can be replaced with real artwork. On first run that folder is seeded
- * with simple procedural placeholders that show the expected filenames and sizes;
- * replace them and run {@code /items pack} again.
+ * The art comes ready-made in the jar (pack/files.txt, exported from ucucraft-mobs art/). Any PNG put
+ * in the drop-in folder {@code plugins/UcucraftItems/textures/} replaces the bundled file at the same
+ * path; run {@code /items pack} after changing one. Items that declare a placeholder shape (the fishing
+ * items) are seeded there as simple drawings until they have art of their own.
  */
 public final class PackGenerator {
 
-    private static final Color BASE = new Color(0xE8, 0xA5, 0x98);
-    private static final Color LIGHT = new Color(0xF7, 0xC9, 0xBC);
-    private static final Color DARK = new Color(0xC9, 0x86, 0x76);
-    private static final Color METAL = new Color(0xB8, 0xC0, 0xC8);
+    /**
+     * SHA-256 of the placeholders earlier versions seeded into textures/ for the rose gold set, hammer,
+     * lockpick and Enderstone ores. Those items now have drawn art in the jar, so these files are moved
+     * aside (to textures/old-placeholders/) instead of covering it.
+     */
+    private static final java.util.Set<String> OLD_PLACEHOLDERS = java.util.Set.of(
+            "960c89b61632880a2101dd063398597c41d9a9340eaaed842ba5ad8284411513",
+            "5ea2fe21dd8ae6c97d3a11fc11c31889bffe5222d480af288bcc7054597904ee",
+            "88dacf2a4499036560ef9641d046ee42ad9f058a68aefe2eeee2336b5aeb238b",
+            "aa23862061197d452ba1c53ef1ffa0430537cb67ed5e8953286b3f3022ea850f",
+            "8a264fe8c9cad4b46c3d05322ccad640f403983458a4262c701fa193f810a133",
+            "9b6550bbb220f00e8173aafbac411cd57c7c0803a841e2be2c722c5490c8790c",
+            "c7ab6f932c7ce63591d9cad1824baea7327aa88a03895d1f0341904c0376e431",
+            "0c245e36059dd80695052c58719500da7f3493148f3dca93d20ce916d925bce5",
+            "1db5eba87bc95304ae41e69356dd05f9ab7362b07da755daa804a25083e5efb3",
+            "a6952fa3ef17181b2d68e739fa17b4dbc3af5c2a36fd6c071cd9fe4ca4a8751e",
+            "e47eb4290cde40b5829c5e0368d505975889320efd79924a5c0aa34356e2fc30",
+            "be5b0f675c57450bc90c3233a868a16724b909b58e79c62431833fc24c2e8444",
+            "2561a6cf58595736a742745d035a7c8831353ff15a08d31a061f2770ad79a193",
+            "06c34baa61658289a2e781c6013e587e5c45516d0f41badefebba0c353f41be3");
 
-    /** Item ids that get a flat inventory model (textures/item/&lt;id&gt;.png). */
-    private static final List<String> ITEM_ICONS =
-            List.of("rose_gold_ingot", "rose_gold_alloy", "lockpick", "blacksmith_hammer",
-                    "rose_gold_helmet", "rose_gold_chestplate", "rose_gold_leggings", "rose_gold_boots");
+    private static final String RETIRED = "old-placeholders";
 
     private final Plugin plugin;
     private final String namespace;
@@ -62,19 +73,6 @@ public final class PackGenerator {
             drawn.put(path, def);
             textures.put("item/" + path + ".png", () -> Placeholders.draw(def.placeholderShape(), def.placeholderColors()));
         }
-        for (String mineral : OreBlocks.MINERALS) {
-            textures.put("block/enderstone_" + mineral + "_ore.png", () -> oreTexture(mineral));
-        }
-        textures.put("item/rose_gold_ingot.png", this::ingot);
-        textures.put("item/rose_gold_alloy.png", this::alloy);
-        textures.put("item/blacksmith_hammer.png", this::hammer);
-        textures.put("item/lockpick.png", this::lockpick);
-        textures.put("item/rose_gold_helmet.png", () -> silhouette(2, 3, 13, 8));
-        textures.put("item/rose_gold_chestplate.png", () -> silhouette(3, 3, 12, 13));
-        textures.put("item/rose_gold_leggings.png", () -> silhouette(4, 6, 11, 14));
-        textures.put("item/rose_gold_boots.png", () -> silhouette(3, 10, 12, 14));
-        textures.put("entity/equipment/humanoid/rose_gold.png", this::armorLayer);
-        textures.put("entity/equipment/humanoid_leggings/rose_gold.png", this::armorLayer);
     }
 
     public File generate() throws IOException {
@@ -86,9 +84,6 @@ public final class PackGenerator {
         Files.createDirectories(assets);
 
         writeMcMeta(root);
-        for (String id : ITEM_ICONS) {
-            writeItemModel(assets, id);
-        }
         for (Map.Entry<String, ItemDef> entry : drawn.entrySet()) {
             String path = entry.getKey();
             String parent = "rod".equals(entry.getValue().placeholderShape())
@@ -109,13 +104,17 @@ public final class PackGenerator {
         }
         writeEquipmentDefinition(assets);
 
-        // Copy the drop-in textures into the pack.
+        // Copy every drop-in texture into the pack; the bundled art fills in what is not there.
         Path packTextures = assets.resolve("textures");
-        for (String relative : textures.keySet()) {
-            Path source = input.resolve(relative);
-            Path target = packTextures.resolve(relative);
-            Files.createDirectories(target.getParent());
-            Files.copy(source, target);
+        retireOldPlaceholders(input);
+        try (Stream<Path> files = Files.walk(input)) {
+            for (Path source : (Iterable<Path>) files.filter(Files::isRegularFile)
+                    .filter(f -> f.toString().endsWith(".png"))
+                    .filter(f -> !input.relativize(f).startsWith(RETIRED))::iterator) {
+                Path target = packTextures.resolve(input.relativize(source).toString().replace('\\', '/'));
+                Files.createDirectories(target.getParent());
+                Files.copy(source, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
         }
 
         copyBundled(root);
@@ -163,10 +162,11 @@ public final class PackGenerator {
         Path readme = input.resolve("README.txt");
         if (!Files.exists(readme)) {
             Files.writeString(readme, """
-                    Drop your own PNG textures in here (keep the same paths and file names),
-                    then run /items pack again. Item icons are 16x16; the two armor layer
-                    files under entity/equipment are 64x32. Missing files are re-created as
-                    placeholders automatically.
+                    Drop your own PNG textures in here, at the path the pack uses under
+                    assets/ucucraft/textures/ (item/rose_gold_ingot.png, block/enderstone_gold_ore.png,
+                    entity/equipment/humanoid/rose_gold.png ...), then run /items pack again. A file
+                    here replaces the art bundled in the plugin. Item icons are 16x16, the two armor
+                    layers under entity/equipment are 64x32.
                     """, StandardCharsets.UTF_8);
         }
         for (Map.Entry<String, Supplier<BufferedImage>> entry : textures.entrySet()) {
@@ -177,6 +177,30 @@ public final class PackGenerator {
             }
         }
         return input;
+    }
+
+    /** Moves placeholders seeded by earlier versions out of the way of the bundled art. */
+    private void retireOldPlaceholders(Path input) throws IOException {
+        java.util.List<Path> found;
+        try (Stream<Path> files = Files.walk(input)) {
+            found = files.filter(Files::isRegularFile).filter(f -> !input.relativize(f).startsWith(RETIRED)).toList();
+        }
+        for (Path file : found) {
+            if (!OLD_PLACEHOLDERS.contains(sha256(file))) continue;
+            Path target = input.resolve(RETIRED).resolve(input.relativize(file).toString());
+            Files.createDirectories(target.getParent());
+            Files.move(file, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            plugin.getLogger().info("Replaced the old placeholder " + input.relativize(file) + " with the bundled art.");
+        }
+    }
+
+    private static String sha256(Path file) throws IOException {
+        try {
+            var digest = java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file));
+            return java.util.HexFormat.of().formatHex(digest);
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     private void writeMcMeta(Path root) throws IOException {
@@ -191,15 +215,6 @@ public final class PackGenerator {
                 """);
     }
 
-    private void writeItemModel(Path assets, String id) throws IOException {
-        write(assets.resolve("items/" + id + ".json"), """
-                { "model": { "type": "minecraft:model", "model": "%s:item/%s" } }
-                """.formatted(namespace, id));
-        write(assets.resolve("models/item/" + id + ".json"), """
-                { "parent": "minecraft:item/generated", "textures": { "layer0": "%s:item/%s" } }
-                """.formatted(namespace, id));
-    }
-
     private void writeEquipmentDefinition(Path assets) throws IOException {
         write(assets.resolve("equipment/rose_gold.json"), """
                 {
@@ -209,109 +224,6 @@ public final class PackGenerator {
                   }
                 }
                 """.formatted(namespace, namespace));
-    }
-
-    // --- procedural placeholder textures -------------------------------------
-
-    private BufferedImage ingot() {
-        BufferedImage img = blank();
-        Graphics2D g = img.createGraphics();
-        g.setColor(DARK);
-        g.fillRect(3, 6, 10, 6);
-        g.setColor(BASE);
-        g.fillRect(4, 6, 9, 5);
-        g.setColor(LIGHT);
-        g.fillRect(5, 6, 7, 2);
-        g.dispose();
-        return img;
-    }
-
-    private BufferedImage alloy() {
-        BufferedImage img = blank();
-        int[][] pixels = {{5, 5}, {6, 4}, {8, 5}, {4, 7}, {6, 7}, {9, 7}, {7, 9}, {10, 8}, {5, 9}};
-        for (int[] p : pixels) {
-            block(img, p[0], p[1], 2, 2, BASE);
-        }
-        block(img, 6, 5, 1, 1, LIGHT);
-        block(img, 9, 8, 1, 1, DARK);
-        return img;
-    }
-
-    private BufferedImage oreTexture(String mineral) {
-        int rgb = switch (mineral) {
-            case "diamond" -> 0x48d8ca;
-            case "gold" -> 0xfab52e;
-            case "iron" -> 0xb5846d;
-            case "redstone" -> 0xcc3644;
-            default -> 0x414052;
-        };
-        var random = new java.util.Random(mineral.hashCode());
-        BufferedImage img = blank();
-        for (int y = 0; y < 16; y++) {
-            for (int x = 0; x < 16; x++) {
-                int shade = random.nextInt(18) + ((x + y / 2) % 6 == 0 ? 15 : 0);
-                img.setRGB(x, y, new Color(228 - shade, 230 - shade, 174 - shade).getRGB());
-            }
-        }
-        Color crystal = new Color(rgb);
-        for (int[] cell : new int[][]{{1, 1}, {8, 0}, {4, 6}, {10, 7}, {1, 11}, {8, 12}}) {
-            int x = cell[0] + random.nextInt(3), y = cell[1] + random.nextInt(2);
-            block(img, x, y + 1, 3, 2, crystal.darker());
-            block(img, x + 1, y, 2, 2, crystal);
-            block(img, x + 1, y, 1, 1, crystal.brighter());
-        }
-        return img;
-    }
-
-    private BufferedImage hammer() {
-        BufferedImage img = blank();
-        block(img, 7, 6, 2, 9, new Color(0x85, 0x59, 0x35));
-        block(img, 3, 2, 10, 5, METAL);
-        block(img, 3, 2, 10, 1, Color.WHITE);
-        return img;
-    }
-
-    private BufferedImage lockpick() {
-        BufferedImage img = blank();
-        for (int i = 0; i < 8; i++) {
-            block(img, 4 + i, 11 - i, 1, 1, METAL);
-        }
-        block(img, 3, 12, 2, 2, DARK);
-        block(img, 11, 3, 1, 2, LIGHT);
-        return img;
-    }
-
-    private BufferedImage silhouette(int x1, int y1, int x2, int y2) {
-        BufferedImage img = blank();
-        Graphics2D g = img.createGraphics();
-        g.setColor(DARK);
-        g.fillRect(x1, y1, x2 - x1, y2 - y1);
-        g.setColor(BASE);
-        g.fillRect(x1 + 1, y1 + 1, Math.max(1, x2 - x1 - 2), Math.max(1, y2 - y1 - 2));
-        g.dispose();
-        return img;
-    }
-
-    private BufferedImage armorLayer() {
-        BufferedImage img = new BufferedImage(64, 32, BufferedImage.TYPE_INT_ARGB);
-        Graphics2D g = img.createGraphics();
-        g.setColor(BASE);
-        g.fillRect(0, 0, 64, 32);
-        g.setColor(DARK);
-        g.fillRect(0, 16, 64, 1);
-        g.dispose();
-        return img;
-    }
-
-    private BufferedImage blank() {
-        return new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-    }
-
-    private void block(BufferedImage img, int x, int y, int w, int h, Color color) {
-        Graphics2D g = img.createGraphics();
-        g.setColor(color);
-        g.fillRect(x, y, w, h);
-        g.dispose();
     }
 
     // --- io helpers ----------------------------------------------------------

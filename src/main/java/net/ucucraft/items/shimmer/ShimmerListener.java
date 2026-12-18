@@ -44,9 +44,18 @@ public final class ShimmerListener implements Listener {
         }
     }
 
+    /** Shimmer stays where it is poured: it does not spread as ordinary water would. */
+    @EventHandler(ignoreCancelled = true)
+    public void onFlow(org.bukkit.event.block.BlockFromToEvent event) {
+        if (shimmer.isShimmer(event.getBlock().getLocation())) {
+            event.setCancelled(true);
+        }
+    }
+
     @EventHandler(ignoreCancelled = true)
     public void onBucketEmpty(PlayerBucketEmptyEvent event) {
-        ItemStack bucket = event.getItemStack();
+        // getItemStack() is what the hand holds afterwards (an empty bucket); read the bucket being poured.
+        ItemStack bucket = event.getPlayer().getInventory().getItem(event.getHand());
         String customId = plugin.items().idOf(bucket);
         if ("shimmer_bucket".equals(customId)) {
             event.setCancelled(true);

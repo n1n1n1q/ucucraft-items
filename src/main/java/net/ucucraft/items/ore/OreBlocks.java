@@ -44,7 +44,46 @@ public final class OreBlocks implements EnderstoneOres, Listener {
             display.setItemStack(model);
             display.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.NONE);
             display.setTransformationMatrix(new Matrix4f().scaling(1.004f));
+            display.setBrightness(light(block));
         });
+    }
+
+    /** Lights ore displays spawned before they were given a brightness of their own. */
+    @EventHandler
+    public void relight(org.bukkit.event.world.EntitiesLoadEvent event) {
+        relight(event.getEntities());
+    }
+
+    /** The same for chunks loaded before the plugin started listening. */
+    public void relightLoaded() {
+        for (var world : plugin.getServer().getWorlds()) {
+            relight(world.getEntitiesByClass(ItemDisplay.class));
+        }
+    }
+
+    private void relight(java.util.Collection<? extends org.bukkit.entity.Entity> entities) {
+        for (var entity : entities) {
+            if (entity instanceof ItemDisplay display && display.getScoreboardTags().contains(DISPLAY_TAG)
+                    && display.getBrightness() == null) {
+                display.setBrightness(light(display.getLocation().getBlock()));
+            }
+        }
+    }
+
+    /**
+     * The display sits inside a solid block, where the light is zero, and would be drawn black.
+     * It takes the brightest light reaching any of the block's faces instead.
+     */
+    private static org.bukkit.entity.Display.Brightness light(Block block) {
+        int blockLight = 0, skyLight = 0;
+        for (org.bukkit.block.BlockFace face : new org.bukkit.block.BlockFace[]{org.bukkit.block.BlockFace.UP,
+                org.bukkit.block.BlockFace.DOWN, org.bukkit.block.BlockFace.NORTH, org.bukkit.block.BlockFace.SOUTH,
+                org.bukkit.block.BlockFace.EAST, org.bukkit.block.BlockFace.WEST}) {
+            Block side = block.getRelative(face);
+            blockLight = Math.max(blockLight, side.getLightFromBlocks());
+            skyLight = Math.max(skyLight, side.getLightFromSky());
+        }
+        return new org.bukkit.entity.Display.Brightness(blockLight, skyLight);
     }
 
     private List<ItemDisplay> markers(Block block) {

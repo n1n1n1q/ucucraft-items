@@ -9,6 +9,9 @@ Custom ores, rose-gold equipment, profession tools, and resource-pack generation
   rose gold armor set that sits between iron and diamond (higher armor, with
   toughness).
 - **Lockpick** — a simple custom item with its own texture and recipe.
+- **Shimmer** — a Shimmer Bucket (shimmer and a bucket) pours a still pool block that does not
+  spread. Anyone who falls or walks into it gets Levitation and is lifted out; items thrown in come
+  apart into their ingredients. A bucket scoops it back up. It looks like water (`shimmer.material`).
 - **Season and weather items** — 22 items drawn with the mob art kit and dropped by
   mobs (UCUCraft Mobs) and weather events (UCUCraft Weather), which also give them
   their effects:
@@ -125,18 +128,20 @@ Chat replies use the `[Items]` prefix in rose gold. Items sends nothing to the a
 
 ## Resource pack
 
-Put your own textures in `plugins/UcucraftItems/textures/` and run `/items pack`.
+All the art comes ready-made in the jar (`pack/files.txt` lists it), exported by `art/items.py` in
+ucucraft-mobs:
 
-- On first run that folder is seeded with placeholder PNGs so you can see the exact
-  paths and sizes to match:
-  - `item/<id>.png` — 16×16 inventory icons (`rose_gold_ingot`, `rose_gold_alloy`,
-    `lockpick`, `rose_gold_helmet`, `rose_gold_chestplate`, `rose_gold_leggings`,
-    `rose_gold_boots`)
-  - `entity/equipment/humanoid/rose_gold.png` and
-    `entity/equipment/humanoid_leggings/rose_gold.png` — 64×32 worn-armor layers
-- Replace those files with your artwork (keep the names/paths) and run `/items pack`
-  again. The command rebuilds `UcucraftItems-Pack.zip` around your textures plus the
-  generated item models and `pack.mcmeta`.
+- flat 16×16 pixel sprites for the rose gold set (alloy, ingot, four armour icons and the two 64×32 worn
+  layers), the blacksmith hammer, the lockpick, shimmer, the shimmer bucket and the five Enderstone ore
+  blocks (`art/sprites.py`);
+- 3D models for the season, weather, farm and mob drop items.
+
+To use your own art for anything, put a PNG in `plugins/UcucraftItems/textures/` at the path the pack
+uses under `assets/ucucraft/textures/` (`item/rose_gold_ingot.png`, `block/enderstone_gold_ore.png`,
+`entity/equipment/humanoid/rose_gold.png` ...) and run `/items pack`. A file there replaces the bundled
+one. The fishing items, which have no art yet, are seeded there as simple drawings. The plain placeholders
+earlier versions seeded for the rose gold set, hammer, lockpick and ores are recognised by their hash and
+moved to `textures/old-placeholders/`, so the bundled art shows.
 
 The plugin delivers the pack itself. At startup it builds the zip and serves it from a
 built-in web server on TCP port 8101 (`resource-pack.host`). Each joining player is
@@ -148,10 +153,9 @@ server pack, merge its `assets/` into that pack instead.
 
 The custom-model namespace is set by `resource-pack.namespace` in `config.yml`.
 
-The season and weather items come ready-made in the jar (`pack/files.txt` lists them): 3D item
-models, textures and equipment layers exported by `art/items.py` in ucucraft-mobs. A drop-in file
-at the same path in the generated pack folder wins. Hats use the `slot: head` setting: worn
-without an armour layer, they are drawn by their item model, like a carved pumpkin.
+Hats use the `slot: head` setting: worn without an armour layer, they are drawn by their item model,
+like a carved pumpkin, scaled to sit over the skin's outer layer. The umbrella's `use-pose: spyglass`
+raises the arm while right-click is held, and its item model shows it open only then.
 
 ## Fishing items
 

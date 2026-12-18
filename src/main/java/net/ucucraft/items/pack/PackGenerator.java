@@ -99,8 +99,7 @@ public final class PackGenerator {
             String id = "enderstone_" + mineral + "_ore";
             write(assets.resolve("items/" + id + ".json"),
                     "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"" + namespace + ":block/" + id + "\"}}");
-            write(assets.resolve("models/block/" + id + ".json"),
-                    "{\"parent\":\"minecraft:block/cube_all\",\"textures\":{\"all\":\"" + namespace + ":block/" + id + "\"}}");
+            // models/block/<id>.json comes bundled: vanilla end stone with the vanilla ore's veins.
         }
         writeEquipmentDefinition(assets);
 
@@ -163,10 +162,11 @@ public final class PackGenerator {
         if (!Files.exists(readme)) {
             Files.writeString(readme, """
                     Drop your own PNG textures in here, at the path the pack uses under
-                    assets/ucucraft/textures/ (item/rose_gold_ingot.png, block/enderstone_gold_ore.png,
-                    entity/equipment/humanoid/rose_gold.png ...), then run /items pack again. A file
-                    here replaces the art bundled in the plugin. Item icons are 16x16, the two armor
-                    layers under entity/equipment are 64x32.
+                    assets/ucucraft/textures/ (item/<id>.png ...), then run /items pack again. A file
+                    here replaces the art bundled in the plugin; item icons are 16x16.
+                    Rose gold, the blacksmith hammer, the shimmer bucket and the Enderstone ores are
+                    built on the game's own iron, pickaxe, bucket and ore textures instead, so they
+                    follow the player's resource packs and take no file from here.
                     """, StandardCharsets.UTF_8);
         }
         for (Map.Entry<String, Supplier<BufferedImage>> entry : textures.entrySet()) {
@@ -215,15 +215,20 @@ public final class PackGenerator {
                 """);
     }
 
+    /** Rose gold armour as worn: vanilla iron armour, tinted rose (ucucraft-mobs art/sprites.py TINT). */
+    private static final int ROSE_GOLD_TINT = 0xEDA39A;
+
     private void writeEquipmentDefinition(Path assets) throws IOException {
+        String layer = "[ { \"texture\": \"minecraft:iron\", \"dyeable\": { \"color_when_undyed\": %d } } ]"
+                .formatted(ROSE_GOLD_TINT);
         write(assets.resolve("equipment/rose_gold.json"), """
                 {
                   "layers": {
-                    "humanoid": [ { "texture": "%s:rose_gold" } ],
-                    "humanoid_leggings": [ { "texture": "%s:rose_gold" } ]
+                    "humanoid": %s,
+                    "humanoid_leggings": %s
                   }
                 }
-                """.formatted(namespace, namespace));
+                """.formatted(layer, layer));
     }
 
     // --- io helpers ----------------------------------------------------------

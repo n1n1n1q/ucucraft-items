@@ -131,17 +131,19 @@ Chat replies use the `[Items]` prefix in rose gold. Items sends nothing to the a
 All the art comes ready-made in the jar (`pack/files.txt` lists it), exported by `art/items.py` in
 ucucraft-mobs:
 
-- flat 16×16 pixel sprites for the rose gold set (alloy, ingot, four armour icons and the two 64×32 worn
-  layers), the blacksmith hammer, the lockpick, shimmer, the shimmer bucket and the five Enderstone ore
-  blocks (`art/sprites.py`);
+- the original items on the game's own textures (`art/sprites.py`), with nothing of Mojang's copied:
+  the rose gold set is the vanilla iron ingot, raw iron and iron armour (icons and as worn) tinted rose;
+  the blacksmith hammer is the iron pickaxe's handle under an iron head in the pickaxe's colours; the
+  shimmer bucket is the vanilla bucket with shimmer inside; the Enderstone ores are vanilla end stone
+  with each vanilla ore's veins on it. Lockpick and shimmer are 16×16 pixel sprites drawn in the same
+  manner. All of these follow a player's own resource packs;
 - 3D models for the season, weather, farm and mob drop items.
 
-To use your own art for anything, put a PNG in `plugins/UcucraftItems/textures/` at the path the pack
-uses under `assets/ucucraft/textures/` (`item/rose_gold_ingot.png`, `block/enderstone_gold_ore.png`,
-`entity/equipment/humanoid/rose_gold.png` ...) and run `/items pack`. A file there replaces the bundled
-one. The fishing items, which have no art yet, are seeded there as simple drawings. The plain placeholders
-earlier versions seeded for the rose gold set, hammer, lockpick and ores are recognised by their hash and
-moved to `textures/old-placeholders/`, so the bundled art shows.
+To use your own art for the other items, put a PNG in `plugins/UcucraftItems/textures/` at the path the
+pack uses under `assets/ucucraft/textures/` (`item/lockpick.png` ...) and run `/items pack`. A file there
+replaces the bundled one. The fishing items, which have no art yet, are seeded there as simple drawings.
+The plain placeholders earlier versions seeded for the rose gold set, hammer, lockpick and ores are
+recognised by their hash and moved to `textures/old-placeholders/`.
 
 The plugin delivers the pack itself. At startup it builds the zip and serves it from a
 built-in web server on TCP port 8101 (`resource-pack.host`). Each joining player is
@@ -195,4 +197,4 @@ Five iron ingots and two sticks make a reusable hammer. Only a blacksmith can cr
 
 The Endstone Blight event places five mineral variants. Items uses a native ore block for mining and a custom model for its appearance. Fortune uses the native drop table. Silk Touch yields the matching placeable sample.
 
-The five IDs are `enderstone_diamond_ore`, `enderstone_gold_ore`, `enderstone_iron_ore`, `enderstone_redstone_ore` and `enderstone_coal_ore`. Distribute the generated resource pack to players to show the custom textures. To change the art, edit `plugins/UcucraftItems/textures/block/enderstone_<mineral>_ore.png` and run `/items pack`.
+The five IDs are `enderstone_diamond_ore`, `enderstone_gold_ore`, `enderstone_iron_ore`, `enderstone_redstone_ore` and `enderstone_coal_ore`. Distribute the generated resource pack to players to show the custom textures. They show as vanilla end stone with the matching vanilla ore's veins, so they follow the player's resource packs.

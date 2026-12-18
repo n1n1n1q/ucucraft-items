@@ -1,6 +1,7 @@
 {
  "parent": "minecraft:item/generated",
  "textures": {
-  "layer0": "ucucraft:item/shimmer_bucket"
+  "layer0": "minecraft:item/bucket",
+  "layer1": "ucucraft:item/shimmer_bucket_fill"
  }
 }

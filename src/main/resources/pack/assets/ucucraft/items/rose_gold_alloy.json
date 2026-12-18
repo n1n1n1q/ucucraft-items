@@ -1,6 +1,12 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "ucucraft:item/rose_gold_alloy"
+  "model": "ucucraft:item/rose_gold_alloy",
+  "tints": [
+   {
+    "type": "minecraft:constant",
+    "value": 15771828
+   }
+  ]
  }
 }

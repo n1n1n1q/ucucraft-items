@@ -1,6 +1,12 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "ucucraft:item/rose_gold_helmet"
+  "model": "ucucraft:item/rose_gold_helmet",
+  "tints": [
+   {
+    "type": "minecraft:constant",
+    "value": 15573914
+   }
+  ]
  }
 }

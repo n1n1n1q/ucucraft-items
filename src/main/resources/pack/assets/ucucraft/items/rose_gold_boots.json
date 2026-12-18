@@ -1,6 +1,12 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "ucucraft:item/rose_gold_boots"
+  "model": "ucucraft:item/rose_gold_boots",
+  "tints": [
+   {
+    "type": "minecraft:constant",
+    "value": 15573914
+   }
+  ]
  }
 }

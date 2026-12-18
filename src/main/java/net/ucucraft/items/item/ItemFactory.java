@@ -78,7 +78,8 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
                     s.getString("placeholder.shape"),
                     s.getStringList("placeholder.colors"),
                     s.contains("fuel-ticks") ? s.getInt("fuel-ticks") : null,
-                    s.getBoolean("vanilla-uses", false)
+                    s.getBoolean("vanilla-uses", false),
+                    s.getString("use-pose")
             ));
         }
     }
@@ -171,8 +172,33 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
         item.setItemMeta(meta);
         if (def.food() != null) {
             applyFood(item, def.food());
+        } else if (def.usePose() != null) {
+            applyUsePose(item, def);
         }
         return item;
+    }
+
+    /**
+     * Right-click held plays an arm pose, such as the spyglass pose that lifts the umbrella over the head.
+     * Vanilla has no pose for merely holding an item, so this is the way to raise the arm. The use never
+     * completes (a day of holding) and does not slow the player down.
+     */
+    @SuppressWarnings("UnstableApiUsage")
+    private void applyUsePose(ItemStack item, ItemDef def) {
+        io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation animation;
+        try {
+            animation = io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation.valueOf(def.usePose().toUpperCase(java.util.Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            plugin.getLogger().warning("Item '" + def.id() + "' has an unknown use-pose '" + def.usePose() + "'.");
+            return;
+        }
+        var consumable = io.papermc.paper.datacomponent.item.Consumable.consumable().consumeSeconds(86_400f).animation(animation)
+                .hasConsumeParticles(false);
+        var silent = org.bukkit.Registry.SOUNDS.get(NamespacedKey.minecraft("intentionally_empty"));
+        if (silent != null) consumable.sound(silent);
+        item.setData(io.papermc.paper.datacomponent.DataComponentTypes.CONSUMABLE, consumable.build());
+        item.setData(io.papermc.paper.datacomponent.DataComponentTypes.USE_EFFECTS,
+                io.papermc.paper.datacomponent.item.UseEffects.useEffects().canSprint(true).speedMultiplier(1f).build());
     }
 
     @Override

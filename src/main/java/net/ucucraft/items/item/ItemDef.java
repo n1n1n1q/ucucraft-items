@@ -12,6 +12,7 @@ import org.bukkit.inventory.EquipmentSlot;
  * that have no built-in texture: fish, rod, bait, bottle or chart.
  * {@code fuelTicks} is the burn time in a furnace, or null when the item must not burn at all.
  * {@code vanillaUses} lets furnaces, campfires and villagers treat it as its base material (fish cook as cod).
+ * usePose: the arm pose held while right-click is held (spyglass raises the hand to the head), or null.
  */
 public record ItemDef(
         String id,
@@ -27,7 +28,8 @@ public record ItemDef(
         String placeholderShape,
         List<String> placeholderColors,
         Integer fuelTicks,
-        boolean vanillaUses
+        boolean vanillaUses,
+        String usePose
 ) {
     /**
      * Eaten or drunk. seconds is the time to consume; remainder is what is left in hand (a bowl, a bottle);

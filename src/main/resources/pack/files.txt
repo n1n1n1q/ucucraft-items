@@ -49,6 +49,8 @@ assets/ucucraft/models/item/hand_warmer.json
 assets/ucucraft/items/hand_warmer.json
 assets/ucucraft/textures/item/umbrella.png
 assets/ucucraft/models/item/umbrella.json
+assets/ucucraft/textures/item/umbrella_closed.png
+assets/ucucraft/models/item/umbrella_closed.json
 assets/ucucraft/items/umbrella.json
 assets/ucucraft/textures/item/almanac.png
 assets/ucucraft/models/item/almanac.json

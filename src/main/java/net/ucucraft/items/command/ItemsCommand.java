@@ -84,8 +84,11 @@ public final class ItemsCommand implements CommandExecutor, TabCompleter {
         item.setAmount(amount);
         target.getInventory().addItem(item);
 
+        // The item's own name (from item-names.<id>), so messages read "Storm Glass", not "storm_glass".
+        var name = item.getItemMeta() != null && item.getItemMeta().hasItemName() ? item.getItemMeta().itemName() : null;
+        String shown = name != null ? net.kyori.adventure.text.minimessage.MiniMessage.miniMessage().serialize(name) : id;
         Map<String, String> placeholders = Map.of(
-                "amount", String.valueOf(amount), "item", id, "player", target.getName());
+                "amount", String.valueOf(amount), "item", shown, "player", target.getName());
         lang.send(sender, "gave-item", placeholders);
         if (!target.equals(sender)) {
             lang.send(target, "received-item", placeholders);

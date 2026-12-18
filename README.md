@@ -1,6 +1,6 @@
 # UcucraftItems
 
-Custom ores, rose-gold equipment, profession tools, and resource-pack generation for Paper. Requires Paper 26.4 and Java 25. Items also provides Enderstone ore definitions for WorldEvents and the blacksmith hammer used by Skills.
+Custom ores, rose-gold equipment, profession tools, and resource-pack generation for Paper. Requires Paper 26.4 and Java 25. Items also provides Enderstone ore definitions for the Blight in Weather and the blacksmith hammer used by Skills.
 
 ## Features
 

@@ -29,7 +29,7 @@ No known bugs.
 
 ### Blacksmith hammer and Enderstone ores · #4
 
-**Kind:** Needs testing · **Environment:** with Skills and WorldEvents
+**Kind:** Needs testing · **Environment:** with Skills, Countries and Weather (world events)
 
 - [ ] Only a blacksmith can craft the hammer
 - [ ] Enderstone ores placed by the Blight show their custom texture; Fortune uses the native drops; Silk Touch gives the placeable sample

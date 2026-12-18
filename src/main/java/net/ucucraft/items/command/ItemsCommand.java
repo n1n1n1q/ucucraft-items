@@ -19,10 +19,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/** /ucitems give|pack|reload */
+/** /items help|give|pack|reload */
 public final class ItemsCommand implements CommandExecutor, TabCompleter {
 
-    private static final String PERMISSION = "ucucraft.admin";
+    private static final String PERMISSION = "ucucraft.items.admin";
     private final UcucraftItemsPlugin plugin;
 
     public ItemsCommand(UcucraftItemsPlugin plugin) {
@@ -38,10 +38,11 @@ public final class ItemsCommand implements CommandExecutor, TabCompleter {
             return true;
         }
         if (args.length == 0) {
-            lang.send(sender, "usage");
+            help(sender);
             return true;
         }
         switch (args[0].toLowerCase()) {
+            case "help" -> help(sender);
             case "reload" -> {
                 plugin.reloadEverything();
                 lang.send(sender, "reloaded");
@@ -51,6 +52,12 @@ public final class ItemsCommand implements CommandExecutor, TabCompleter {
             default -> lang.send(sender, "usage");
         }
         return true;
+    }
+
+    private void help(CommandSender sender) {
+        Lang lang = plugin.lang();
+        lang.send(sender, "help-header");
+        for (String sub : List.of("give", "pack", "reload")) lang.sendPlain(sender, "help-" + sub);
     }
 
     private void give(CommandSender sender, String[] args) {
@@ -92,6 +99,8 @@ public final class ItemsCommand implements CommandExecutor, TabCompleter {
         try {
             File zip = plugin.pack().generate();
             lang.send(sender, "pack-done", Map.of("path", zip.getAbsolutePath()));
+            int sent = plugin.packHost().publish(zip);
+            lang.send(sender, "pack-published", Map.of("count", String.valueOf(sent)));
         } catch (Exception e) {
             lang.send(sender, "pack-failed", Map.of("error", String.valueOf(e.getMessage())));
         }
@@ -112,7 +121,7 @@ public final class ItemsCommand implements CommandExecutor, TabCompleter {
             return List.of();
         }
         if (args.length == 1) {
-            return filter(List.of("give", "pack", "reload"), args[0]);
+            return filter(List.of("help", "give", "pack", "reload"), args[0]);
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("give")) {
             return filter(new ArrayList<>(plugin.items().ids()), args[1]);

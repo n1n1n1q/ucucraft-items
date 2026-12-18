@@ -27,7 +27,7 @@ import java.util.zip.ZipOutputStream;
  * Textures are read from the drop-in folder {@code plugins/UcucraftItems/textures/}
  * so they can be replaced with real artwork. On first run that folder is seeded
  * with simple procedural placeholders that show the expected filenames and sizes;
- * replace them and run {@code /ucitems pack} again.
+ * replace them and run {@code /items pack} again.
  */
 public final class PackGenerator {
 
@@ -108,7 +108,7 @@ public final class PackGenerator {
         if (!Files.exists(readme)) {
             Files.writeString(readme, """
                     Drop your own PNG textures in here (keep the same paths and file names),
-                    then run /ucitems pack again. Item icons are 16x16; the two armor layer
+                    then run /items pack again. Item icons are 16x16; the two armor layer
                     files under entity/equipment are 64x32. Missing files are re-created as
                     placeholders automatically.
                     """, StandardCharsets.UTF_8);
@@ -277,10 +277,14 @@ public final class PackGenerator {
     }
 
     private void zip(Path source, Path target) throws IOException {
+        // Sorted entries with a fixed timestamp: identical inputs give an identical zip and hash,
+        // so players only download the pack again when its contents change.
         try (ZipOutputStream zos = new ZipOutputStream(new FileOutputStream(target.toFile()));
              Stream<Path> paths = Files.walk(source)) {
-            for (Path path : (Iterable<Path>) paths.filter(Files::isRegularFile)::iterator) {
-                zos.putNextEntry(new ZipEntry(source.relativize(path).toString().replace('\\', '/')));
+            for (Path path : (Iterable<Path>) paths.filter(Files::isRegularFile).sorted()::iterator) {
+                ZipEntry entry = new ZipEntry(source.relativize(path).toString().replace('\\', '/'));
+                entry.setTime(315532800000L); // 1980-01-01, the earliest time a zip can store
+                zos.putNextEntry(entry);
                 Files.copy(path, zos);
                 zos.closeEntry();
             }

@@ -8,9 +8,16 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
-/** Loads a language file from lang/&lt;code&gt;.yml and renders prefixed messages. */
+/**
+ * Loads lang/&lt;code&gt;.yml and renders prefixed messages. Keys missing from the file fall back to
+ * the bundled copy and are written into it, so a stock file picks up new messages.
+ */
 public final class Lang {
 
     private final Plugin plugin;
@@ -21,11 +28,32 @@ public final class Lang {
         this.plugin = plugin;
     }
 
-    public void load(String code, String prefixMiniMessage) {
-        this.prefix = prefixMiniMessage == null ? "" : prefixMiniMessage;
+    public void load(String code) {
+        if (plugin.getResource("lang/" + code + ".yml") == null) code = "en";
         saveDefault(code);
         File file = new File(plugin.getDataFolder(), "lang/" + code + ".yml");
         this.messages = YamlConfiguration.loadConfiguration(file);
+        YamlConfiguration bundled = bundled("lang/" + code + ".yml");
+        YamlConfiguration english = bundled("lang/en.yml");
+        bundled.setDefaults(english);
+        messages.setDefaults(bundled);
+        messages.options().copyDefaults(true);
+        try {
+            ((YamlConfiguration) messages).save(file);
+        } catch (IOException e) {
+            plugin.getLogger().warning("Could not update " + file + ": " + e.getMessage());
+        }
+        this.prefix = messages.getString("prefix", "");
+    }
+
+    private YamlConfiguration bundled(String resource) {
+        var in = plugin.getResource(resource);
+        if (in == null) return new YamlConfiguration();
+        try (Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
+            return YamlConfiguration.loadConfiguration(reader);
+        } catch (IOException e) {
+            return new YamlConfiguration();
+        }
     }
 
     private void saveDefault(String code) {
@@ -43,6 +71,11 @@ public final class Lang {
 
     public void send(CommandSender to, String key, Map<String, String> placeholders) {
         to.sendMessage(component(key, placeholders));
+    }
+
+    /** Sends a message without the prefix, for list lines under a header. */
+    public void sendPlain(CommandSender to, String key) {
+        to.sendMessage(Text.parse(messages.getString(key, key), Map.of()));
     }
 
     public void send(CommandSender to, String key) {

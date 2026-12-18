@@ -5,11 +5,10 @@ api-version: '26.4'
 author: Ucucraft
 description: Custom ores, rose-gold equipment, profession tools, and resource-pack generation for Paper.
 commands:
-  ucitems:
-    description: UcucraftItems admin command.
-    usage: /ucitems <give|pack|reload>
-    aliases: [uci]
+  items:
+    description: Custom item admin commands.
+    usage: /items <help|give|pack|reload>
 permissions:
-  ucucraft.admin:
-    description: Access to UcucraftItems admin commands.
+  ucucraft.items.admin:
+    description: Every /items command.
     default: op

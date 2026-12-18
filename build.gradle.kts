@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "net.ucucraft"
-version = "1.3.0"
+version = "0.9.0"
 
 repositories {
     mavenCentral()
@@ -31,8 +31,4 @@ tasks.processResources {
     filesMatching("plugin.yml") {
         expand(props)
     }
-}
-
-tasks.jar {
-    archiveBaseName.set("UcucraftItems")
 }

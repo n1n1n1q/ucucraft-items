@@ -1,10 +1,7 @@
 # =====================================================================
 #  UcucraftItems configuration
-#  Everything here is live-reloadable with /ucitems reload
+#  Everything here is live-reloadable with /items reload
 # =====================================================================
-
-# Message prefix for all plugin chat output (MiniMessage format).
-prefix: "<gradient:#f7c1b0:#e0a899>[Ucucraft]</gradient> "
 
 # Language file to load from the lang/ folder (without .yml).
 language: en
@@ -12,6 +9,20 @@ language: en
 resource-pack:
   # Namespace used for the generated resource pack and item models.
   namespace: ucucraft
+  # Offer the pack to every player when they join. The pack is rebuilt from
+  # plugins/UcucraftItems/textures/ at startup and by /items pack.
+  send-on-join: true
+  # Kick players who decline the pack.
+  required: false
+  # Text on the client's download prompt (MiniMessage). Empty for none.
+  prompt: "<gray>Textures for UCUCraft items</gray>"
+  host:
+    # Serve the pack from a built-in web server. Open this TCP port to players.
+    enabled: true
+    port: 8101
+    bind: 0.0.0.0
+    # Host players download from. Empty uses the address they typed to join.
+    public-address: ""
 
 # ---------------------------------------------------------------------
 # Shimmer: a liquid block that levitates anyone who jumps into it.

@@ -85,7 +85,7 @@ Custom item ids: `rose_gold_alloy`, `rose_gold_ingot`, `lockpick`,
 
 ## Messages
 
-Chat replies use the `[Items]` prefix in rose gold. Items sends nothing to the action bar, boss bar or titles. It follows the [plugin conventions](https://github.com/n1n1n1q/ucucraft-map/blob/main/CONVENTIONS.md) with no exceptions.
+Chat replies use the `[Items]` prefix in rose gold. Items sends nothing to the action bar, boss bar or titles. It follows the [plugin conventions](https://github.com/ucucraft/ucucraft-map/blob/main/CONVENTIONS.md) with no exceptions.
 
 ## Configuration
 

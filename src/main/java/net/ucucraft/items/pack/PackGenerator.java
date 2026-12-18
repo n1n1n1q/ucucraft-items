@@ -26,7 +26,7 @@ import java.util.zip.ZipOutputStream;
  * The art comes ready-made in the jar (pack/files.txt, exported from ucucraft-mobs art/). Any PNG put
  * in the drop-in folder {@code plugins/UcucraftItems/textures/} replaces the bundled file at the same
  * path; run {@code /items pack} after changing one. Items that declare a placeholder shape (the fishing
- * items) are seeded there as simple drawings until they have art of their own.
+ * items) and have no bundled art yet are seeded there as simple drawings until they have art of their own.
  */
 public final class PackGenerator {
 
@@ -77,6 +77,7 @@ public final class PackGenerator {
 
     public File generate() throws IOException {
         Path input = seedInputTextures();
+        retireSeededPlaceholders(input);
 
         Path root = plugin.getDataFolder().toPath().resolve("resourcepack");
         deleteRecursively(root);
@@ -123,6 +124,24 @@ public final class PackGenerator {
         return zip;
     }
 
+    /** Paths in pack/files.txt, the art bundled in the jar. */
+    private java.util.Set<String> bundled;
+
+    private java.util.Set<String> bundled() throws IOException {
+        if (bundled == null) {
+            try (var in = plugin.getResource("pack/files.txt")) {
+                bundled = in == null ? java.util.Set.of() : new String(in.readAllBytes(), StandardCharsets.UTF_8).lines()
+                        .map(String::trim).filter(l -> !l.isEmpty()).collect(java.util.stream.Collectors.toUnmodifiableSet());
+            }
+        }
+        return bundled;
+    }
+
+    /** Whether the jar bundles art for a texture path relative to textures/ (item/fish/sprat.png ...). */
+    private boolean hasBundledArt(String texture) throws IOException {
+        return bundled().contains("assets/ucucraft/textures/" + texture);
+    }
+
     /**
      * Models drawn with the mob art kit (art/items.py in ucucraft-mobs): hats, tools, clothes and their
      * equipment layers. Listed in pack/files.txt; JSON is rewritten to the configured namespace.
@@ -167,11 +186,12 @@ public final class PackGenerator {
                     Rose gold, the blacksmith hammer, the shimmer bucket and the Enderstone ores are
                     built on the game's own iron, pickaxe, bucket and ore textures instead, so they
                     follow the player's resource packs and take no file from here.
+                    Placeholders replaced by bundled art are moved to old-placeholders/.
                     """, StandardCharsets.UTF_8);
         }
         for (Map.Entry<String, Supplier<BufferedImage>> entry : textures.entrySet()) {
             Path file = input.resolve(entry.getKey());
-            if (!Files.exists(file)) {
+            if (!Files.exists(file) && !hasBundledArt(entry.getKey())) {
                 Files.createDirectories(file.getParent());
                 ImageIO.write(entry.getValue().get(), "png", file.toFile());
             }
@@ -192,6 +212,36 @@ public final class PackGenerator {
             Files.move(file, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             plugin.getLogger().info("Replaced the old placeholder " + input.relativize(file) + " with the bundled art.");
         }
+    }
+
+    /**
+     * Moves aside the placeholder drawings earlier versions seeded for items that now have bundled art
+     * (the fish), recognised by having exactly the pixels the placeholder would draw. A texture anyone
+     * painted over stays where it is and keeps winning.
+     */
+    private void retireSeededPlaceholders(Path input) throws IOException {
+        for (Map.Entry<String, Supplier<BufferedImage>> entry : textures.entrySet()) {
+            Path file = input.resolve(entry.getKey());
+            if (!Files.isRegularFile(file) || !hasBundledArt(entry.getKey())) continue;
+            BufferedImage seeded = ImageIO.read(file.toFile());
+            if (seeded == null || !samePixels(seeded, entry.getValue().get())) continue;
+            Path target = input.resolve(RETIRED).resolve(entry.getKey());
+            Files.createDirectories(target.getParent());
+            Files.move(file, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            plugin.getLogger().info("Replaced the placeholder " + entry.getKey() + " with the bundled art.");
+        }
+    }
+
+    private static boolean samePixels(BufferedImage a, BufferedImage b) {
+        if (a.getWidth() != b.getWidth() || a.getHeight() != b.getHeight()) return false;
+        for (int y = 0; y < a.getHeight(); y++) {
+            for (int x = 0; x < a.getWidth(); x++) {
+                int pa = a.getRGB(x, y), pb = b.getRGB(x, y);
+                // Fully transparent pixels match whatever colour they carry.
+                if (pa != pb && ((pa >>> 24) != 0 || (pb >>> 24) != 0)) return false;
+            }
+        }
+        return true;
     }
 
     private static String sha256(Path file) throws IOException {

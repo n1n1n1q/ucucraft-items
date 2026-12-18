@@ -2,6 +2,13 @@ package net.ucucraft.items.shimmer;
 
 import net.ucucraft.items.UcucraftItemsPlugin;
 import net.ucucraft.items.api.ShimmerApi;
+import net.ucucraft.items.api.ShimmerDissolveEvent;
+import org.bukkit.NamespacedKey;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.inventory.meta.ArmorMeta;
+import org.bukkit.inventory.meta.Damageable;
+import org.bukkit.inventory.meta.EnchantmentStorageMeta;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -35,14 +42,15 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Tracks shimmer liquid blocks, persists them, and levitates players who
- * step into them. Backs {@link ShimmerApi}. Runs a background task to uncraft
- * items thrown into shimmer and float entities to the surface.
+ * step into them. Backs {@link ShimmerApi}. Runs a background task that takes
+ * thrown items apart (firing {@link ShimmerDissolveEvent}) and floats the rest to the surface.
  */
 public final class ShimmerService implements ShimmerApi {
 
     private final UcucraftItemsPlugin plugin;
     private final File storageFile;
     private final Set<Location> blocks = ConcurrentHashMap.newKeySet();
+    private final NamespacedKey settledKey;
 
     private Material material = Material.WATER;
     private int levitationDuration = 100;
@@ -52,6 +60,7 @@ public final class ShimmerService implements ShimmerApi {
     public ShimmerService(UcucraftItemsPlugin plugin) {
         this.plugin = plugin;
         this.storageFile = new File(plugin.getDataFolder(), "shimmer.yml");
+        this.settledKey = new NamespacedKey(plugin, "shimmered");
         startTickTask();
     }
 
@@ -168,66 +177,158 @@ public final class ShimmerService implements ShimmerApi {
         }
         for (World world : worlds) {
             for (Item itemEntity : world.getEntitiesByClass(Item.class)) {
-                if (!itemEntity.isValid() || itemEntity.isDead()) {
+                if (!itemEntity.isValid() || itemEntity.isDead() || !isShimmer(itemEntity.getLocation())) {
                     continue;
                 }
-                Location loc = itemEntity.getLocation();
-                if (isShimmer(loc)) {
-                    ItemStack stack = itemEntity.getItemStack();
-                    List<ItemStack> ingredients = getIngredients(stack);
-                    if (ingredients != null) {
-                        // Uncraft the item
-                        double durabilityRatio = 1.0;
-                        ItemMeta meta = stack.getItemMeta();
-                        if (meta instanceof org.bukkit.inventory.meta.Damageable damageable) {
-                            int maxDamage = stack.getType().getMaxDurability();
-                            if (maxDamage > 0) {
-                                int damage = damageable.getDamage();
-                                int currentDurability = maxDamage - damage;
-                                durabilityRatio = (double) currentDurability / maxDamage;
-                            }
-                        }
-
-                        // Group ingredients to scale counts correctly
-                        Map<String, ItemStack> grouped = new java.util.LinkedHashMap<>();
-                        for (ItemStack ing : ingredients) {
-                            String key = getIngredientKey(ing);
-                            if (grouped.containsKey(key)) {
-                                grouped.get(key).setAmount(grouped.get(key).getAmount() + ing.getAmount());
-                            } else {
-                                grouped.put(key, ing.clone());
-                            }
-                        }
-
-                        Location topLoc = findTopOfShimmerColumn(loc);
-                        // Spawn ingredients
-                        for (ItemStack ing : grouped.values()) {
-                            int totalRecipeAmount = ing.getAmount();
-                            int finalAmount = (int) Math.floor(durabilityRatio * totalRecipeAmount * stack.getAmount());
-                            if (finalAmount > 0) {
-                                ItemStack resultStack = ing.clone();
-                                resultStack.setAmount(finalAmount);
-                                world.dropItem(topLoc, resultStack);
-                            }
-                        }
-                        itemEntity.remove();
-                    } else {
-                        // Cannot be uncrafted, just push it to the top!
-                        Vector vel = itemEntity.getVelocity();
-                        vel.setY(0.3);
-                        itemEntity.setVelocity(vel);
-                    }
+                if (!settled(itemEntity) && dissolve(itemEntity)) {
+                    continue;
                 }
+                Vector vel = itemEntity.getVelocity();
+                vel.setY(0.3);
+                itemEntity.setVelocity(vel);
             }
         }
     }
 
-    private List<ItemStack> getIngredients(ItemStack item) {
-        List<Recipe> recipes = Bukkit.getRecipesFor(item);
-        if (recipes.isEmpty()) {
-            return null;
+    /**
+     * Takes the item apart: crafted items into their ingredients (scaled by durability), items
+     * without a recipe are washed of enchantments and trim. Returns false if shimmer has nothing
+     * to do with it.
+     */
+    private boolean dissolve(Item itemEntity) {
+        ItemStack stack = itemEntity.getItemStack();
+        Uncraft uncraft = uncraft(stack);
+        boolean magic = hasMagic(stack);
+        if (uncraft == null && !magic) {
+            return false;
         }
-        Recipe recipe = recipes.get(0);
+        double durability = durabilityRatio(stack);
+        List<ItemStack> drops = new ArrayList<>();
+        ItemStack remainder;
+        if (uncraft != null) {
+            for (ItemStack ing : uncraft.ingredients()) {
+                int amount = (int) Math.floor(durability * ing.getAmount() * uncraft.crafts());
+                if (amount > 0) {
+                    drops.add(ing.asQuantity(amount));
+                }
+            }
+            int left = stack.getAmount() - uncraft.crafts() * uncraft.resultAmount();
+            remainder = left > 0 ? stack.asQuantity(left) : null;
+        } else {
+            remainder = strip(stack);
+        }
+        ShimmerDissolveEvent event = new ShimmerDissolveEvent(itemEntity, stack.clone(), drops, remainder, durability);
+        Bukkit.getPluginManager().callEvent(event);
+
+        Location top = findTopOfShimmerColumn(itemEntity.getLocation()).toCenterLocation();
+        World world = itemEntity.getWorld();
+        for (ItemStack drop : event.getDrops()) {
+            if (drop != null && !drop.getType().isAir() && drop.getAmount() > 0) {
+                settle(world.dropItem(top, drop));
+            }
+        }
+        if (event.getRemainder() != null && !event.getRemainder().getType().isAir()) {
+            settle(world.dropItem(top, event.getRemainder()));
+        }
+        itemEntity.remove();
+        return true;
+    }
+
+    /** Whatever shimmer has already handled floats instead of coming apart again. */
+    private void settle(Item item) {
+        item.getPersistentDataContainer().set(settledKey, PersistentDataType.BYTE, (byte) 1);
+    }
+
+    private boolean settled(Item item) {
+        return item.getPersistentDataContainer().has(settledKey, PersistentDataType.BYTE);
+    }
+
+    private static double durabilityRatio(ItemStack stack) {
+        if (!(stack.getItemMeta() instanceof Damageable damageable)) {
+            return 1.0;
+        }
+        int max = damageable.hasMaxDamage() ? damageable.getMaxDamage() : stack.getType().getMaxDurability();
+        return max > 0 ? Math.clamp((double) (max - damageable.getDamage()) / max, 0.0, 1.0) : 1.0;
+    }
+
+    /** Enchantments other than curses, stored enchantments or an armor trim. */
+    private static boolean hasMagic(ItemStack stack) {
+        if (!stack.hasItemMeta()) {
+            return false;
+        }
+        ItemMeta meta = stack.getItemMeta();
+        if (meta.getEnchants().keySet().stream().anyMatch(e -> !e.isCursed())) {
+            return true;
+        }
+        if (meta instanceof EnchantmentStorageMeta stored
+                && stored.getStoredEnchants().keySet().stream().anyMatch(e -> !e.isCursed())) {
+            return true;
+        }
+        return meta instanceof ArmorMeta armor && armor.hasTrim();
+    }
+
+    /** A copy without its enchantments and trim. Curses cling. A washed-out enchanted book is a book again. */
+    private static ItemStack strip(ItemStack stack) {
+        ItemStack copy = stack.clone();
+        ItemMeta meta = copy.getItemMeta();
+        for (Enchantment enchantment : List.copyOf(meta.getEnchants().keySet())) {
+            if (!enchantment.isCursed()) {
+                meta.removeEnchant(enchantment);
+            }
+        }
+        if (meta instanceof EnchantmentStorageMeta stored) {
+            for (Enchantment enchantment : List.copyOf(stored.getStoredEnchants().keySet())) {
+                if (!enchantment.isCursed()) {
+                    stored.removeStoredEnchant(enchantment);
+                }
+            }
+            if (!stored.hasStoredEnchants() && copy.getType() == Material.ENCHANTED_BOOK) {
+                return new ItemStack(Material.BOOK, copy.getAmount());
+            }
+        }
+        if (meta instanceof ArmorMeta armor) {
+            armor.setTrim(null);
+        }
+        copy.setItemMeta(meta);
+        return copy;
+    }
+
+    private record Uncraft(List<ItemStack> ingredients, int resultAmount, int crafts) {
+    }
+
+    /**
+     * The recipe shimmer reverses: crafting recipes before smelting and stonecutting, and only one
+     * whose output fits in the stack. A recipe that makes 9 ingots from a block needs 9 ingots to
+     * give the block back, so no recipe pair turns one item into more.
+     */
+    private Uncraft uncraft(ItemStack item) {
+        List<Recipe> recipes = new ArrayList<>(Bukkit.getRecipesFor(item));
+        recipes.sort(java.util.Comparator.comparingInt(r -> isCrafting(r) ? 0 : 1));
+        for (Recipe recipe : recipes) {
+            int resultAmount = Math.max(1, recipe.getResult().getAmount());
+            if (resultAmount > item.getAmount()) {
+                continue;
+            }
+            List<ItemStack> ingredients = getIngredients(recipe);
+            if (ingredients == null) {
+                continue;
+            }
+            Map<String, ItemStack> grouped = new java.util.LinkedHashMap<>();
+            for (ItemStack ing : ingredients) {
+                grouped.merge(getIngredientKey(ing), ing.clone(),
+                        (a, b) -> a.asQuantity(a.getAmount() + b.getAmount()));
+            }
+            return new Uncraft(List.copyOf(grouped.values()), resultAmount, item.getAmount() / resultAmount);
+        }
+        return null;
+    }
+
+    private static boolean isCrafting(Recipe recipe) {
+        return recipe instanceof ShapedRecipe || recipe instanceof ShapelessRecipe
+                || recipe instanceof org.bukkit.inventory.SmithingTransformRecipe;
+    }
+
+    private List<ItemStack> getIngredients(Recipe recipe) {
         List<ItemStack> ingredients = new ArrayList<>();
 
         if (recipe instanceof ShapedRecipe shaped) {
@@ -266,38 +367,11 @@ public final class ShimmerService implements ShimmerApi {
                     ingredients.add(choiceItem);
                 }
             }
-        } else if (recipe instanceof org.bukkit.inventory.SmithingRecipe smithing) {
-            if (recipe instanceof org.bukkit.inventory.SmithingTransformRecipe transform) {
-                RecipeChoice template = transform.getTemplate();
-                RecipeChoice base = transform.getBase();
-                RecipeChoice addition = transform.getAddition();
-                if (template != null) {
-                    ItemStack choiceItem = getChoiceItem(template);
-                    if (choiceItem != null) ingredients.add(choiceItem);
-                }
-                if (base != null) {
-                    ItemStack choiceItem = getChoiceItem(base);
-                    if (choiceItem != null) ingredients.add(choiceItem);
-                }
-                if (addition != null) {
-                    ItemStack choiceItem = getChoiceItem(addition);
-                    if (choiceItem != null) ingredients.add(choiceItem);
-                }
-            } else if (recipe instanceof org.bukkit.inventory.SmithingTrimRecipe trim) {
-                RecipeChoice template = trim.getTemplate();
-                RecipeChoice base = trim.getBase();
-                RecipeChoice addition = trim.getAddition();
-                if (template != null) {
-                    ItemStack choiceItem = getChoiceItem(template);
-                    if (choiceItem != null) ingredients.add(choiceItem);
-                }
-                if (base != null) {
-                    ItemStack choiceItem = getChoiceItem(base);
-                    if (choiceItem != null) ingredients.add(choiceItem);
-                }
-                if (addition != null) {
-                    ItemStack choiceItem = getChoiceItem(addition);
-                    if (choiceItem != null) ingredients.add(choiceItem);
+        } else if (recipe instanceof org.bukkit.inventory.SmithingTransformRecipe transform) {
+            for (RecipeChoice choice : new RecipeChoice[] {transform.getTemplate(), transform.getBase(), transform.getAddition()}) {
+                ItemStack choiceItem = choice == null ? null : getChoiceItem(choice);
+                if (choiceItem != null) {
+                    ingredients.add(choiceItem);
                 }
             }
         }

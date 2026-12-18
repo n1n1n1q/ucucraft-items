@@ -35,12 +35,23 @@ No known bugs.
 - [ ] Enderstone ores placed by the Blight show their custom texture; Fortune uses the native drops; Silk Touch gives the placeable sample
 - [ ] `/items pack` rebuilds the pack after a texture edit
 
+### Fish sprites
+
+**Kind:** Needs testing · **Environment:** real client with the Items pack, on a server that had run an older version (seeded fish placeholders in `plugins/UcucraftItems/textures/item/fish/`)
+
+- [ ] All 32 fish show their drawn sprite in the inventory, in hand, in item frames and on the ground
+- [ ] The old seeded fish placeholders are moved to `textures/old-placeholders/` on startup, and a fish PNG edited by hand stays and wins
+- [ ] Rods, bait, the message bottle and the sea chart are still seeded as placeholders
+
 ### Shimmer · #5
 
 **Kind:** Needs testing · **Environment:** live server, survival
 
 - [ ] A Shimmer Bucket pours one shimmer block that stays put and leaves an empty bucket
 - [ ] Walking or falling in gives Levitation and lifts the player out
-- [ ] An item thrown in comes apart into its ingredients
+- [ ] An item thrown in comes apart into its ingredients, fewer the more worn it is
+- [ ] One iron ingot gives 9 nuggets, never an iron block; 9 ingots never give more than they cost
+- [ ] Ingredients shimmer drops float and don't come apart again
+- [ ] An enchanted trident floats back washed of its enchantments; a curse stays; an enchanted book becomes a book
 - [ ] An empty bucket scoops the shimmer back into a Shimmer Bucket
 - [ ] Shimmer blocks are still there after a restart

@@ -10,8 +10,19 @@ Custom ores, rose-gold equipment, profession tools, and resource-pack generation
   toughness).
 - **Lockpick** — a simple custom item with its own texture and recipe.
 - **Shimmer** — a Shimmer Bucket (shimmer and a bucket) pours a still pool block that does not
-  spread. Anyone who falls or walks into it gets Levitation and is lifted out; items thrown in come
-  apart into their ingredients. A bucket scoops it back up. It looks like water (`shimmer.material`).
+  spread. Anyone who falls or walks into it gets Levitation and is lifted out. A bucket scoops it
+  back up. It looks like water (`shimmer.material`). Items thrown in:
+  - **come apart into their ingredients**, scaled by remaining durability. Crafting recipes win over
+    smelting and stonecutting, and a recipe counts only when the stack holds its whole output: one
+    iron ingot gives 9 nuggets, never the iron block that 9 ingots come from. A stack that doesn't
+    divide evenly gives the extra back whole;
+  - **without a recipe** (a trident, an enchanted book) are washed of their enchantments and trim and
+    float back up. Curses stay. A washed enchanted book becomes a book;
+  - lose their enchantments, trims and Skills runes either way. With UcucraftSkills, some of the
+    templates spent on them come back ([reclaim rules](../ucucraft-skills/docs/runesmith.md#shimmer-reclaims-templates));
+  - that shimmer has dropped float instead of coming apart again.
+
+  Shimmer fires `ShimmerDissolveEvent` before it drops anything, so other plugins can change the drops.
 - **Season and weather items** — 22 items drawn with the mob art kit and dropped by
   mobs (UCUCraft Mobs) and weather events (UCUCraft Weather), which also give them
   their effects:
@@ -137,13 +148,18 @@ ucucraft-mobs:
   shimmer bucket is the vanilla bucket with shimmer inside; the Enderstone ores are vanilla end stone
   with each vanilla ore's veins on it. Lockpick and shimmer are 16×16 pixel sprites drawn in the same
   manner. All of these follow a player's own resource packs;
+- the 32 fish, one 16×16 sprite per species (`art/fish.py`), head to the right like vanilla's
+  tropical fish: the perch's bars and spiny dorsal, the catfish's barbels, the swordfish's bill, the
+  angler's glowing lure and so on;
 - 3D models for the season, weather, farm and mob drop items.
 
 To use your own art for the other items, put a PNG in `plugins/UcucraftItems/textures/` at the path the
 pack uses under `assets/ucucraft/textures/` (`item/lockpick.png` ...) and run `/items pack`. A file there
-replaces the bundled one. The fishing items, which have no art yet, are seeded there as simple drawings.
-The plain placeholders earlier versions seeded for the rose gold set, hammer, lockpick and ores are
-recognised by their hash and moved to `textures/old-placeholders/`.
+replaces the bundled one. The rods, bait, bottle and chart, which have no art yet, are seeded there as
+simple drawings. The plain placeholders earlier versions seeded for the rose gold set, hammer, lockpick
+and ores are recognised by their hash, and those seeded for the fish by being exactly the drawing the
+placeholder makes; both are moved to `textures/old-placeholders/` so the bundled art shows. A fish
+texture you painted over stays and wins.
 
 The plugin delivers the pack itself. At startup it builds the zip and serves it from a
 built-in web server on TCP port 8101 (`resource-pack.host`). Each joining player is
@@ -173,7 +189,7 @@ New item keys:
 | Key | Meaning |
 |---|---|
 | `max-damage` | Durability of a tool on a damageable base, such as a rod. |
-| `placeholder` | `{ shape: fish\|rod\|bait\|bottle\|chart, colors: [body, accent] }`. The pack writes a model for the item and seeds `textures/item/<model path>.png` with a drawn icon until you replace it. |
+| `placeholder` | `{ shape: fish\|rod\|bait\|bottle\|chart, colors: [body, accent] }`. The pack writes a model for the item and, unless the jar bundles art at `textures/item/<model path>.png`, seeds that file with a drawn icon until you replace it. |
 | `fuel-ticks` | Burn time in a furnace (1600 = 8 items, like coal). A custom item without it never burns. The base must be a vanilla fuel. |
 | `vanilla-uses` | `true` lets furnaces, campfires and villagers treat the item as its base material. The fish use it so they cook as cod and salmon. |
 
@@ -188,6 +204,7 @@ Other plugins load these from Bukkit's services manager:
 - `CustomItems`: build a stack by ID, read the ID of a stack, list IDs. Fishing builds every fish, rod and bait through it.
 - `ItemsApi`: create a stack by ID and amount, read an ID, list IDs. Farming uses it.
 - `ShimmerApi`, `EnderstoneOres` and `BlacksmithAccess` as described in their sections.
+- `ShimmerDissolveEvent`: fired when shimmer takes an item apart. It carries the original stack, the mutable drop list, the remainder that floats back whole, the item's remaining durability and the thrower.
 
 ## Blacksmith hammer
 

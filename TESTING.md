@@ -35,7 +35,7 @@ No known bugs.
 - [ ] Enderstone ores placed by the Blight show their custom texture; Fortune uses the native drops; Silk Touch gives the placeable sample
 - [ ] `/items pack` rebuilds the pack after a texture edit
 
-### Fish sprites
+### Fish sprites · #6
 
 **Kind:** Needs testing · **Environment:** real client with the Items pack, on a server that had run an older version (seeded fish placeholders in `plugins/UcucraftItems/textures/item/fish/`)
 

@@ -1,0 +1,78 @@
+# Treasure on the hook. config.yml decides how often treasure bites (catch.treasure); this file
+# decides what it is. Coffers from message bottles roll here too, without bottles.
+
+# Relative weight of each category.
+categories:
+  supply: 40      # a scarce local good, below
+  template: 22    # a rune template for the Runesmith
+  bottle: 16      # a message in a bottle that leads to a sunken coffer
+  scroll: 4       # a profession scroll
+  vanilla: 18     # sea curios, below
+
+# Rune templates. "trim" is a vanilla trim pattern; "pattern" is glinting paper tagged
+# ucucraftskills:trim_pattern that Skills maps under enchanting.table-patterns. Fishing owns the
+# water enchantments and is the only source of Angler (Lure) and Mariner (Luck of the Sea).
+# Where every enchantment comes from: ucucraft-skills/docs/enchantment-sources.md.
+templates:
+  - { pattern: angler, weight: 4 }                                      # Lure
+  - { pattern: mariner, weight: 3, habitats: [sea, coast, reef] }       # Luck of the Sea
+  - { trim: tide, weight: 2, habitats: [sea, reef] }                    # Impaling
+  - { pattern: gill, weight: 3, habitats: [coast, reef, cave] }         # Respiration
+  - { pattern: diver, weight: 2, habitats: [reef, cave] }               # Aqua Affinity
+  - { pattern: current, weight: 3, habitats: [river, sea, coast] }      # Depth Strider
+  - { pattern: tether, weight: 2, habitats: [coast, lake] }             # Loyalty
+  - { pattern: undertow, weight: 1, habitats: [sea] }                   # Riptide
+  - { pattern: tempest, weight: 1, habitats: [sea] }                    # Channeling
+  - { pattern: anchor, weight: 2, habitats: [lake, river, swamp] }      # Unbreaking
+
+# Profession scrolls: paper tagged ucucraftskills:scroll_class. A region list replaces the default.
+scrolls:
+  default: [warrior, hunter, thief, blacksmith, runesmith]
+  regions:
+    wreckers: [thief]
+    shiverfjord: [hunter]
+    lanternport: [runesmith, thief]
+    coralmere: [runesmith]
+    floes: [hunter]
+    skerry: [thief, warrior]
+
+# Scarce goods that wash up, "min-max" per catch. Regions shared with the Mobs regional finds
+# use the same good. Open sea and unlisted regions use the default.
+supplies:
+  default: { PRISMARINE_SHARD: 1-3 }
+  regions:
+    heartland: { LAPIS_LAZULI: 1-3 }
+    westwood: { GOLD_NUGGET: 2-5 }
+    silverbirch: { LAPIS_LAZULI: 1-3 }
+    stormcrown: { AMETHYST_SHARD: 1-3 }
+    blackmere: { LAPIS_LAZULI: 1-3 }
+    glacier: { RAW_COPPER: 1-3 }
+    snowpine: { LAPIS_LAZULI: 1-3 }
+    shiverfjord: { LAPIS_LAZULI: 1-3 }
+    dunesea: { RAW_IRON: 1-2 }
+    aurum: { RAW_IRON: 1-2 }
+    verdhollow: { AMETHYST_SHARD: 1-3 }
+    wreckers: { LAPIS_LAZULI: 1-3 }
+    palehollow: { GOLD_NUGGET: 2-5 }
+    geodehaven: { RAW_IRON: 1-2 }
+    coralmere: { RAW_COPPER: 1-3 }
+    floes: { RAW_COPPER: 1-3 }
+    lanternport: { RAW_IRON: 1-2 }
+    skerry: { RAW_IRON: 1-2 }
+    mirewood: { LAPIS_LAZULI: 1-3 }
+    rustreach: { RAW_GOLD: 1-2 }
+    verdigris: { RAW_IRON: 1-2 }
+    marblehold: { RAW_IRON: 1-2 }
+    beryl: { RAW_COPPER: 1-3 }
+    pyre: { RAW_COPPER: 1-3 }
+    sunscar: { RAW_COPPER: 1-3 }
+
+# Sea curios, by weight.
+vanilla:
+  NAUTILUS_SHELL: 6
+  PRISMARINE_CRYSTALS: 5
+  NAME_TAG: 3
+  SADDLE: 2
+  GOLD_INGOT: 2
+  EMERALD: 2
+  HEART_OF_THE_SEA: 0.4

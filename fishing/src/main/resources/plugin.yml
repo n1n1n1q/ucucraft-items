@@ -1,0 +1,40 @@
+name: UcucraftFishing
+main: net.ucucraft.fishing.FishingPlugin
+version: '${version}'
+api-version: '26.4'
+author: Ucucraft
+description: Regional fish, a tension-bar catch, fish stocks, rods and bait, treasure and the field journal.
+depend: [UcucraftItems]
+softdepend: [Countries, UcucraftNaturalResources, UcucraftWeather]
+
+commands:
+  fish:
+    description: Field journal, local water reading, records and fishing admin tools.
+    usage: /fish <help|journal|here|records|give|stock|test|reload>
+    permission: ucucraft.fishing.use
+
+permissions:
+  ucucraft.fishing.use:
+    description: Use /fish (journal, here, records, help).
+    default: true
+  ucucraft.fishing.admin:
+    description: Every /fish admin command.
+    default: op
+    children:
+      ucucraft.fishing.use: true
+      ucucraft.fishing.admin.give: true
+      ucucraft.fishing.admin.stock: true
+      ucucraft.fishing.admin.test: true
+      ucucraft.fishing.admin.reload: true
+  ucucraft.fishing.admin.give:
+    description: /fish give, a fish of any kind and weight.
+    default: op
+  ucucraft.fishing.admin.stock:
+    description: /fish stock, read or set the fish stock where you stand.
+    default: op
+  ucucraft.fishing.admin.test:
+    description: /fish test, start a tension-bar fight with any kind.
+    default: op
+  ucucraft.fishing.admin.reload:
+    description: /fish reload.
+    default: op

@@ -1,0 +1,475 @@
+# Fish kinds. Each key is a kind id used by bait, records and the journal.
+#
+#   item        Items ID of the caught stack (Items owns its name and model)
+#   material    instead of item: a plain vanilla fish (cod, salmon) that stacks
+#   rarity      common, uncommon, rare, epic, legendary
+#   weight      base weight in the catch table
+#   size        weight range in kg, e.g. "0.2-1.5". Omit for a kind that stacks (bait fish).
+#   behaviour   on the tension bar: steady, darter, sinker, floater, thrasher
+#   difficulty  1-10: how fast and jumpy it is on the bar
+#   strength    1-6: compared with the rod's line (gear.yml). One point over is a hard fight,
+#               more than minigame.snap-margin over snaps the line at once.
+#   minigame    true/false. Omit to follow minigame.default in config.yml.
+#   tags        free labels bait can target: freshwater, saltwater, predator, bottom, deep, reef, cold, baitfish
+#
+# Where and when it bites. Empty or missing lists match everything.
+#   habitats    sea (open sea, by boat), coast, reef, river, lake, swamp, cave
+#   regions     map region keys from Natural Resources. Region-bound kinds never bite without it.
+#   belts       polar, subarctic, boreal, cool_temperate, temperate, warm_temperate, subtropical, tropical
+#   seasons     spring, summer, autumn, winter (ignored without Weather)
+#   times       dawn, day, dusk, night
+#   conditions  every one must hold: clear, cloudy, rain, snow, storm, blizzard, fog, windy, heat, cold
+#   events      any one must run at the hook: solar_eclipse, blood_moon, aurora, volcanic_eruption, …
+#   min-depth   blocks of water under the bobber
+#   boosts      weight multiplier when the key matches the habitat, region, belt, season, time, a condition or an event
+#
+#   stock-cost  catches taken from the local stock (default 1)
+#   cook        result, kg-per-portion and max: a furnace, smoker or campfire gives
+#               ceil(weight / kg-per-portion) of the result, 1 to max
+#
+# Weights are tuned so a fresh coast gives mostly cod, sprats and herring; the rest needs the
+# right water, season, rod and bait.
+
+cod:
+  material: COD
+  rarity: common
+  weight: 60
+  minigame: false
+  tags: [saltwater]
+  habitats: [sea, coast]
+  belts: [polar, subarctic, boreal, cool_temperate, temperate, warm_temperate]
+  boosts: { winter: 1.3 }
+salmon:
+  material: SALMON
+  rarity: common
+  weight: 40
+  minigame: false
+  tags: [freshwater, saltwater]
+  habitats: [river, coast, lake]
+  belts: [subarctic, boreal, cool_temperate, temperate]
+  boosts: { autumn: 1.8, river: 1.5 }
+tropical_fish:
+  material: TROPICAL_FISH
+  rarity: common
+  weight: 35
+  minigame: false
+  tags: [saltwater, reef]
+  habitats: [reef, coast]
+  belts: [warm_temperate, subtropical, tropical]
+pufferfish:
+  material: PUFFERFISH
+  rarity: uncommon
+  weight: 8
+  minigame: false
+  tags: [saltwater, reef]
+  habitats: [reef, coast]
+  belts: [warm_temperate, subtropical, tropical]
+
+sprat:
+  item: fish_sprat
+  rarity: common
+  weight: 45
+  minigame: false
+  tags: [saltwater, baitfish]
+  habitats: [sea, coast, reef]
+minnow:
+  item: fish_minnow
+  rarity: common
+  weight: 45
+  minigame: false
+  tags: [freshwater, baitfish]
+  habitats: [river, lake, swamp]
+perch:
+  item: fish_perch
+  rarity: common
+  weight: 30
+  size: "0.2-1.5"
+  behaviour: steady
+  difficulty: 2
+  strength: 1
+  tags: [freshwater]
+  habitats: [river, lake]
+  belts: [boreal, cool_temperate, temperate, warm_temperate]
+  boosts: { day: 1.3 }
+  cook: { result: COOKED_COD, kg-per-portion: 1, max: 2 }
+herring:
+  item: fish_herring
+  rarity: common
+  weight: 30
+  size: "0.1-0.6"
+  behaviour: darter
+  difficulty: 2
+  strength: 1
+  tags: [saltwater, cold, baitfish]
+  habitats: [sea, coast]
+  belts: [polar, subarctic, boreal, cool_temperate]
+  boosts: { winter: 2.0, shiverfjord: 1.5, floes: 1.5 }
+  cook: { result: COOKED_COD, kg-per-portion: 0.5, max: 1 }
+mackerel:
+  item: fish_mackerel
+  rarity: common
+  weight: 28
+  size: "0.3-1.8"
+  behaviour: darter
+  difficulty: 3
+  strength: 1
+  tags: [saltwater]
+  habitats: [sea, coast]
+  belts: [cool_temperate, temperate, warm_temperate, subtropical]
+  boosts: { summer: 2.0, lanternport: 1.5 }
+  cook: { result: COOKED_COD, kg-per-portion: 1, max: 2 }
+
+flounder:
+  item: fish_flounder
+  rarity: uncommon
+  weight: 14
+  size: "0.3-4"
+  behaviour: sinker
+  difficulty: 3
+  strength: 2
+  tags: [saltwater, bottom]
+  habitats: [coast]
+  belts: [subarctic, boreal, cool_temperate, temperate, warm_temperate]
+  boosts: { fog: 1.5 }
+  cook: { result: COOKED_COD, kg-per-portion: 1, max: 3 }
+brook_trout:
+  item: fish_brook_trout
+  rarity: uncommon
+  weight: 14
+  size: "0.3-3"
+  behaviour: darter
+  difficulty: 4
+  strength: 2
+  tags: [freshwater, cold]
+  habitats: [river, lake]
+  belts: [subarctic, boreal, cool_temperate]
+  boosts: { spring: 1.6, autumn: 1.6, dawn: 1.5, dusk: 1.5, snowpine: 1.5, silverbirch: 1.5 }
+  cook: { result: COOKED_SALMON, kg-per-portion: 1, max: 3 }
+catfish:
+  item: fish_catfish
+  rarity: uncommon
+  weight: 12
+  size: "1-25"
+  behaviour: sinker
+  difficulty: 4
+  strength: 3
+  tags: [freshwater, bottom, predator]
+  habitats: [swamp, lake, river]
+  belts: [temperate, warm_temperate, subtropical, tropical]
+  boosts: { night: 2.0, rain: 1.5, blackmere: 2.0, mirewood: 2.0 }
+  cook: { result: COOKED_COD, kg-per-portion: 3, max: 5 }
+pike:
+  item: fish_pike
+  rarity: uncommon
+  weight: 10
+  size: "1-15"
+  behaviour: thrasher
+  difficulty: 5
+  strength: 3
+  tags: [freshwater, predator, cold]
+  habitats: [lake, river]
+  belts: [subarctic, boreal, cool_temperate]
+  boosts: { snowpine: 1.5, silverbirch: 1.5, autumn: 1.4 }
+  cook: { result: COOKED_SALMON, kg-per-portion: 2.5, max: 4 }
+sea_bass:
+  item: fish_sea_bass
+  rarity: uncommon
+  weight: 12
+  size: "0.5-6"
+  behaviour: steady
+  difficulty: 4
+  strength: 2
+  tags: [saltwater, predator]
+  habitats: [coast]
+  belts: [temperate, warm_temperate, subtropical]
+  boosts: { dawn: 1.6, dusk: 1.6, windy: 1.3 }
+  cook: { result: COOKED_COD, kg-per-portion: 1.5, max: 4 }
+red_snapper:
+  item: fish_red_snapper
+  rarity: uncommon
+  weight: 12
+  size: "1-10"
+  behaviour: steady
+  difficulty: 4
+  strength: 3
+  tags: [saltwater, reef]
+  habitats: [reef, coast]
+  belts: [subtropical, tropical]
+  boosts: { coralmere: 1.8, skerry: 1.5 }
+  cook: { result: COOKED_COD, kg-per-portion: 2, max: 4 }
+eel:
+  item: fish_eel
+  rarity: uncommon
+  weight: 10
+  size: "0.3-4"
+  behaviour: darter
+  difficulty: 6
+  strength: 2
+  tags: [freshwater, saltwater, bottom]
+  habitats: [river, swamp, coast]
+  times: [dusk, night, dawn]
+  boosts: { rain: 1.5, blackmere: 1.8, mirewood: 1.8 }
+  cook: { result: COOKED_COD, kg-per-portion: 1, max: 3 }
+blind_cavefish:
+  item: fish_blind_cavefish
+  rarity: uncommon
+  weight: 20
+  size: "0.1-0.8"
+  behaviour: steady
+  difficulty: 3
+  strength: 1
+  tags: [freshwater]
+  habitats: [cave]
+  boosts: { whisperdeep: 2.0, deepeye: 2.0 }
+  cook: { result: COOKED_COD, kg-per-portion: 0.5, max: 1 }
+oasis_tilapia:
+  item: fish_oasis_tilapia
+  rarity: uncommon
+  weight: 25
+  size: "0.3-3"
+  behaviour: steady
+  difficulty: 3
+  strength: 2
+  tags: [freshwater]
+  habitats: [lake, river]
+  regions: [dunesea, sunscar]
+  boosts: { heat: 1.5 }
+  cook: { result: COOKED_COD, kg-per-portion: 1, max: 3 }
+coral_parrotfish:
+  item: fish_coral_parrotfish
+  rarity: uncommon
+  weight: 14
+  size: "1-6"
+  behaviour: darter
+  difficulty: 4
+  strength: 2
+  tags: [saltwater, reef]
+  habitats: [reef]
+  boosts: { coralmere: 2.0, day: 1.4 }
+  cook: { result: COOKED_COD, kg-per-portion: 1.5, max: 3 }
+lanternfish:
+  item: fish_lanternfish
+  rarity: uncommon
+  weight: 14
+  minigame: false
+  tags: [saltwater, deep, baitfish]
+  habitats: [sea, coast, cave]
+  min-depth: 10
+  times: [dusk, night]
+  boosts: { lanternport: 3.0, fog: 1.5 }
+
+arctic_char:
+  item: fish_arctic_char
+  rarity: rare
+  weight: 8
+  size: "0.5-8"
+  behaviour: darter
+  difficulty: 5
+  strength: 3
+  tags: [freshwater, saltwater, cold]
+  habitats: [lake, river, coast]
+  belts: [polar, subarctic]
+  boosts: { winter: 1.6, glacier: 1.8, floes: 1.8, shiverfjord: 1.5 }
+  cook: { result: COOKED_SALMON, kg-per-portion: 2, max: 4 }
+sturgeon:
+  item: fish_sturgeon
+  rarity: rare
+  weight: 5
+  size: "5-60"
+  behaviour: sinker
+  difficulty: 6
+  strength: 4
+  tags: [freshwater, bottom]
+  habitats: [river, lake]
+  belts: [boreal, cool_temperate, temperate]
+  min-depth: 4
+  boosts: { spring: 2.0, heartland: 1.6, rustreach: 1.6 }
+  cook: { result: COOKED_SALMON, kg-per-portion: 6, max: 8 }
+halibut:
+  item: fish_halibut
+  rarity: rare
+  weight: 6
+  size: "2-80"
+  behaviour: sinker
+  difficulty: 6
+  strength: 4
+  tags: [saltwater, bottom, deep, cold]
+  habitats: [sea, coast]
+  belts: [polar, subarctic, boreal, cool_temperate]
+  min-depth: 14
+  cook: { result: COOKED_COD, kg-per-portion: 8, max: 8 }
+bluefin_tuna:
+  item: fish_bluefin_tuna
+  rarity: rare
+  weight: 7
+  size: "20-250"
+  behaviour: darter
+  difficulty: 8
+  strength: 5
+  tags: [saltwater, predator]
+  habitats: [sea]
+  belts: [temperate, warm_temperate, subtropical, tropical]
+  boosts: { summer: 2.0 }
+  stock-cost: 3
+  cook: { result: COOKED_SALMON, kg-per-portion: 20, max: 12 }
+ember_carp:
+  item: fish_ember_carp
+  rarity: rare
+  weight: 10
+  size: "1-12"
+  behaviour: thrasher
+  difficulty: 6
+  strength: 3
+  tags: [freshwater]
+  habitats: [lake, river, cave]
+  regions: [pyre, sunscar]
+  boosts: { volcanic_eruption: 4.0, heat: 1.5 }
+  cook: { result: COOKED_SALMON, kg-per-portion: 2, max: 4 }
+golden_carp:
+  item: fish_golden_carp
+  rarity: rare
+  weight: 10
+  size: "1-10"
+  behaviour: steady
+  difficulty: 5
+  strength: 3
+  tags: [freshwater]
+  habitats: [lake, river]
+  regions: [aurum]
+  boosts: { clear: 1.4, day: 1.3 }
+  cook: { result: COOKED_SALMON, kg-per-portion: 2, max: 4 }
+geode_loach:
+  item: fish_geode_loach
+  rarity: rare
+  weight: 12
+  size: "0.1-0.5"
+  behaviour: darter
+  difficulty: 6
+  strength: 1
+  tags: [freshwater, bottom]
+  habitats: [cave]
+  regions: [geodehaven]
+  cook: { result: COOKED_COD, kg-per-portion: 0.5, max: 1 }
+blood_piranha:
+  item: fish_blood_piranha
+  rarity: rare
+  weight: 30
+  size: "0.5-3"
+  behaviour: thrasher
+  difficulty: 7
+  strength: 2
+  tags: [freshwater, predator]
+  habitats: [river, lake, swamp]
+  events: [blood_moon]
+  cook: { result: COOKED_COD, kg-per-portion: 1, max: 2 }
+
+swordfish:
+  item: fish_swordfish
+  rarity: epic
+  weight: 4
+  size: "30-300"
+  behaviour: thrasher
+  difficulty: 8
+  strength: 5
+  tags: [saltwater, predator]
+  habitats: [sea]
+  belts: [warm_temperate, subtropical, tropical]
+  times: [day, dusk]
+  stock-cost: 3
+  cook: { result: COOKED_SALMON, kg-per-portion: 25, max: 12 }
+storm_marlin:
+  item: fish_storm_marlin
+  rarity: epic
+  weight: 12
+  size: "50-400"
+  behaviour: thrasher
+  difficulty: 9
+  strength: 6
+  tags: [saltwater, predator]
+  habitats: [sea]
+  conditions: [storm]
+  stock-cost: 4
+  cook: { result: COOKED_SALMON, kg-per-portion: 30, max: 14 }
+aurora_char:
+  item: fish_aurora_char
+  rarity: epic
+  weight: 25
+  size: "2-12"
+  behaviour: floater
+  difficulty: 7
+  strength: 3
+  tags: [freshwater, saltwater, cold]
+  habitats: [lake, river, coast, sea]
+  belts: [polar, subarctic, boreal]
+  times: [night]
+  events: [aurora]
+  cook: { result: COOKED_SALMON, kg-per-portion: 3, max: 4 }
+eclipse_eel:
+  item: fish_eclipse_eel
+  rarity: epic
+  weight: 25
+  size: "1-6"
+  behaviour: darter
+  difficulty: 8
+  strength: 3
+  tags: [freshwater, saltwater, bottom]
+  events: [solar_eclipse]
+  cook: { result: COOKED_COD, kg-per-portion: 1.5, max: 4 }
+
+wreck_grouper:
+  item: fish_wreck_grouper
+  rarity: legendary
+  weight: 3
+  size: "80-350"
+  behaviour: sinker
+  difficulty: 9
+  strength: 6
+  tags: [saltwater, bottom, deep, predator]
+  habitats: [coast, sea]
+  regions: [wreckers]
+  min-depth: 12
+  boosts: { fog: 1.5, storm: 1.5 }
+  stock-cost: 6
+  cook: { result: COOKED_COD, kg-per-portion: 25, max: 16 }
+fjord_kingfish:
+  item: fish_fjord_kingfish
+  rarity: legendary
+  weight: 3
+  size: "40-120"
+  behaviour: darter
+  difficulty: 9
+  strength: 6
+  tags: [saltwater, cold, predator]
+  habitats: [coast, sea]
+  regions: [shiverfjord, floes]
+  seasons: [winter, autumn]
+  stock-cost: 5
+  cook: { result: COOKED_SALMON, kg-per-portion: 10, max: 12 }
+coral_queen:
+  item: fish_coral_queen
+  rarity: legendary
+  weight: 3
+  size: "10-60"
+  behaviour: floater
+  difficulty: 9
+  strength: 5
+  tags: [saltwater, reef]
+  habitats: [reef]
+  regions: [coralmere]
+  times: [dawn, day]
+  stock-cost: 5
+  cook: { result: COOKED_COD, kg-per-portion: 6, max: 10 }
+abyss_angler:
+  item: fish_abyss_angler
+  rarity: legendary
+  weight: 3
+  size: "20-150"
+  behaviour: thrasher
+  difficulty: 10
+  strength: 6
+  tags: [saltwater, deep, predator]
+  habitats: [sea]
+  min-depth: 24
+  times: [night]
+  stock-cost: 5
+  cook: { result: COOKED_COD, kg-per-portion: 12, max: 12 }

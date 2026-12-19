@@ -1,0 +1,57 @@
+# Rods, keyed by Items ID. "vanilla" is the plain fishing rod. Items owns the rods' names,
+# models, durability and recipes.
+#
+#   era         country era id (Countries eras.yml) needed to cast it. Omit for none.
+#   line        strongest fish it holds (fish.yml strength). Weaker line makes the fight harder
+#               and snaps outright beyond minigame.snap-margin.
+#   zone        width of the hook zone on the tension bar, 0-1
+#   reel        how fast holding the reel lifts the zone
+#   lure        bite wait multiplier, below 1 is faster (stacks with the Lure enchantment)
+#   luck        added to luck for treasure and rarer fish (stacks with Luck of the Sea)
+#   size-bonus  pushes sizes toward the top of each fish's range
+rods:
+  vanilla:     { line: 2, zone: 0.24, reel: 1.00, lure: 1.00, luck: 0.0, size-bonus: 0.00 }
+  copper_rod:  { era: copper-age,  line: 3, zone: 0.26, reel: 1.05, lure: 0.92, luck: 0.0, size-bonus: 0.05 }
+  iron_rod:    { era: iron-age,    line: 4, zone: 0.28, reel: 1.10, lure: 0.85, luck: 0.5, size-bonus: 0.10 }
+  gilded_rod:  { era: gold-age,    line: 4, zone: 0.30, reel: 1.10, lure: 0.80, luck: 2.0, size-bonus: 0.10 }
+  deepsea_rod: { era: diamond-age, line: 6, zone: 0.32, reel: 1.20, lure: 0.75, luck: 1.0, size-bonus: 0.30 }
+
+# Bait goes in the other hand. One is used per fish that bites (treasure and junk use none).
+#
+#   item / fish / material   an Items ID, a fish kind from fish.yml, or a vanilla material
+#   lure        bite wait multiplier
+#   luck        added to luck
+#   stock-cost  multiplier on what each catch takes from the local stock
+#   attracts    weight multiplier per fish tag or kind id
+bait:
+  worms:
+    item: worms
+    lure: 0.85
+    attracts: { freshwater: 1.6, bottom: 1.3 }
+  chum:
+    item: chum
+    lure: 0.6
+    stock-cost: 1.5
+    attracts: { saltwater: 1.3, predator: 1.2 }
+  glow_lure:
+    item: glow_lure
+    lure: 0.9
+    luck: 0.5
+    attracts: { deep: 2.0, lanternfish: 1.5 }
+  sprat:
+    fish: sprat
+    attracts: { predator: 2.0, saltwater: 1.2 }
+  minnow:
+    fish: minnow
+    attracts: { predator: 2.0, freshwater: 1.2 }
+  herring:
+    fish: herring
+    attracts: { predator: 1.8, cold: 1.4 }
+  lanternfish:
+    fish: lanternfish
+    luck: 0.5
+    attracts: { deep: 2.5, abyss_angler: 2.0 }
+  rotten_flesh:
+    material: ROTTEN_FLESH
+    lure: 0.9
+    attracts: { predator: 1.3, bottom: 1.2 }

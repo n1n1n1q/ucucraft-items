@@ -79,7 +79,8 @@ public final class ItemFactory implements net.ucucraft.items.api.ItemsApi {
                     s.getStringList("placeholder.colors"),
                     s.contains("fuel-ticks") ? s.getInt("fuel-ticks") : null,
                     s.getBoolean("vanilla-uses", false),
-                    s.getString("use-pose")
+                    s.getString("use-pose"),
+                    s.getBoolean("firework-boost", true)
             ));
         }
     }

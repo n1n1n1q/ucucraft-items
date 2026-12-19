@@ -18,9 +18,11 @@ pack-done: "<green>Resource pack written to <white><path></white>"
 pack-published: "<green>Players now download the new pack. Re-sent to <white><count></white> online."
 pack-failed: "<red>Failed to generate resource pack: <white><error></white>"
 shimmer-audit-done: "<green>Wrote what shimmer gives for every item to <white><path></white>."
+glider-no-boost: "<gray>Fireworks can't lift a hang glider."
 
 # Names and lore of the season and weather items (MiniMessage). Lore lines are not italic.
 item-names:
+  hang_glider: "<#c9b58a>Hang Glider"
   christmas_hat: "<#e05a4e>Christmas Hat"
   straw_hat: "<#e6c46a>Straw Hat"
   fur_hood: "<#b39066>Fur Hood"
@@ -115,6 +117,7 @@ item-names:
   iced_tea: "<#f0a868>Iced Tea"
   coffee: "<#f0a868>Coffee"
 item-lore:
+  hang_glider: ["<gray>Worn like an elytra: glide down", "<gray>from any height. Fireworks", "<gray>won't lift it."]
   christmas_hat: ["<gray>A little warmth in the cold.", "<dark_gray>Winter keepsake"]
   straw_hat: ["<gray>Shade from the sun: cooler outdoors", "<gray>on hot days."]
   fur_hood: ["<gray>Keeps your head warm in the cold."]

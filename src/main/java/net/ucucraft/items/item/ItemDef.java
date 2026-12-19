@@ -13,6 +13,7 @@ import org.bukkit.inventory.EquipmentSlot;
  * {@code fuelTicks} is the burn time in a furnace, or null when the item must not burn at all.
  * {@code vanillaUses} lets furnaces, campfires and villagers treat it as its base material (fish cook as cod).
  * usePose: the arm pose held while right-click is held (spyglass raises the hand to the head), or null.
+ * fireworkBoost: false on a glider worn in place of an elytra that rockets must not push (GliderListener).
  */
 public record ItemDef(
         String id,
@@ -29,7 +30,8 @@ public record ItemDef(
         List<String> placeholderColors,
         Integer fuelTicks,
         boolean vanillaUses,
-        String usePose
+        String usePose,
+        boolean fireworkBoost
 ) {
     /**
      * Eaten or drunk. seconds is the time to consume; remainder is what is left in hand (a bowl, a bottle);

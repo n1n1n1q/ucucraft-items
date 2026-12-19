@@ -11,6 +11,9 @@ This repository also holds [UCUCraft Fishing](fishing/README.md) in `fishing/`: 
   rose gold armor set that sits between iron and diamond (higher armor, with
   toughness).
 - **Lockpick** — a simple custom item with its own texture and recipe.
+- **Hang Glider** — worn in the chest slot like an elytra and flies on the same physics, but firework
+  rockets do not push it (`firework-boost: false`; the rocket stays in hand): it only glides down from
+  wherever you jump. Crafted from sticks, leather and a phantom membrane; repaired with phantom membrane.
 - **Shimmer** — a Shimmer Bucket (shimmer and a bucket) pours a still pool block that does not
   spread. Anyone who falls or walks into it gets Levitation and is lifted out. A bucket scoops it
   back up. Underneath it is water (`shimmer.material`), so items float and players swim. Item displays
@@ -127,7 +130,7 @@ The jar lands in `build/libs/ucucraft-items-0.9.0.jar`. Drop it in `plugins/`.
 | `/items shimmer-audit` | Write what shimmer turns every item into to `plugins/UcucraftItems/shimmer-audit.txt`. |
 | `/items reload` | Reload config, language, recipes and armor tiers. |
 
-Custom item ids: `rose_gold_alloy`, `rose_gold_ingot`, `lockpick`,
+Custom item ids: `rose_gold_alloy`, `rose_gold_ingot`, `lockpick`, `hang_glider`,
 `rose_gold_helmet`, `rose_gold_chestplate`, `rose_gold_leggings`,
 `rose_gold_boots`, plus the fishing items below.
 
@@ -160,7 +163,8 @@ ucucraft-mobs:
   the blacksmith hammer is the iron pickaxe's handle under an iron head in the pickaxe's colours; the
   shimmer bucket is the vanilla bucket with shimmer inside; the Enderstone ores are vanilla end stone
   with each vanilla ore's veins on it. Lockpick and shimmer are 16×16 pixel sprites drawn in the same
-  manner. All of these follow a player's own resource packs;
+  manner. All of these follow a player's own resource packs. The hang glider is the vanilla elytra, icon and wings,
+  tinted canvas (`GLIDER_TINT` in PackGenerator);
 - the 32 fish, one 16×16 sprite per species (`art/fish.py`), head to the right like vanilla's
   tropical fish: the perch's bars and spiny dorsal, the catfish's barbels, the swordfish's bill, the
   angler's glowing lure and so on;

@@ -60,3 +60,14 @@ No known bugs.
 - [ ] A pool shows the animated shimmer sheet on its top and open sides, at the water's height, with no flicker and no seams between blocks; a single block and a 2×2×2 pool both look right
 - [ ] Placing or breaking a block beside a pool closes or opens that face; scooping shimmer removes its sheet
 - [ ] After a restart and after flying away and back, each pool has its sheet exactly once
+
+### Hang glider
+
+**Kind:** Needs testing · **Environment:** real client with the Items pack, survival
+
+- [ ] Crafts from three sticks, four leather and a phantom membrane; English and Ukrainian name and lore
+- [ ] Icon and worn wings show the elytra in canvas colour; the broken icon when nearly worn out
+- [ ] Jumping from a height opens it and glides like an elytra, losing durability as it flies
+- [ ] A firework rocket used while gliding does nothing, stays in hand (count unchanged after relog) and shows the action bar note
+- [ ] A vanilla elytra still takes firework boosts
+- [ ] Repairs with phantom membrane in an anvil and keeps its name and model

@@ -18,8 +18,10 @@ pack-done: "<green>Ресурспак збережено у <white><path></white
 pack-published: "<green>Гравці тепер завантажують новий ресурспак. Надіслано <white><count></white> онлайн."
 pack-failed: "<red>Не вдалося згенерувати ресурспак: <white><error></white>"
 shimmer-audit-done: "<green>Записав, що мерехтіння дає за кожен предмет, у <white><path></white>."
+glider-no-boost: "<gray>Феєрверки не піднімають дельтаплан."
 
 item-names:
+  hang_glider: "<#c9b58a>Дельтаплан"
   christmas_hat: "<#e05a4e>Різдвяна шапка"
   straw_hat: "<#e6c46a>Солом'яний капелюх"
   fur_hood: "<#b39066>Хутряний каптур"
@@ -114,6 +116,7 @@ item-names:
   iced_tea: "<#f0a868>Холодний чай"
   coffee: "<#f0a868>Кава"
 item-lore:
+  hang_glider: ["<gray>Одягається як елітри: плануй униз", "<gray>з будь-якої висоти. Феєрверки", "<gray>його не піднімуть."]
   christmas_hat: ["<gray>Трохи тепла в холод.", "<dark_gray>Зимовий сувенір"]
   straw_hat: ["<gray>Тінь від сонця: прохолодніше", "<gray>надворі у спеку."]
   fur_hood: ["<gray>Гріє голову в холод."]

@@ -124,6 +124,15 @@ items:
     item-model: ucucraft:rose_gold_boots
     equippable-model: ucucraft:rose_gold
     name: "<gradient:#f7c1b0:#e0a899>Rose Gold Boots</gradient>"
+  # Worn like an elytra and flies on elytra physics, but firework rockets do not push it (firework-boost: false):
+  # it glides down from wherever you jump, it never climbs. Drawn as the vanilla elytra in canvas colour
+  # (GLIDER_TINT in PackGenerator), so it follows the player's resource pack. Repaired with phantom membrane.
+  hang_glider:
+    material: ELYTRA
+    item-model: ucucraft:hang_glider
+    equippable-model: ucucraft:hang_glider
+    slot: chest
+    firework-boost: false
 
   # Season and weather items, drawn with the mob art kit (art/items.py in ucucraft-mobs) and dropped by
   # season mobs and weather events. Names and lore live in lang/<language>.yml (item-names, item-lore).
@@ -803,6 +812,13 @@ recipes:
     shape: ["  N", " I ", "I  "]
     ingredients: { N: { material: IRON_NUGGET }, I: { material: IRON_INGOT } }
     result: { item: lockpick, amount: 1 }
+  # A stick frame with a leather canvas over a phantom membrane.
+  hang_glider:
+    enabled: true
+    type: shaped
+    shape: ["SSS", "LPL", "L L"]
+    ingredients: { S: { material: STICK }, L: { material: LEATHER }, P: { material: PHANTOM_MEMBRANE } }
+    result: { item: hang_glider }
   # Kitchen: the farm's produce cooked into food that warms or cools (UcucraftWeather gear.food).
   rice_bowl: {enabled: true, type: shapeless, ingredients: [{item: rice}, {item: rice}, BOWL], result: {item: rice_bowl}}
   chili_stew: {enabled: true, type: shapeless, ingredients: [{item: chili}, {item: corn}, {item: tomato}, BOWL], result: {item: chili_stew}}

@@ -1,0 +1,107 @@
+# UcucraftFishing. /fish reload applies every file. Fish kinds live in fish.yml, rods and bait
+# in gear.yml, treasure in treasure.yml. Item names and models belong to UcucraftItems.
+
+# Language file from lang/ (en, uk).
+language: en
+
+# The tension bar. A hooked fish shows as a marker on an action-bar bar; hold the reel key to
+# push the green hook zone toward the reel end, let go to let it fall back. Keep the fish in
+# the zone to fill the catch meter. Fully visual, so no sound is needed.
+minigame:
+  # Global switch. Off: every bite lands at once (line strength still applies).
+  enabled: true
+  # For kinds that have no "minigame" key of their own in fish.yml.
+  default: true
+  # Reel key: jump (space, works aboard boats and ships) or sneak (dismounts boats).
+  input: jump
+  period-ticks: 2
+  track-cells: 32
+  # Hook zone acceleration while holding and while released (bar widths per second²).
+  lift: 3.0
+  gravity: 2.2
+  # Base fish speed (bar widths per second) and target changes per second, scaled by difficulty.
+  fish-speed: 0.35
+  fish-jumps: 0.6
+  # Catch meter: filled per second inside the zone, drained outside, and where it starts.
+  gain: 0.18
+  loss: 0.16
+  start-progress: 0.35
+  # Per point of fish strength above the rod's line: zone width factor and extra drain.
+  overmatched-zone: 0.75
+  overmatched-loss: 0.5
+  # A fish more than this many points above the line snaps it at once.
+  snap-margin: 1
+  # Without the minigame, chance per point above the line that it snaps anyway.
+  snap-chance-per-point: 0.35
+  timeout-seconds: 45
+  # Show "Bite!" on the action bar when a fish takes the hook.
+  bite-cue: true
+  lose-bait-on-escape: true
+  win-sound: "minecraft:entity.player.levelup"
+  lose-sound: "minecraft:entity.fishing_bobber.splash"
+
+catch:
+  # Chance that a bite is treasure instead of a fish. Luck is Luck of the Sea + the Luck
+  # attribute (whales and sea turtles near a ship grant it) + rod and bait luck.
+  treasure: { base-chance: 0.03, per-luck: 0.012, max-chance: 0.20 }
+  junk:
+    base-chance: 0.08
+    per-luck: -0.015
+    min-chance: 0.01
+    items: { KELP: 12, STICK: 10, ROTTEN_FLESH: 10, BOWL: 8, BONE: 8, STRING: 6, LILY_PAD: 6, LEATHER_BOOTS: 4, INK_SAC: 4 }
+  # Each point of luck lifts each rarity tier above common by this share.
+  luck-per-tier: 0.15
+  # Bite wait multiplier while Weather reports rain at the bobber (real weather stays clear).
+  rain-wait: 0.8
+  xp: { common: 2, uncommon: 4, rare: 8, epic: 14, legendary: 25 }
+  # Higher skews sizes toward the light end; trophies get rarer.
+  size-skew: 2.4
+  # Blocks of water under the bobber that count as deep (for min-depth and the "deep" readout).
+  deep-depth: 16
+
+# Regional fish stocks. The map is split into square cells; each catch takes from the cell and
+# it regrows over real time. A fished-out cell bites slowly and gives fewer rare fish, so a
+# settlement's home water runs thin and fishers sail, trade or rest it.
+stocks:
+  enabled: true
+  cell-size: 64
+  # Share of a full stock regrown per real hour, times the season factor.
+  regrow-per-hour: 0.08
+  seasons: { spring: 1.5, summer: 1.0, autumn: 1.0, winter: 0.5 }
+  # Catches a full cell holds, by water.
+  capacity: { sea: 80, coast: 40, reef: 40, river: 30, lake: 20, swamp: 25, cave: 15 }
+  # An empty cell waits (1 + penalty) times longer for a bite.
+  wait-penalty: 2.0
+  # How hard a low stock suppresses rarer fish: stock^(exponent × tier).
+  rarity-exponent: 0.6
+  warn-below: 0.35
+  fished-out-below: 0.10
+
+# Field journal: kinds discovered -> treasure rolls given on reaching that count.
+journal:
+  milestones: { 5: 1, 10: 2, 15: 2, 20: 3, 25: 3, 30: 4, 36: 6 }
+
+records:
+  # Announce a new heaviest catch in chat, from this rarity up.
+  announce: true
+  announce-min-rarity: rare
+
+# Digging worms for bait.
+worms:
+  chance: 0.05
+  rain-multiplier: 2.0
+  shovel-only: true
+  blocks: [GRASS_BLOCK, DIRT, COARSE_DIRT, ROOTED_DIRT, PODZOL, MYCELIUM, MUD, FARMLAND]
+
+# Message in a bottle: reading it marks a sunken coffer on a sea chart. Sail within
+# spawn-radius blocks of the mark with the chart and the coffer appears on the sea floor.
+bottles:
+  distance: { min: 250, max: 900 }
+  spawn-radius: 10
+  # Hours before an unclaimed chart fades or a placed coffer is cleared.
+  expire-hours: 168
+  coffer-rolls: { min: 3, max: 5 }
+  pointer-period-ticks: 20
+
+data:
+  save-minutes: 5

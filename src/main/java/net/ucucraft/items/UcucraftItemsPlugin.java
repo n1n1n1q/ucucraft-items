@@ -168,6 +168,10 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
     }
 
     /** Public shimmer API, also available via the Bukkit services manager. */
+    public ShimmerService shimmerService() {
+        return shimmer;
+    }
+
     public ShimmerApi shimmer() {
         return shimmer;
     }

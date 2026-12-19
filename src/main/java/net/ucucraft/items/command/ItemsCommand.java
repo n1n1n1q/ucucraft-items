@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/** /items help|give|pack|reload */
+/** /items help|give|pack|shimmer-audit|reload */
 public final class ItemsCommand implements CommandExecutor, TabCompleter {
 
     private static final String PERMISSION = "ucucraft.items.admin";
@@ -49,6 +49,14 @@ public final class ItemsCommand implements CommandExecutor, TabCompleter {
             }
             case "pack" -> generatePack(sender);
             case "give" -> give(sender, args);
+            case "shimmer-audit" -> {
+                try {
+                    var file = plugin.shimmerService().audit();
+                    lang.send(sender, "shimmer-audit-done", Map.of("path", file.getAbsolutePath()));
+                } catch (java.io.IOException e) {
+                    lang.send(sender, "pack-failed", Map.of("error", String.valueOf(e.getMessage())));
+                }
+            }
             default -> lang.send(sender, "usage");
         }
         return true;
@@ -57,7 +65,7 @@ public final class ItemsCommand implements CommandExecutor, TabCompleter {
     private void help(CommandSender sender) {
         Lang lang = plugin.lang();
         lang.send(sender, "help-header");
-        for (String sub : List.of("give", "pack", "reload")) lang.sendPlain(sender, "help-" + sub);
+        for (String sub : List.of("give", "pack", "shimmer-audit", "reload")) lang.sendPlain(sender, "help-" + sub);
     }
 
     private void give(CommandSender sender, String[] args) {
@@ -124,7 +132,7 @@ public final class ItemsCommand implements CommandExecutor, TabCompleter {
             return List.of();
         }
         if (args.length == 1) {
-            return filter(List.of("help", "give", "pack", "reload"), args[0]);
+            return filter(List.of("help", "give", "pack", "shimmer-audit", "reload"), args[0]);
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("give")) {
             return filter(new ArrayList<>(plugin.items().ids()), args[1]);

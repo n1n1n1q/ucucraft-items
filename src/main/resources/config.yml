@@ -35,6 +35,16 @@ shimmer:
   levitation-duration-ticks: 100
   # Amplifier of levitation effect.
   levitation-amplifier: 0
+  # Thrown items come apart by running a crafting, smithing or stonecutting recipe backwards.
+  # Never reversed: furnace recipes, recipes for another item on the same base, recipes that use
+  # their own result, and custom materials turned into vanilla items. Recipe keys (globs, the
+  # minecraft: namespace is assumed) that shimmer must not reverse either:
+  never-reverse:
+    - "dye_*"            # recolouring wool, beds, carpets, harnesses: an endless dye machine
+  # Items (vanilla or custom ids, globs) that always float back whole. /items shimmer-audit lists
+  # what every item turns into.
+  keep-whole:
+    - "*_dye"            # dyes have several sources: a cornflower's blue dye would come back as lapis
 
 # ---------------------------------------------------------------------
 # Custom items. The base "material" is only a vehicle - its look is

@@ -55,6 +55,8 @@ public final class ShimmerService implements ShimmerApi {
     private Material material = Material.WATER;
     private int levitationDuration = 100;
     private int levitationAmplifier = 0;
+    private List<java.util.regex.Pattern> neverReverse = List.of();
+    private List<java.util.regex.Pattern> keepWhole = List.of();
     private BukkitTask tickTask;
 
     public ShimmerService(UcucraftItemsPlugin plugin) {
@@ -76,6 +78,19 @@ public final class ShimmerService implements ShimmerApi {
         this.material = configured != null ? configured : Material.WATER;
         this.levitationDuration = section.getInt("levitation-duration-ticks", 100);
         this.levitationAmplifier = section.getInt("levitation-amplifier", 0);
+        List<java.util.regex.Pattern> patterns = new ArrayList<>();
+        for (String key : section.getStringList("never-reverse")) {
+            patterns.add(glob(key.contains(":") ? key : "minecraft:" + key));
+        }
+        this.neverReverse = List.copyOf(patterns);
+        List<java.util.regex.Pattern> keep = new ArrayList<>();
+        for (String id : section.getStringList("keep-whole")) keep.add(glob(id));
+        this.keepWhole = List.copyOf(keep);
+    }
+
+    private static java.util.regex.Pattern glob(String text) {
+        return java.util.regex.Pattern.compile(java.util.regex.Pattern.quote(text.toLowerCase(java.util.Locale.ROOT))
+                .replace("*", "\\E.*\\Q"));
     }
 
     /** Loads persisted shimmer locations from disk. */
@@ -293,16 +308,23 @@ public final class ShimmerService implements ShimmerApi {
         return copy;
     }
 
-    private record Uncraft(List<ItemStack> ingredients, int resultAmount, int crafts) {
+    record Uncraft(List<ItemStack> ingredients, int resultAmount, int crafts, Recipe recipe) {
     }
 
     /**
-     * The recipe shimmer reverses: crafting recipes before smelting and stonecutting, and only one
-     * whose output fits in the stack. A recipe that makes 9 ingots from a block needs 9 ingots to
-     * give the block back, so no recipe pair turns one item into more.
+     * The recipe shimmer reverses: crafting and smithing before stonecutting, and only one whose
+     * output fits in the stack. A recipe that makes 9 ingots from a block needs 9 ingots to give the
+     * block back, so no recipe pair turns one item into more. See {@link #reversible} for the
+     * recipes it never runs backwards.
      */
-    private Uncraft uncraft(ItemStack item) {
+    Uncraft uncraft(ItemStack item) {
+        String itemId = plugin.items().idOf(item);
+        String name = itemId != null ? itemId : item.getType().name().toLowerCase(java.util.Locale.ROOT);
+        for (java.util.regex.Pattern pattern : keepWhole) {
+            if (pattern.matcher(name).matches()) return null;
+        }
         List<Recipe> recipes = new ArrayList<>(Bukkit.getRecipesFor(item));
+        recipes.removeIf(recipe -> !reversible(recipe, item, itemId));
         recipes.sort(java.util.Comparator.comparingInt(r -> isCrafting(r) ? 0 : 1));
         for (Recipe recipe : recipes) {
             int resultAmount = Math.max(1, recipe.getResult().getAmount());
@@ -318,9 +340,94 @@ public final class ShimmerService implements ShimmerApi {
                 grouped.merge(getIngredientKey(ing), ing.clone(),
                         (a, b) -> a.asQuantity(a.getAmount() + b.getAmount()));
             }
-            return new Uncraft(List.copyOf(grouped.values()), resultAmount, item.getAmount() / resultAmount);
+            return new Uncraft(List.copyOf(grouped.values()), resultAmount, item.getAmount() / resultAmount, recipe);
         }
         return null;
+    }
+
+    /**
+     * Whether shimmer may run the recipe backwards for this item. Never:
+     * <ul>
+     *   <li>furnace, smoker, blast furnace and campfire recipes: fire changes what a thing is, and
+     *       vanilla smelts tools into a nugget, so one nugget would come back as a pickaxe and a
+     *       diamond as diamond ore;</li>
+     *   <li>a recipe for another item on the same base (a rose gold helmet is a golden helmet
+     *       underneath, a blacksmith hammer is a brick);</li>
+     *   <li>a recipe that uses its own result (two smithing templates from one would give seven
+     *       diamonds back for a found template);</li>
+     *   <li>a recipe that turns a custom material into a vanilla item (4 glass are no fulgurite);</li>
+     *   <li>anything matched by {@code shimmer.never-reverse}, such as dyeing (blue wool would give
+     *       blue dye and another wool, again and again).</li>
+     * </ul>
+     */
+    private boolean reversible(Recipe recipe, ItemStack item, String itemId) {
+        if (recipe instanceof CookingRecipe<?>) {
+            return false;
+        }
+        ItemStack result = recipe.getResult();
+        if (result.getType() != item.getType() || !java.util.Objects.equals(itemId, plugin.items().idOf(result))) {
+            return false;
+        }
+        if (recipe instanceof org.bukkit.Keyed keyed) {
+            String key = keyed.getKey().toString();
+            for (java.util.regex.Pattern pattern : neverReverse) {
+                if (pattern.matcher(key).matches()) return false;
+            }
+        }
+        for (RecipeChoice choice : choices(recipe)) {
+            if (choice == null) continue;
+            if (choice.test(result.asOne())) return false;
+            if (itemId == null && choice instanceof RecipeChoice.ExactChoice exact
+                    && exact.getChoices().stream().anyMatch(c -> plugin.items().idOf(c) != null)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static List<RecipeChoice> choices(Recipe recipe) {
+        if (recipe instanceof ShapedRecipe shaped) return new ArrayList<>(shaped.getChoiceMap().values());
+        if (recipe instanceof ShapelessRecipe shapeless) return shapeless.getChoiceList();
+        if (recipe instanceof StonecuttingRecipe cutting) return java.util.Collections.singletonList(cutting.getInputChoice());
+        if (recipe instanceof org.bukkit.inventory.SmithingTransformRecipe t) return java.util.Arrays.asList(t.getTemplate(), t.getBase(), t.getAddition());
+        return List.of();
+    }
+
+    /**
+     * Writes what shimmer turns every item into, one line per item that comes apart, to
+     * {@code shimmer-audit.txt}, for reviewing the recipes it reverses. Returns the file.
+     */
+    @SuppressWarnings("deprecation")
+    public File audit() throws IOException {
+        List<String> lines = new ArrayList<>();
+        int floats = 0;
+        for (Material material : Material.values()) {
+            if (material.isLegacy() || material.isAir() || !material.isItem()) continue;
+            if (!auditLine(lines, material.name().toLowerCase(java.util.Locale.ROOT), new ItemStack(material, material.getMaxStackSize()))) floats++;
+        }
+        for (String id : plugin.items().ids()) {
+            ItemStack stack = plugin.items().create(id, 1);
+            if (stack == null) continue;
+            if (!auditLine(lines, "item:" + id, stack.asQuantity(stack.getMaxStackSize()))) floats++;
+        }
+        lines.addFirst("# What shimmer gives for each item: result x count <- ingredients [recipe]. "
+                + lines.size() + " come apart, " + floats + " float back whole.");
+        File file = new File(plugin.getDataFolder(), "shimmer-audit.txt");
+        java.nio.file.Files.write(file.toPath(), lines);
+        return file;
+    }
+
+    private boolean auditLine(List<String> lines, String name, ItemStack stack) {
+        Uncraft uncraft = uncraft(stack);
+        if (uncraft == null) return false;
+        List<String> parts = new ArrayList<>();
+        for (ItemStack ing : uncraft.ingredients()) {
+            String id = plugin.items().idOf(ing);
+            parts.add((id != null ? "item:" + id : ing.getType().name().toLowerCase(java.util.Locale.ROOT)) + " x" + ing.getAmount());
+        }
+        String key = uncraft.recipe() instanceof org.bukkit.Keyed keyed ? keyed.getKey().toString() : "?";
+        lines.add(name + " x" + uncraft.resultAmount() + " <- " + String.join(", ", parts) + "  [" + key + "]");
+        return true;
     }
 
     private static boolean isCrafting(Recipe recipe) {
@@ -351,14 +458,6 @@ public final class ShimmerService implements ShimmerApi {
                     ingredients.add(choiceItem);
                 }
             }
-        } else if (recipe instanceof CookingRecipe<?> cooking) {
-            RecipeChoice choice = cooking.getInputChoice();
-            if (choice != null) {
-                ItemStack choiceItem = getChoiceItem(choice);
-                if (choiceItem != null) {
-                    ingredients.add(choiceItem);
-                }
-            }
         } else if (recipe instanceof StonecuttingRecipe stonecutting) {
             RecipeChoice choice = stonecutting.getInputChoice();
             if (choice != null) {
@@ -376,7 +475,14 @@ public final class ShimmerService implements ShimmerApi {
             }
         }
 
+        // A milk bucket or honey bottle left its bucket or bottle in the grid; only the contents went in.
+        ingredients.removeIf(ShimmerService::leftContainer);
         return ingredients.isEmpty() ? null : ingredients;
+    }
+
+    @SuppressWarnings("deprecation")
+    private static boolean leftContainer(ItemStack ingredient) {
+        return ingredient.getType().getCraftingRemainingItem() != null;
     }
 
     private ItemStack getChoiceItem(RecipeChoice choice) {

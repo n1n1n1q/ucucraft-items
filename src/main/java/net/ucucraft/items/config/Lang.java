@@ -73,9 +73,17 @@ public final class Lang {
         return messages == null ? java.util.List.of() : messages.getStringList(key);
     }
 
+    /**
+     * The text under a key, else the key itself. Plain getString(key) so a key added in an update
+     * falls back to the bundled file; getString(key, def) would skip the defaults and show the key.
+     */
+    private String text(String key) {
+        String raw = messages.getString(key);
+        return raw != null ? raw : key;
+    }
+
     public Component component(String key, Map<String, String> placeholders) {
-        String raw = messages.getString(key, key);
-        return Text.parse(prefix + raw, placeholders);
+        return Text.parse(prefix + text(key), placeholders);
     }
 
     public void send(CommandSender to, String key, Map<String, String> placeholders) {
@@ -84,7 +92,7 @@ public final class Lang {
 
     /** Sends a message without the prefix, for list lines under a header. */
     public void sendPlain(CommandSender to, String key) {
-        to.sendMessage(Text.parse(messages.getString(key, key), Map.of()));
+        to.sendMessage(Text.parse(text(key), Map.of()));
     }
 
     public void send(CommandSender to, String key) {

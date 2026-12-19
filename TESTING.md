@@ -51,6 +51,7 @@ No known bugs.
 - [ ] Walking or falling in gives Levitation and lifts the player out
 - [ ] An item thrown in comes apart into its ingredients, fewer the more worn it is
 - [ ] One iron ingot gives 9 nuggets, never an iron block; 9 ingots never give more than they cost
+- [ ] One iron or gold nugget, a diamond, blue dye and blue wool float back whole; a rose gold helmet gives rose gold ingots, never gold
 - [ ] Ingredients shimmer drops float and don't come apart again
 - [ ] An enchanted trident floats back washed of its enchantments; a curse stays; an enchanted book becomes a book
 - [ ] An empty bucket scoops the shimmer back into a Shimmer Bucket

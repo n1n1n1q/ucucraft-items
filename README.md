@@ -12,10 +12,16 @@ Custom ores, rose-gold equipment, profession tools, and resource-pack generation
 - **Shimmer** — a Shimmer Bucket (shimmer and a bucket) pours a still pool block that does not
   spread. Anyone who falls or walks into it gets Levitation and is lifted out. A bucket scoops it
   back up. It looks like water (`shimmer.material`). Items thrown in:
-  - **come apart into their ingredients**, scaled by remaining durability. Crafting recipes win over
-    smelting and stonecutting, and a recipe counts only when the stack holds its whole output: one
-    iron ingot gives 9 nuggets, never the iron block that 9 ingots come from. A stack that doesn't
-    divide evenly gives the extra back whole;
+  - **come apart into their ingredients**, scaled by remaining durability. Crafting and smithing
+    recipes win over stonecutting, and a recipe counts only when the stack holds its whole output:
+    one iron ingot gives 9 nuggets, never the iron block that 9 ingots come from. A stack that
+    doesn't divide evenly gives the extra back whole. Shimmer never runs backwards a furnace recipe
+    (vanilla smelts a pickaxe into one nugget, and a diamond would come back as ore), a recipe for
+    another item on the same base (a rose gold helmet is a golden helmet underneath), a recipe that
+    uses its own result (smithing templates), a custom material turned into a vanilla item, or
+    anything in `shimmer.never-reverse` (dyeing, by default). Items in `shimmer.keep-whole` (dyes,
+    by default) always float back. Bottles and buckets that stay in the grid aren't given back.
+    `/items shimmer-audit` writes what every item turns into to `shimmer-audit.txt`;
   - **without a recipe** (a trident, an enchanted book) are washed of their enchantments and trim and
     float back up. Curses stay. A washed enchanted book becomes a book;
   - lose their enchantments, trims and Skills runes either way. With UcucraftSkills, some of the
@@ -112,6 +118,7 @@ The jar lands in `build/libs/ucucraft-items-0.9.0.jar`. Drop it in `plugins/`.
 | `/items help` | List the commands. Also shown with no arguments. |
 | `/items give <item> [player] [amount]` | Give a custom item. |
 | `/items pack` | Generate the resource pack (`plugins/UcucraftItems/UcucraftItems-Pack.zip`) and resend it to everyone online. |
+| `/items shimmer-audit` | Write what shimmer turns every item into to `plugins/UcucraftItems/shimmer-audit.txt`. |
 | `/items reload` | Reload config, language, recipes and armor tiers. |
 
 Custom item ids: `rose_gold_alloy`, `rose_gold_ingot`, `lockpick`,

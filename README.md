@@ -13,7 +13,11 @@ This repository also holds [UCUCraft Fishing](fishing/README.md) in `fishing/`: 
 - **Lockpick** — a simple custom item with its own texture and recipe.
 - **Shimmer** — a Shimmer Bucket (shimmer and a bucket) pours a still pool block that does not
   spread. Anyone who falls or walks into it gets Levitation and is lifted out. A bucket scoops it
-  back up. It looks like water (`shimmer.material`). Items thrown in:
+  back up. Underneath it is water (`shimmer.material`), so items float and players swim. Item displays
+  lay a glowing, animated pink-lilac-blue sheet over every open face of a pool, and pastel glints rise
+  from the surface (`shimmer.surface`, `shimmer.sparkle-chance`). The displays aren't saved: they are
+  rebuilt when a chunk with shimmer loads. The sheet is drawn by `shimmer_surface()` in ucucraft-mobs
+  `art/sprites.py`. Items thrown in:
   - **come apart into their ingredients**, scaled by remaining durability. Crafting and smithing
     recipes win over stonecutting, and a recipe counts only when the stack holds its whole output:
     one iron ingot gives 9 nuggets, never the iron block that 9 ingots come from. A stack that

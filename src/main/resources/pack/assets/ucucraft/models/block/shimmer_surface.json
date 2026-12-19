@@ -1,0 +1,42 @@
+{
+ "textures": {
+  "surface": "ucucraft:block/shimmer_surface",
+  "particle": "ucucraft:block/shimmer_surface"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    8,
+    0
+   ],
+   "to": [
+    16,
+    8,
+    16
+   ],
+   "shade": false,
+   "light_emission": 10,
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#surface"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#surface"
+    }
+   }
+  }
+ ]
+}

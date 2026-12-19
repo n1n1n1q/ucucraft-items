@@ -35,6 +35,11 @@ shimmer:
   levitation-duration-ticks: 100
   # Amplifier of levitation effect.
   levitation-amplifier: 0
+  # Lay the glowing, animated shimmer sheet (resource pack) over each open face of a pool, so it
+  # stops looking like water. Off shows plain water.
+  surface: true
+  # Chance per open pool surface, every 10 ticks, of a pastel glint above it. 0 turns them off.
+  sparkle-chance: 0.35
   # Thrown items come apart by running a crafting, smithing or stonecutting recipe backwards.
   # Never reversed: furnace recipes, recipes for another item on the same base, recipes that use
   # their own result, and custom materials turned into vanilla items. Recipe keys (globs, the

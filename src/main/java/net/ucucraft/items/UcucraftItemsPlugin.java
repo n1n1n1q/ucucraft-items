@@ -62,6 +62,7 @@ public final class UcucraftItemsPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new net.ucucraft.items.recipe.MachineGuard(this, items), this);
         getServer().getPluginManager().registerEvents(new ArmorListener(armorService), this);
         getServer().getPluginManager().registerEvents(new ShimmerListener(this, shimmer), this);
+        getServer().getPluginManager().registerEvents(shimmer.surfaces(), this);
         getServer().getServicesManager().register(ShimmerApi.class, shimmer, this, ServicePriority.Normal);
         getServer().getServicesManager().register(net.ucucraft.items.api.ItemsApi.class, items, this, ServicePriority.Normal);
         getServer().getServicesManager().register(CustomItems.class, new CustomItems() {

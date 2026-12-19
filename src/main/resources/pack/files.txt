@@ -455,6 +455,10 @@ assets/ucucraft/models/item/rose_gold_boots.json
 assets/ucucraft/items/rose_gold_boots.json
 assets/ucucraft/models/item/blacksmith_hammer.json
 assets/ucucraft/items/blacksmith_hammer.json
+assets/ucucraft/textures/block/shimmer_surface.png
+assets/ucucraft/textures/block/shimmer_surface.png.mcmeta
+assets/ucucraft/models/block/shimmer_surface.json
+assets/ucucraft/items/shimmer_surface.json
 assets/ucucraft/models/item/shimmer_bucket.json
 assets/ucucraft/items/shimmer_bucket.json
 assets/ucucraft/models/block/enderstone_diamond_ore.json

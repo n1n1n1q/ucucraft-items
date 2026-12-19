@@ -51,6 +51,8 @@ public final class ShimmerService implements ShimmerApi {
     private final File storageFile;
     private final Set<Location> blocks = ConcurrentHashMap.newKeySet();
     private final NamespacedKey settledKey;
+    private final ShimmerSurfaces surfaces;
+    private int ticks;
 
     private Material material = Material.WATER;
     private int levitationDuration = 100;
@@ -63,6 +65,7 @@ public final class ShimmerService implements ShimmerApi {
         this.plugin = plugin;
         this.storageFile = new File(plugin.getDataFolder(), "shimmer.yml");
         this.settledKey = new NamespacedKey(plugin, "shimmered");
+        this.surfaces = new ShimmerSurfaces(this);
         startTickTask();
     }
 
@@ -70,7 +73,14 @@ public final class ShimmerService implements ShimmerApi {
         return plugin;
     }
 
+    /** Draws the shimmer sheet over pools; register it as a listener. */
+    public org.bukkit.event.Listener surfaces() {
+        return surfaces;
+    }
+
     public void configure(ConfigurationSection section) {
+        surfaces.configure(section, plugin.getConfig().getString("resource-pack.namespace", "ucucraft"));
+        surfaces.refreshAll();
         if (section == null) {
             return;
         }
@@ -106,6 +116,7 @@ public final class ShimmerService implements ShimmerApi {
                 blocks.add(location);
             }
         }
+        surfaces.refreshAll();
     }
 
     /** Writes the current shimmer locations to disk. */
@@ -132,6 +143,7 @@ public final class ShimmerService implements ShimmerApi {
         key.getBlock().setType(material);
         if (blocks.add(key)) {
             save();
+            surfaces.refreshAround(key);
             return true;
         }
         return false;
@@ -145,6 +157,7 @@ public final class ShimmerService implements ShimmerApi {
         }
         key.getBlock().setType(Material.AIR);
         save();
+        surfaces.refreshAround(key);
         return true;
     }
 
@@ -174,6 +187,7 @@ public final class ShimmerService implements ShimmerApi {
     }
 
     public void stop() {
+        surfaces.clearAll();
         if (tickTask != null) {
             tickTask.cancel();
             tickTask = null;
@@ -183,6 +197,9 @@ public final class ShimmerService implements ShimmerApi {
     private void tick() {
         if (blocks.isEmpty()) {
             return;
+        }
+        if (++ticks % 5 == 0) {
+            surfaces.sparkle();
         }
         Set<World> worlds = new java.util.HashSet<>();
         for (Location loc : blocks) {
@@ -319,6 +336,9 @@ public final class ShimmerService implements ShimmerApi {
      */
     Uncraft uncraft(ItemStack item) {
         String itemId = plugin.items().idOf(item);
+        if (itemId == null && isToken(item)) {
+            return null;
+        }
         String name = itemId != null ? itemId : item.getType().name().toLowerCase(java.util.Locale.ROOT);
         for (java.util.regex.Pattern pattern : keepWhole) {
             if (pattern.matcher(name).matches()) return null;
@@ -428,6 +448,15 @@ public final class ShimmerService implements ShimmerApi {
         String key = uncraft.recipe() instanceof org.bukkit.Keyed keyed ? keyed.getKey().toString() : "?";
         lines.add(name + " x" + uncraft.resultAmount() + " <- " + String.join(", ", parts) + "  [" + key + "]");
         return true;
+    }
+
+    /** Another plugin's glinting token (Skills templates, class scrolls): paper only in name. */
+    private static boolean isToken(ItemStack item) {
+        if (!item.hasItemMeta()) {
+            return false;
+        }
+        ItemMeta meta = item.getItemMeta();
+        return meta.hasEnchantmentGlintOverride() && !meta.hasEnchants();
     }
 
     private static boolean isCrafting(Recipe recipe) {

@@ -53,6 +53,10 @@ No known bugs.
 - [ ] One iron ingot gives 9 nuggets, never an iron block; 9 ingots never give more than they cost
 - [ ] One iron or gold nugget, a diamond, blue dye and blue wool float back whole; a rose gold helmet gives rose gold ingots, never gold
 - [ ] Ingredients shimmer drops float and don't come apart again
+- [ ] Items sharing a base material come apart by their own recipe only: plain paper, a paper template and a class scroll never give rice and a bowl; a rice bowl still gives rice and a bowl
 - [ ] An enchanted trident floats back washed of its enchantments; a curse stays; an enchanted book becomes a book
 - [ ] An empty bucket scoops the shimmer back into a Shimmer Bucket
 - [ ] Shimmer blocks are still there after a restart
+- [ ] A pool shows the animated shimmer sheet on its top and open sides, at the water's height, with no flicker and no seams between blocks; a single block and a 2×2×2 pool both look right
+- [ ] Placing or breaking a block beside a pool closes or opens that face; scooping shimmer removes its sheet
+- [ ] After a restart and after flying away and back, each pool has its sheet exactly once

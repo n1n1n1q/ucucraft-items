@@ -73,7 +73,7 @@ class ConfigFilesTest {
 
     @Test
     void regionsExistOnTheMap() throws IOException {
-        Path meta = Path.of("../ucucraft-map/world_data_meta.json");
+        Path meta = Path.of("../../ucucraft-map/world_data_meta.json");
         if (!Files.exists(meta)) return;
         Set<String> regions = new HashSet<>();
         Matcher m = Pattern.compile("\"([a-z_]+)\"").matcher(Files.readString(meta));
@@ -97,7 +97,7 @@ class ConfigFilesTest {
 
     @Test
     void itemIdsExistInItems() throws IOException {
-        Path items = Path.of("../ucucraft-items/src/main/resources/config.yml");
+        Path items = Path.of("../src/main/resources/config.yml");
         if (!Files.exists(items)) return;
         var defined = YamlConfiguration.loadConfiguration(items.toFile()).getConfigurationSection("items").getKeys(false);
         Settings s = settings(new ArrayList<>());

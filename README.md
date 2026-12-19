@@ -2,6 +2,8 @@
 
 Custom ores, rose-gold equipment, profession tools, and resource-pack generation for Paper. Requires Paper 26.4 and Java 25. Items also provides Enderstone ore definitions for WorldEvents and the blacksmith hammer used by Skills.
 
+This repository also holds [UCUCraft Fishing](fishing/README.md) in `fishing/`: a separate plugin with its own jar, built from that folder.
+
 ## Features
 
 - **Rose Gold** — craft a *Raw Rose Gold Alloy* from raw iron + raw gold + raw
@@ -177,7 +179,7 @@ raises the arm while right-click is held, and its item model shows it open only 
 
 ## Fishing items
 
-Items owns the IDs, names, models, durability and recipes of everything [UCUCraft Fishing](../ucucraft-fishing/README.md) uses; Fishing decides where fish bite, rod stats and bait effects.
+Items owns the IDs, names, models, durability and recipes of everything [UCUCraft Fishing](fishing/README.md) uses; Fishing decides where fish bite, rod stats and bait effects.
 
 - 32 fish `fish_<kind>` on cod or salmon bases, so a furnace, smoker or campfire cooks them. Names are coloured by rarity.
 - Rods `copper_rod`, `iron_rod`, `gilded_rod`, `deepsea_rod`, crafted like a vanilla rod from copper, iron, gold and iron, or diamond, iron and a prismarine shard. Fishing refuses a cast above the caster's country era.

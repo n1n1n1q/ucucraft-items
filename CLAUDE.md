@@ -4,6 +4,6 @@ Start with `src/main/resources/config.yml` and `UcucraftItemsPlugin`. Items owns
 
 [Item definitions](src/main/resources/config.yml) · [Plugin conventions](https://github.com/ucucraft/ucucraft-map/blob/main/CONVENTIONS.md) · [Workspace map](https://github.com/ucucraft/ucucraft-map/blob/main/WORKSPACE_MAP.md)
 
-Build from this checkout with Java 25 and `sh gradlew build`.
+Build from this checkout with Java 25 and `sh gradlew build`. The Fishing plugin lives in `fishing/` with its own Gradle wrapper and jar; build it there (`cd fishing && sh gradlew build`). It compiles against this build and its tests read `src/main/resources/config.yml`, so check it after changing item IDs.
 
 - Known bugs and what is still to test live in [TESTING.md](TESTING.md), one GitHub issue per entry. Add an entry when you find a bug or leave something untested, then run `scripts/sync_issues.py` from ucucraft/.github to open its issue.

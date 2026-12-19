@@ -81,7 +81,7 @@ Chat lines use the `[Fishing]` prefix in sea green `#3fb8a0`. The action bar car
 - `treasure.yml`: treasure categories, templates, scrolls by region, regional supplies, sea curios.
 - `lang/en.yml`, `lang/uk.yml`: every player-facing string. New keys are added to an existing file on load.
 
-A new fish needs an entry in UcucraftItems `items:` (ID, base material, name, model and a `placeholder` icon), then an entry in fish.yml naming that `item`. Run `/items pack` for the icon and `/fish reload`. The placeholder stands in until the fish has a sprite in `art/fish.py` in ucucraft-mobs, exported into the Items jar. `ConfigFilesTest` checks that every ID and region key exists in the sibling checkouts.
+A new fish needs an entry in UcucraftItems `items:` (ID, base material, name, model and a `placeholder` icon), then an entry in fish.yml naming that `item`. Run `/items pack` for the icon and `/fish reload`. The placeholder stands in until the fish has a sprite in `art/fish.py` in ucucraft-mobs, exported into the Items jar. `ConfigFilesTest` checks that every ID exists in the Items config above this folder, and every region key in a ucucraft-map checkout next to ucucraft-items.
 
 Data files: `stocks.yml` (only cells below full), `records.yml`, `coffers.yml`, `journal/<uuid>.yml`.
 
@@ -91,4 +91,4 @@ Data files: `stocks.yml` (only cells below full), `records.yml`, `coffers.yml`, 
 sh gradlew build
 ```
 
-The jar is `build/libs/ucucraft-fishing-0.9.0.jar`. The build compiles against the sibling Items, Countries, Natural Resources and Weather checkouts, or the matching jars under `libs/` in a standalone checkout.
+Run it here, in `fishing/` of the ucucraft-items repository. The jar is `build/libs/ucucraft-fishing-0.9.0.jar`, a plugin of its own next to UcucraftItems. The build compiles against the Items build around it, and against Countries, Natural Resources and Weather checkouts next to ucucraft-items, or the matching jars under `libs/`.

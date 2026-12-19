@@ -11,13 +11,13 @@ repositories {
     maven("https://repo.papermc.io/repository/maven-public/")
 }
 
-/** A sibling checkout when present, otherwise the jar a standalone checkout keeps in libs/. */
+/** A checkout next to ucucraft-items when present, otherwise the jar kept in libs/. */
 fun sibling(dir: String, coordinates: String, jar: String): Any =
-    if (file("../$dir").isDirectory) coordinates else files("libs/$jar")
+    if (file("../../$dir").isDirectory) coordinates else files("libs/$jar")
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.4.build.61-alpha")
-    compileOnly(sibling("ucucraft-items", "net.ucucraft:ucucraft-items:0.9.0", "ucucraft-items-0.9.0.jar"))
+    compileOnly("net.ucucraft:ucucraft-items:0.9.0")   // the enclosing ucucraft-items build
     compileOnly(sibling("ucucraft-countries", "com.ucucraft:ucucraft-countries:0.9.0", "ucucraft-countries-0.9.0.jar"))
     compileOnly(sibling("ucucraft-natural-resources", "net.ucucraft:ucucraft-natural-resources:0.9.0", "ucucraft-natural-resources-0.9.0.jar"))
     compileOnly(sibling("ucucraft-weather", "net.ucucraft:ucucraft-weather:0.9.0", "ucucraft-weather-0.9.0.jar"))

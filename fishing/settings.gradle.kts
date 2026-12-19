@@ -1,8 +1,9 @@
 rootProject.name = "ucucraft-fishing"
 
-// Item IDs and models come from the sibling Items plugin (required at runtime).
-if (file("../ucucraft-items").isDirectory) includeBuild("../ucucraft-items")
-// Optional at runtime: era gates, regions and belts, seasons and weather.
-if (file("../ucucraft-countries").isDirectory) includeBuild("../ucucraft-countries")
-if (file("../ucucraft-natural-resources").isDirectory) includeBuild("../ucucraft-natural-resources")
-if (file("../ucucraft-weather").isDirectory) includeBuild("../ucucraft-weather")
+// Item IDs and models come from the Items plugin this folder sits in (required at runtime).
+includeBuild("..")
+// Optional at runtime: era gates, regions and belts, seasons and weather, from sibling checkouts
+// next to ucucraft-items.
+if (file("../../ucucraft-countries").isDirectory) includeBuild("../../ucucraft-countries")
+if (file("../../ucucraft-natural-resources").isDirectory) includeBuild("../../ucucraft-natural-resources")
+if (file("../../ucucraft-weather").isDirectory) includeBuild("../../ucucraft-weather")
